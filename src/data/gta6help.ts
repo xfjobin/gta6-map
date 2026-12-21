@@ -159,12 +159,30 @@ const GANG_OPS: Record<string, BlipIconType> = {
   "final chapter": 'op_finalchapter',
 };
 
+/** The 14 small Bank Jobs in the game's map menu */
+const SMALL_BANK_JOBS: ReadonlySet<string> = new Set([
+  'shorefront - watson bay',
+  'shorefront - downtown',
+  'fleeca - peacock bay',
+  'lombank - peacock bay',
+  'shorefront - ocean beach',
+  'shorefront - rockridge',
+  'fleeca - ocean beach',
+  'lombank - bayside',
+  'lombank - ocean beach',
+  'fleeca - washington beach',
+  'druthers state bank',
+  'fleeca - key lento',
+  'shorefront - ambrosia',
+  'gibson brothers bank',
+]);
+
 export function toExtraLandmark(row: ExtraPlaceRow): RealLandmark {
   const mapped = mapExtraCategory(row.c);
   const drop = row.c === 'contacts' ? DROP_OFFS[row.n.trim().toLowerCase()] : undefined;
   const gang = row.c === 'illegal-operations' ? GANG_OPS[row.n.split(':')[0].trim().toLowerCase()] : undefined;
-  // Fleeca branches are the small bank jobs; the bigger banks are the big bank jobs
-  const bigBank = row.c === 'banks' && !/^fleeca\b/i.test(row.n.trim());
+  // The game's own list of small Bank Jobs (from Xavier's map menu); other banks are Big Bank Jobs
+  const bigBank = row.c === 'banks' && !SMALL_BANK_JOBS.has(row.n.trim().toLowerCase());
   const [category, blipType, lodPriority]: [LandmarkCategory, BlipIconType, 1 | 2 | 3] = drop
     ? ['weapons_crime', drop, 1]
     : gang
