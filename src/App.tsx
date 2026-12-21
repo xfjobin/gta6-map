@@ -249,6 +249,8 @@ export function App() {
           onShowRealWorldChange={state.setShowRealWorld}
           realWorldOnlyCount={state.realWorldOnlyCount}
           activePreset={state.activePreset}
+          enterablePlacesOnly={state.enterablePlacesOnly}
+          onEnterablePlacesOnlyChange={state.setEnterablePlacesOnly}
           onActivePresetChange={state.setActivePreset}
           hideCollected={state.hideCollected}
           onHideCollectedChange={state.setHideCollected}

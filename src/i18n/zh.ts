@@ -62,12 +62,14 @@ export const ZH_MESSAGES: Messages = {
     filters: {
       onlyEnterable: '仅可进入建筑',
       onlyEnterableAria: '仅显示可进入建筑',
-      enterable: '可进入建筑',
+      enterable: '普通建筑',
       enterableAll: '全部',
       enterableOnly: '仅显示',
       enterableHide: '隐藏',
       enterableAria: '普通可进入建筑：全部、仅显示或隐藏',
       realWorld: '现实原型匹配',
+      enterablePlacesOnly: '仅可进入地点',
+      enterablePlacesOnlyAria: '在所有分类中仅显示标记为可进入的地点',
       realWorldAria: '显示与现实佛罗里达地点匹配的未命名地点及现实对照信息',
       hideCollected: '隐藏已探索',
       hideCollectedAria: '隐藏已探索地标',
@@ -302,6 +304,7 @@ export const ZH_MESSAGES: Messages = {
     grocery: '超市与市场',
     liquor: '酒类商店',
     pharmacy: '药店',
+    spray: '喷漆店',
   },
   tags: {
     '#safehouse': '安全屋',

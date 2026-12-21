@@ -67,6 +67,8 @@ interface SidebarProps {
   onShowRealWorldChange: (v: boolean) => void;
   realWorldOnlyCount: number;
   activePreset: QuickPreset | null;
+  enterablePlacesOnly: boolean;
+  onEnterablePlacesOnlyChange: (v: boolean) => void;
   onActivePresetChange: (preset: QuickPreset | null) => void;
   hideCollected: boolean;
   onHideCollectedChange: (v: boolean) => void;
@@ -159,6 +161,8 @@ export function Sidebar({
   realWorldOnlyCount,
   activePreset,
   onActivePresetChange,
+  enterablePlacesOnly,
+  onEnterablePlacesOnlyChange,
   hideCollected,
   onHideCollectedChange,
   showWorldBuildings,
@@ -534,6 +538,21 @@ export function Sidebar({
                       );
                     })}
                   </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-primary)]">
+                    {t.sidebar.filters.enterablePlacesOnly}
+                    <span className="tabular ml-1.5 text-[var(--accent-teal)]">
+                      {progressStats.enterableTotalCount.toLocaleString()}
+                    </span>
+                  </span>
+                  <ToggleSwitch
+                    checked={enterablePlacesOnly}
+                    onChange={() => onEnterablePlacesOnlyChange(!enterablePlacesOnly)}
+                    accentVar="var(--accent-teal)"
+                    ariaLabel={t.sidebar.filters.enterablePlacesOnlyAria}
+                  />
                 </div>
 
                 <div className="flex items-center justify-between gap-2">

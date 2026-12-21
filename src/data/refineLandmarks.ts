@@ -81,7 +81,13 @@ const RULES: Rule[] = [
   },
 ];
 
+const SPRAY_RE = /pay\s*'?\s*n\s*'?\s*spray/i;
+
 export function refineLandmark(item: RealLandmark): RealLandmark {
+  // Pay 'n' Spray shares the mod shop icon in the source data; give it its own
+  if (item.tags.some((tag) => tag.toLowerCase() === "#pay'n'spray") || SPRAY_RE.test(item.nameEn)) {
+    return { ...item, blipType: 'spray', category: 'vehicle_services', lodPriority: 1 };
+  }
   if (!GENERIC_TYPES.has(item.blipType)) return item;
   // Unnamed places keep their icon: only the name or a specific tag can say what a place is
   const tags = new Set(item.tags.map((tag) => tag.trim().toLowerCase()));

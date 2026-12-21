@@ -165,6 +165,7 @@ export const ALL_BLIP_ICON_TYPES: readonly BlipIconType[] = [
   'grocery',
   'liquor',
   'pharmacy',
+  'spray',
 ] as const;
 
 /** O(1) 分类元数据查询字典 */

@@ -62,12 +62,14 @@ export const EN_MESSAGES: Messages = {
     filters: {
       onlyEnterable: 'Enterable Only',
       onlyEnterableAria: 'Show enterable interiors only',
-      enterable: 'Enterable Buildings',
+      enterable: 'Plain Buildings',
       enterableAll: 'All',
       enterableOnly: 'Only',
       enterableHide: 'Hide',
       enterableAria: 'Plain enterable buildings: show all, only them, or hide them',
       realWorld: 'Real-World Matches',
+      enterablePlacesOnly: 'Enterable Places Only',
+      enterablePlacesOnlyAria: 'In every category, show only places marked as enterable',
       realWorldAria: 'Show unnamed places matched to real-world Florida locations, and real-world details',
       hideCollected: 'Hide Collected',
       hideCollectedAria: 'Hide collected landmarks',
@@ -303,6 +305,7 @@ export const EN_MESSAGES: Messages = {
     grocery: 'Supermarkets & Markets',
     liquor: 'Liquor Stores',
     pharmacy: 'Pharmacies',
+    spray: "Pay 'n' Sprays",
   },
   tags: {
     '#safehouse': 'Safehouse',

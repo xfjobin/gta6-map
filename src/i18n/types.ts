@@ -70,6 +70,8 @@ export interface Messages {
       enterableHide: string;
       enterableAria: string;
       realWorld: string;
+      enterablePlacesOnly: string;
+      enterablePlacesOnlyAria: string;
       realWorldAria: string;
       hideCollected: string;
       hideCollectedAria: string;

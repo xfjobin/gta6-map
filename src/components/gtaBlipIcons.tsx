@@ -21,19 +21,19 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   gas:
     '<path fill-rule="evenodd" d="M4 3.5A1.5 1.5 0 0 1 5.5 2h8A1.5 1.5 0 0 1 15 3.5V10h1.5A2.5 2.5 0 0 1 19 12.5V16a1 1 0 0 0 2 0v-5.2l-2-2 1.2-1.2 2.4 2.4c.25.25.4.6.4.95V16a3 3 0 0 1-6 0v-3.5a.5.5 0 0 0-.5-.5H15v8h1v2H3v-2h1V3.5ZM6.5 5v5h6V5h-6Z"/>',
   modshop:
-    '<path d="M21.2 6.8a5.5 5.5 0 0 1-7.4 7.1l-7.2 7.2a2.1 2.1 0 0 1-3-3l7.2-7.2a5.5 5.5 0 0 1 7.1-7.4l-3.1 3.1 2.3 2.3 3.1-3.1Z"/>',
+    '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2.6 1.6"/><circle cx="12" cy="12" r="6.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8.3 14.2l.9-2.6a1.2 1.2 0 0 1 1.1-.8h3.4a1.2 1.2 0 0 1 1.1.8l.9 2.6v2.3h-1.3v-1H9.6v1H8.3v-2.3Z"/>',
   carwash:
-    '<path fill-rule="evenodd" d="M5.5 12 7 8.5A2 2 0 0 1 8.8 7.3h6.4A2 2 0 0 1 17 8.5L18.5 12H20a1 1 0 0 1 1 1v5h-2v2h-2.5v-2h-9v2H5v-2H3v-5a1 1 0 0 1 1-1h1.5Zm2.2 0h8.6l-.9-2.5H8.6L7.7 12Zm-.2 3.8a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm9 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/><circle cx="7" cy="4" r="1.3"/><circle cx="12" cy="3" r="1.5"/><circle cx="17" cy="4" r="1.3"/>',
+    '<path d="M12 1.8c1.7 2.2 2.6 3.6 2.6 4.6a2.6 2.6 0 0 1-5.2 0c0-1 .9-2.4 2.6-4.6Z"/><path fill-rule="evenodd" d="M5.5 14 7 10.6A2 2 0 0 1 8.8 9.4h6.4A2 2 0 0 1 17 10.6l1.5 3.4H20a1 1 0 0 1 1 1v4.5h-2V21h-2.5v-1.5h-9V21H5v-1.5H3V15a1 1 0 0 1 1-1h1.5Zm2.2 0h8.6l-.9-2.4H8.6l-.9 2.4Zm-.2 3.6a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm9 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/>',
   clothes:
     '<path d="M8.5 3.5 4 5.5 2 10.5l3.5 1.5 1-2.5V21h11V9.5l1 2.5 3.5-1.5-2-5-4.5-2a3.6 3.6 0 0 1-7 0Z"/>',
   hair:
     '<path d="M19.8 4.2 9.4 14.6l1.7 1.7L21.5 5.9a1.2 1.2 0 0 0-1.7-1.7Z"/><path d="M19.8 19.8 12.8 12.8l1.7-1.7 7 7a1.2 1.2 0 0 1-1.7 1.7Z"/><path d="M11.1 11.1 9.4 9.4 11.1 7.7l1.7 1.7-1.7 1.7Z"/><path fill-rule="evenodd" d="M6.5 4a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm0 1.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8ZM6.5 13.6a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm0 1.8a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8Z"/>',
   tattoo:
-    '<path fill-rule="evenodd" d="M16.8 2.5 21.5 7.2l-2.3 2.3-4.7-4.7 2.3-2.3Zm-3.6 3.6 4.7 4.7-6.6 6.6-6.3 2.1 2.1-6.3 6.1-7.1Zm-1.7 6.4a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/><path d="M3 20.5 6.8 19.2 4.8 17.2 3 20.5Z"/>',
+    '<path d="M12 20.8 4.3 13.1a4.7 4.7 0 0 1 6.6-6.7L12 7.5l1.1-1.1a4.7 4.7 0 0 1 6.6 6.7L12 20.8Z"/><path stroke="__TILE__" stroke-width="1.1" d="M2 10.4h20v3.6H2z"/>',
   shop:
-    '<path fill-rule="evenodd" d="M8 7V6a4 4 0 0 1 8 0v1h3.2l1 14.5H3.8L4.8 7H8Zm2 0h4V6a2 2 0 1 0-4 0v1Z"/>',
+    '<path d="M9.4 3.2 6.2 8.5H3v2.6h1.2l1.7 8.3A1.9 1.9 0 0 0 7.8 21h8.4a1.9 1.9 0 0 0 1.9-1.6l1.7-8.3H21V8.5h-3.2l-3.2-5.3-1.8 1.1 2.5 4.2H8.5L11 4.3 9.4 3.2Z"/><path fill="__TILE__" d="M8.6 12.6h1.6v5.4H8.6zm2.6 0h1.6v5.4h-1.6zm2.6 0h1.6v5.4h-1.6z"/>',
   electronics:
-    '<path fill-rule="evenodd" d="M7 2.5A1.5 1.5 0 0 0 5.5 4v16A1.5 1.5 0 0 0 7 21.5h10a1.5 1.5 0 0 0 1.5-1.5V4A1.5 1.5 0 0 0 17 2.5H7Zm1.5 3h7v11h-7v-11Zm3.5 12.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/>',
+    '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="12.8" width="4.6" height="7.6" rx="1.6"/><rect x="16.4" y="12.8" width="4.6" height="7.6" rx="1.6"/>',
   food:
     '<path d="M5 2.5v6.5a3 3 0 0 0 2 2.8V21.5h2.5v-9.7a3 3 0 0 0 2-2.8V2.5H9.8v5H8.9v-5H7.6v5H6.7v-5H5Zm11.5 0A3.5 3.5 0 0 0 13 6v6.5h2.5v9H18V2.5h-1.5Z"/>',
   bar:
@@ -67,17 +67,19 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   building:
     '<path d="M12 3 21 12l-9 9-9-9 9-9Z"/>',
   grocery:
-    '<path fill-rule="evenodd" d="M9.2 3.5 5.4 9H2v2.5h1.3l1.9 8.2A1.8 1.8 0 0 0 7 21h10a1.8 1.8 0 0 0 1.8-1.3l1.9-8.2H22V9h-3.4l-3.8-5.5-1.8 1.2L16 9H8l3-4.3-1.8-1.2ZM8.5 13v5h2v-5h-2Zm5 0v5h2v-5h-2Z"/>',
+    '<path d="M9.4 3.2 6.2 8.5H3v2.6h1.2l1.7 8.3A1.9 1.9 0 0 0 7.8 21h8.4a1.9 1.9 0 0 0 1.9-1.6l1.7-8.3H21V8.5h-3.2l-3.2-5.3-1.8 1.1 2.5 4.2H8.5L11 4.3 9.4 3.2Z"/><path fill="__TILE__" d="M8.6 12.6h1.6v5.4H8.6zm2.6 0h1.6v5.4h-1.6zm2.6 0h1.6v5.4h-1.6z"/>',
   jewelry:
     '<path d="M8.6 2.5h6.8l2.1 2.8L12 9.6 6.5 5.3l2.1-2.8Z"/><path fill-rule="evenodd" d="M12 8.6a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 2.3a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4Z"/>',
   bank:
-    '<path d="M12 2 2.5 7v2h19V7L12 2Z"/><path d="M4.5 10.5H7v7H4.5v-7Zm6.25 0h2.5v7h-2.5v-7Zm6.25 0h2.5v7H17v-7ZM2.5 19h19v2.5h-19V19Z"/>',
+    '<path d="M12 1.8 2.3 7v2.4h19.4V7L12 1.8Z"/><path d="M4.4 10.8h2.6v6.8H4.4zm6.3 0h2.6v6.8h-2.6zm6.3 0h2.6v6.8H17zM2.3 18.8h19.4v2.7H2.3z"/><path fill="__TILE__" d="M11.4 3.9h1.2v.6c.7.1 1.2.5 1.3 1.1h-1.1c-.1-.2-.3-.3-.7-.3-.4 0-.6.1-.6.3 0 .2.2.3.9.4 1 .2 1.5.5 1.5 1.2 0 .6-.5 1-1.3 1.1v.6h-1.2v-.6c-.8-.1-1.3-.5-1.4-1.2h1.1c.1.3.3.4.8.4.4 0 .6-.1.6-.3s-.2-.3-.9-.4c-1-.2-1.5-.5-1.5-1.2 0-.6.5-1 1.3-1.1v-.6Z"/>',
   pawn:
     '<path d="M3 2.5h18v2H3v-2Z"/><path d="M11.2 4.5h1.6v2.2h-1.6V4.5ZM5.7 4.5h1.6v6.6H5.7V4.5Zm11 0h1.6v6.6h-1.6V4.5Z"/><circle cx="12" cy="10" r="3.4"/><circle cx="6.5" cy="15.2" r="3.4"/><circle cx="17.5" cy="15.2" r="3.4"/>',
   liquor:
     '<path d="M10 2h4v4.3c1.8.9 3 2.7 3 4.7v9a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20v-9c0-2 1.2-3.8 3-4.7V2Z"/>',
   pharmacy:
     '<path fill-rule="evenodd" d="M14.6 3.4a4.9 4.9 0 0 1 6.9 6.9L10.3 21.5a4.9 4.9 0 0 1-6.9-6.9L14.6 3.4Zm-5.1 8.2-4.6 4.6a2.6 2.6 0 0 0 3.7 3.7l4.6-4.6-3.7-3.7Z"/>',
+  spray:
+    '<path d="M3 13h7.5v8H3z"/><path d="M12.5 6.5 19.8 3v8.5l-7.3-3.4V6.5Z"/><path d="M14 9.5h2.2v3.2H14z"/><circle cx="9.8" cy="6.2" r="1"/><circle cx="7.6" cy="8.4" r="1"/><circle cx="10.4" cy="9.6" r="0.9"/>',
 };
 
 /** GTA VI 雷达剪影高对比实机配色（白 / 珊瑚粉 / 琥珀金 / 海湾青 / 执法蓝） */
@@ -116,6 +118,7 @@ export const BLIP_COLORS: Record<BlipIconType, string> = {
   grocery: '#38bdf8',
   liquor: '#a78bfa',
   pharmacy: '#34d399',
+  spray: '#f6cdbd',
 };
 
 /** 用户自定义路标预设色板 */
@@ -138,6 +141,63 @@ export function getBlipSvgInner(blipType: BlipIconType): string {
   return BLIP_SVG_INNER[blipType] ?? BLIP_SVG_INNER.landmark;
 }
 
+interface BlipFrame {
+  shape: 'square' | 'octagon';
+  tile: string;
+  glyph: string;
+}
+
+const CREAM: BlipFrame = { shape: 'square', tile: '#f3efe6', glyph: '#111421' };
+const ROBBERY: BlipFrame = { shape: 'octagon', tile: '#8fd694', glyph: '#0d1f12' };
+const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a' };
+
+/** Tile behind each icon, styled like the in-game map menu (own drawings, not game files) */
+const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
+  bank: ROBBERY,
+  jewelry: ROBBERY,
+  shop: CREAM,
+  grocery: CREAM,
+  gun: CREAM,
+  pawn: CREAM,
+  fence: CREAM,
+  gas: CREAM,
+  carwash: CREAM,
+  transit: CREAM,
+  clothes: CREAM,
+  hair: CREAM,
+  tattoo: CREAM,
+  electronics: CREAM,
+  food: CREAM,
+  bar: CREAM,
+  liquor: CREAM,
+  pharmacy: CREAM,
+  modshop: { shape: 'square', tile: '#232838', glyph: '#f3efe6' },
+  spray: { shape: 'square', tile: '#f6cdbd', glyph: '#1a1110' },
+  racetrack: ACTIVITY,
+  sport: ACTIVITY,
+  gym: ACTIVITY,
+};
+
+const MUTED_COLOR = '#64748b';
+
+function framedInner(blipType: BlipIconType, frame: BlipFrame, muted: boolean): string {
+  const tile = muted ? '#475569' : frame.tile;
+  const glyph = muted ? '#94a3b8' : frame.glyph;
+  const shape =
+    frame.shape === 'octagon'
+      ? `<path d="M7.4 0.8h9.2l6.6 6.6v9.2l-6.6 6.6H7.4L0.8 16.6V7.4Z" fill="${tile}" stroke="#060a14" stroke-width="1.3"/>`
+      : `<rect x="0.8" y="0.8" width="22.4" height="22.4" rx="5.2" fill="${tile}" stroke="#060a14" stroke-width="1.3"/>`;
+  const inner = getBlipSvgInner(blipType).split('__TILE__').join(tile);
+  return `${shape}<g transform="translate(12 12) scale(0.66) translate(-12 -12)" fill="${glyph}" color="${glyph}" stroke="none">${inner}</g>`;
+}
+
+/** Full inner SVG for an icon: a framed tile where the game uses one, else a coloured glyph */
+export function getBlipInnerMarkup(blipType: BlipIconType, color?: string): string | null {
+  const frame = BLIP_FRAMES[blipType];
+  if (!frame) return null;
+  return framedInner(blipType, frame, color === MUTED_COLOR);
+}
+
 /**
  * 为 Leaflet DivIcon 生成完整 GTA VI 雷达剪影 SVG 字符串。
  * 默认附带暗色描边轮廓（paint-order="stroke fill"），确保纯色剪影在沙滩、公路与深海背景下均锐利可读。
@@ -148,12 +208,17 @@ export function getBlipSvgMarkup(
   color?: string,
   outlined = true,
 ): string {
+  const framed = getBlipInnerMarkup(blipType, color);
+  if (framed) {
+    const big = Math.round(size * 1.15);
+    return `<svg width="${big}" height="${big}" viewBox="0 0 24 24" aria-hidden="true">${framed}</svg>`;
+  }
   const safeColor = escapeHtml(color ?? getBlipColor(blipType));
-  const inner = getBlipSvgInner(blipType);
+  const inner = getBlipSvgInner(blipType).split('__TILE__').join('#060a14');
   const strokeAttrs = outlined
     ? ' stroke="#060a14" stroke-width="1.65" stroke-linejoin="round" paint-order="stroke fill"'
     : '';
-  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${safeColor}"${strokeAttrs} aria-hidden="true">${inner}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${safeColor}" color="${safeColor}"${strokeAttrs} aria-hidden="true">${inner}</svg>`;
 }
 
 export interface BlipSvgIconProps {
@@ -172,13 +237,27 @@ export function BlipSvgIcon({
   outlined = false,
   className,
 }: BlipSvgIconProps) {
-  const inner = getBlipSvgInner(blipType);
+  const framed = getBlipInnerMarkup(blipType, color);
+  if (framed) {
+    return (
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        className={className}
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: framed }}
+      />
+    );
+  }
+  const inner = getBlipSvgInner(blipType).split('__TILE__').join('#060a14');
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill={color ?? 'currentColor'}
+      color={color}
       stroke={outlined ? '#060a14' : 'none'}
       strokeWidth={outlined ? 1.5 : 0}
       strokeLinejoin="round"

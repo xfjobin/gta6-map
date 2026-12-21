@@ -78,6 +78,7 @@ interface StoredFilters {
   enterableMode: EnterableFilterMode;
   hideCollected: boolean;
   showRealWorld: boolean;
+  enterablePlacesOnly: boolean;
 }
 
 /** Unnamed places whose only detail is a community real-world (Florida) match */
@@ -108,6 +109,7 @@ export function readStoredFilters(): StoredFilters | null {
       enterableMode,
       hideCollected: parsed.hideCollected === true,
       showRealWorld: parsed.showRealWorld === true,
+      enterablePlacesOnly: parsed.enterablePlacesOnly === true,
     };
   } catch {
     return null;
@@ -464,6 +466,10 @@ export function useMapState() {
   );
   const [hideCollected, setHideCollected] = useState<boolean>(() => storedFilters?.hideCollected ?? false);
   const [activePreset, setActivePreset] = useState<QuickPreset | null>(null);
+  // Narrows every category to places the data marks as enterable
+  const [enterablePlacesOnly, setEnterablePlacesOnly] = useState<boolean>(
+    () => storedFilters?.enterablePlacesOnly ?? false,
+  );
   // Real-world matches are off by default
   const [showRealWorld, setShowRealWorld] = useState<boolean>(() => storedFilters?.showRealWorld ?? false);
 
@@ -474,8 +480,9 @@ export function useMapState() {
       enterableMode,
       hideCollected,
       showRealWorld,
+      enterablePlacesOnly,
     });
-  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected, showRealWorld]);
+  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected, showRealWorld, enterablePlacesOnly]);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const [selectedPoiId, setSelection] = useState<string | null>(initialHash.poi ?? null);
@@ -625,9 +632,10 @@ export function useMapState() {
       if (enterableMode === 'hide' && item.blipType === 'enterable') return false;
       if (hideCollected && collectedIds.has(item.id)) return false;
       if (!showRealWorld && isRealWorldOnly(item)) return false;
+      if (enterablePlacesOnly && !item.isEnterable) return false;
       return true;
     });
-  }, [dataset, searchQuery, enterableMode, hideCollected, collectedIds, showRealWorld]);
+  }, [dataset, searchQuery, enterableMode, hideCollected, collectedIds, showRealWorld, enterablePlacesOnly]);
 
   /** Count per type, before hidden types are taken out */
   const blipTypeCounts = useMemo(() => {
@@ -681,7 +689,10 @@ export function useMapState() {
         ? searchLandmarks(dataset.landmarks, trimmed, dataset.landmarks.length)
         : dataset.landmarks;
       return candidates.filter(
-        (item) => matchesPreset(activePreset, item) && !(hideCollected && collectedIds.has(item.id)),
+        (item) =>
+          matchesPreset(activePreset, item) &&
+          !(hideCollected && collectedIds.has(item.id)) &&
+          !(enterablePlacesOnly && !item.isEnterable),
       );
     }
     if (enterableMode === 'only') return baseFilteredLandmarks;
@@ -695,6 +706,7 @@ export function useMapState() {
     searchQuery,
     hideCollected,
     collectedIds,
+    enterablePlacesOnly,
   ]);
 
   /** Unnamed real-world matches outside the Building Archive */
@@ -1005,6 +1017,8 @@ export function useMapState() {
     setShowRealWorld,
     activePreset,
     setActivePreset,
+    enterablePlacesOnly,
+    setEnterablePlacesOnly,
     realWorldOnlyCount,
     hideCollected,
     setHideCollected,

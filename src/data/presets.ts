@@ -19,6 +19,7 @@ const ROBBERY_TYPES: ReadonlySet<BlipIconType> = new Set<BlipIconType>([
   'pawn',
   'bank',
   'jewelry',
+  'spray',
 ]);
 
 const FENCE_RE = /\bpawn\b/i;
