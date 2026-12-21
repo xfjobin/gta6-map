@@ -39,11 +39,17 @@ const RULES: Rule[] = [
     result: { blipType: 'fence', category: 'weapons_crime', lodPriority: 1 },
   },
   {
-    test: (n) => /jewel/i.test(n),
+    test: (n, t) => t.has('#loans') || /payday|\bloans?\b|cash advance/i.test(n),
+    result: { blipType: 'loans', category: 'weapons_crime', lodPriority: 1 },
+  },
+  {
+    test: (n, t) => t.has('#jewels') || /jewel/i.test(n),
     result: { blipType: 'jewelry', category: 'shops_style', lodPriority: 2 },
   },
   {
-    test: (n) => /\bbank\b/i.test(n),
+    test: (n, t) =>
+      !t.has('#liquor') &&
+      (t.has('#bank') || t.has('bank') || /\bbank\b|lombank|\bfleeca\b(?!\s+field)|credit union/i.test(n)),
     result: { blipType: 'bank', category: 'shops_style', lodPriority: 2 },
   },
   {
@@ -51,11 +57,15 @@ const RULES: Rule[] = [
     result: { blipType: 'gas', category: 'vehicle_services', lodPriority: 1 },
   },
   {
+    test: (n, t) => t.has('#garage'),
+    result: { blipType: 'garage', category: 'personal', lodPriority: 2 },
+  },
+  {
     test: (n, t) => t.has('#carwash') || /car ?wash/i.test(n),
     result: { blipType: 'carwash', category: 'vehicle_services', lodPriority: 2 },
   },
   {
-    test: (n, t) => t.has('#liquor') || /liquor/i.test(n),
+    test: (n, t) => t.has('#liquor') || t.has('#beer') || /liquor/i.test(n),
     result: { blipType: 'liquor', category: 'shops_style', lodPriority: 2 },
   },
   {
@@ -64,7 +74,11 @@ const RULES: Rule[] = [
   },
   {
     test: (n, t) =>
-      t.has('#supermarket') || t.has('supermarket') || /market|grocer|\bmart\b|food depot/i.test(n),
+      t.has('#supermarket') ||
+      t.has('supermarket') ||
+      t.has('#convenience') ||
+      t.has('#bargain') ||
+      /market|grocer|\bmart\b|food depot/i.test(n),
     result: { blipType: 'grocery', category: 'shops_style', lodPriority: 2 },
   },
   {
@@ -72,8 +86,15 @@ const RULES: Rule[] = [
     result: { blipType: 'hair', category: 'shops_style', lodPriority: 2 },
   },
   {
-    test: (n) => /boutique|cloth|apparel/i.test(n),
+    test: (n, t) =>
+      ['#casual', '#formal', '#souvenirs', '#thrift', '#sportswear', '#clothing', '#streetwear'].some((tag) =>
+        t.has(tag),
+      ) || /boutique|cloth|apparel/i.test(n),
     result: { blipType: 'clothes', category: 'shops_style', lodPriority: 2 },
+  },
+  {
+    test: (n, t) => t.has('#streetfood') || t.has('#deli') || t.has('#delit') || t.has('#ice'),
+    result: { blipType: 'food', category: 'food_nightlife', lodPriority: 2 },
   },
   {
     test: (n) => /\bhotel\b|\bmotel\b|\binn\b/i.test(n),
@@ -85,7 +106,10 @@ const SPRAY_RE = /pay\s*'?\s*n\s*'?\s*spray/i;
 
 export function refineLandmark(item: RealLandmark): RealLandmark {
   // Pay 'n' Spray shares the mod shop icon in the source data; give it its own
-  if (item.tags.some((tag) => tag.toLowerCase() === "#pay'n'spray") || SPRAY_RE.test(item.nameEn)) {
+  if (
+    item.tags.some((tag) => ["#pay'n'spray", '#paynspray'].includes(tag.toLowerCase())) ||
+    SPRAY_RE.test(item.nameEn)
+  ) {
     return { ...item, blipType: 'spray', category: 'vehicle_services', lodPriority: 1 };
   }
   if (!GENERIC_TYPES.has(item.blipType)) return item;

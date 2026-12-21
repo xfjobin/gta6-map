@@ -75,7 +75,9 @@ export type BlipIconType =
   | 'grocery'
   | 'liquor'
   | 'pharmacy'
-  | 'spray';
+  | 'spray'
+  | 'loans'
+  | 'garage';
 
 /** 地标分类元数据 */
 export interface LandmarkCategoryMeta {

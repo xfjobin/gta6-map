@@ -213,6 +213,7 @@ export interface Messages {
   lodTiers: Record<LodTierKey, { name: string; detail: string }>;
   tags: Record<string, string>;
   blipTypes: Record<BlipIconType, string>;
+  blipTypeOne: Record<BlipIconType, string>;
   travel: {
     minutesSeconds: (mins: number, secs: number) => string;
     secondsOnly: (secs: number) => string;

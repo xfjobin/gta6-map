@@ -80,6 +80,10 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
     '<path fill-rule="evenodd" d="M14.6 3.4a4.9 4.9 0 0 1 6.9 6.9L10.3 21.5a4.9 4.9 0 0 1-6.9-6.9L14.6 3.4Zm-5.1 8.2-4.6 4.6a2.6 2.6 0 0 0 3.7 3.7l4.6-4.6-3.7-3.7Z"/>',
   spray:
     '<path d="M3 13h7.5v8H3z"/><path d="M12.5 6.5 19.8 3v8.5l-7.3-3.4V6.5Z"/><path d="M14 9.5h2.2v3.2H14z"/><circle cx="9.8" cy="6.2" r="1"/><circle cx="7.6" cy="8.4" r="1"/><circle cx="10.4" cy="9.6" r="0.9"/>',
+  loans:
+    '<path d="M2.5 14.5h4l3.6 2.2h5.3a1.3 1.3 0 0 1 0 2.6H10v.9h6.6l4.4-3.2a1.4 1.4 0 0 1 1.8 2.1l-5.6 4.4H2.5v-9Z"/><circle cx="14.5" cy="7.5" r="5.5"/><path fill="__TILE__" d="M13.9 3.9h1.2v.8c.9.1 1.5.7 1.6 1.5h-1.3c-.1-.3-.4-.5-.9-.5s-.8.2-.8.5.3.4 1.1.6c1.2.3 1.9.7 1.9 1.6 0 .8-.6 1.4-1.6 1.5v.8h-1.2v-.8c-1-.1-1.7-.7-1.7-1.6h1.3c.1.4.4.6 1 .6.5 0 .8-.2.8-.5s-.3-.4-1.2-.7c-1.1-.3-1.8-.7-1.8-1.5s.6-1.3 1.6-1.5v-.8Z"/>',
+  garage:
+    '<path fill-rule="evenodd" d="M3 21V8.5L12 3l9 5.5V21h-2.5V11h-13v10H3Z"/><path d="M7 12.2h10v1.8H7zm0 3h10v1.8H7zm0 3h10v1.8H7z"/>',
 };
 
 /** GTA VI 雷达剪影高对比实机配色（白 / 珊瑚粉 / 琥珀金 / 海湾青 / 执法蓝） */
@@ -119,6 +123,8 @@ export const BLIP_COLORS: Record<BlipIconType, string> = {
   liquor: '#a78bfa',
   pharmacy: '#34d399',
   spray: '#f6cdbd',
+  loans: '#8fd694',
+  garage: '#5fe0c0',
 };
 
 /** 用户自定义路标预设色板 */
@@ -145,16 +151,27 @@ interface BlipFrame {
   shape: 'square' | 'octagon';
   tile: string;
   glyph: string;
+  /** Draw a plain dot instead of the glyph (no in-game icon exists) */
+  plain?: boolean;
 }
 
 const CREAM: BlipFrame = { shape: 'square', tile: '#f3efe6', glyph: '#111421' };
 const ROBBERY: BlipFrame = { shape: 'octagon', tile: '#8fd694', glyph: '#0d1f12' };
+/** Places with no icon in the game's map: small neutral marker, name on hover */
+const NEUTRAL: BlipFrame = { shape: 'square', tile: '#c3c9d4', glyph: '#39404f', plain: true };
 const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a' };
 
 /** Tile behind each icon, styled like the in-game map menu (own drawings, not game files) */
 const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   safehouse: { shape: 'square', tile: '#5fe0c0', glyph: '#0b2420' },
   bank: ROBBERY,
+  loans: ROBBERY,
+  garage: { shape: 'square', tile: '#5fe0c0', glyph: '#0b2420' },
+  hotel: NEUTRAL,
+  police: NEUTRAL,
+  hospital: NEUTRAL,
+  airport: NEUTRAL,
+  marina: NEUTRAL,
   jewelry: ROBBERY,
   shop: CREAM,
   grocery: CREAM,
@@ -188,7 +205,9 @@ function framedInner(blipType: BlipIconType, frame: BlipFrame, muted: boolean): 
     frame.shape === 'octagon'
       ? `<path d="M7.4 0.8h9.2l6.6 6.6v9.2l-6.6 6.6H7.4L0.8 16.6V7.4Z" fill="${tile}" stroke="#060a14" stroke-width="1.3"/>`
       : `<rect x="0.8" y="0.8" width="22.4" height="22.4" rx="5.2" fill="${tile}" stroke="#060a14" stroke-width="1.3"/>`;
-  const inner = getBlipSvgInner(blipType).split('__TILE__').join(tile);
+  const inner = frame.plain
+    ? '<circle cx="12" cy="12" r="5"/>'
+    : getBlipSvgInner(blipType).split('__TILE__').join(tile);
   return `${shape}<g transform="translate(12 12) scale(0.66) translate(-12 -12)" fill="${glyph}" color="${glyph}" stroke="none">${inner}</g>`;
 }
 

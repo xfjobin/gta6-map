@@ -107,7 +107,7 @@ export function PoiDetailDrawer({
   const displayName = getLandmarkDisplayName(landmark, locale);
   const subtitle = getLandmarkSubtitle(landmark, locale);
   const locationLine = getLandmarkLocationLine(landmark, locale);
-  const categoryLabel = getCategoryLabel(landmark.category, locale);
+  const categoryLabel = `${t.blipTypeOne[landmark.blipType]} · ${getCategoryLabel(landmark.category, locale)}`;
   const osmUrl = buildSafeOsmUrl(landmark.realWorldLatLng, landmark.realWorldAddress);
   const hasRealWorldInfo = showRealWorld && Boolean(landmark.realWorldAddress || landmark.realWorldLatLng);
 

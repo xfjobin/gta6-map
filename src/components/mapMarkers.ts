@@ -241,6 +241,9 @@ export function buildBlipTooltipHtml(
   const msg = getMessages(locale).map;
   const displayName = getLandmarkDisplayName(landmark, locale);
   const locationPart = getLandmarkLocationLine(landmark, locale);
+  const typeLine = `<span class="leonida-tooltip-type" style="display:block;font-size:11px;font-weight:600;letter-spacing:.02em;color:#5eead4;">${escapeHtml(
+    getMessages(locale).blipTypeOne[landmark.blipType],
+  )}</span>`;
 
   const flags: string[] = [];
   if (landmark.isEnterable) {
@@ -259,7 +262,7 @@ export function buildBlipTooltipHtml(
         currentZoom < STACK_EXPAND_MAX_ZOOM ? 'Click to zoom & expand' : 'Click to inspect';
       const stackLabel =
         stackCount === 1 ? '1 more spot nearby' : `${stackCount} more spots nearby`;
-      return `<strong>${escapeHtml(displayName)}</strong><br/><span>${escapeHtml(
+      return `<strong>${escapeHtml(displayName)}</strong>${typeLine}<span>${escapeHtml(
         `${stackLabel}${enterableHint} · ${actionHint}`,
       )}</span>`;
     }
@@ -268,12 +271,12 @@ export function buildBlipTooltipHtml(
       enterableStackedCount > 0 ? `（含 ${enterableStackedCount} 处可进入）` : '';
     const actionHint =
       currentZoom < STACK_EXPAND_MAX_ZOOM ? '点击放大散开' : '点击查看主地标';
-    return `<strong>${escapeHtml(displayName)}</strong><br/><span>${escapeHtml(
+    return `<strong>${escapeHtml(displayName)}</strong>${typeLine}<span>${escapeHtml(
       `附近另含 ${stackCount} 处地点${enterableHint} · ${actionHint}`,
     )}</span>`;
   }
 
-  return `<strong>${escapeHtml(displayName)}</strong><br/><span>${escapeHtml(
+  return `<strong>${escapeHtml(displayName)}</strong>${typeLine}<span>${escapeHtml(
     locationPart + flagsPart,
   )}</span>`;
 }
