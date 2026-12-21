@@ -145,7 +145,7 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   compound:
     '<path d="M3 21V7h3v2.5h2.5V7h3v2.5H14V7h3v2.5h1V7h3v14h-7.5v-5h-3v5H3Z"/>',
   illegal:
-    '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><rect x="11.4" y="8.5" width="1.2" height="7" fill="__TILE__" transform="rotate(-45 12 12)"/>',
+    '<path fill-rule="evenodd" d="M12 2.5c-4.2 0-7 3.2-7 7.6v5.4c0 3.6 3 6 7 6s7-2.4 7-6v-5.4c0-4.4-2.8-7.6-7-7.6Zm-4.6 7.8h9.2v2.6H7.4v-2.6Zm2.6 5.6h4v2.2h-4v-2.2Z"/>',
   safe:
     '<path fill-rule="evenodd" d="M3.5 3h17v16.5H19V21h-3v-1.5H8V21H5v-1.5H3.5V3ZM12 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 1.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>',
   towatm:
@@ -309,6 +309,7 @@ const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a'
 const GOLD: BlipFrame = { shape: 'square', tile: '#f2c94c', glyph: '#2a1f05' };
 const DROP: BlipFrame = { shape: 'circle', tile: '#bfeccb', glyph: '#0d1f12', raw: true };
 const DROP_BOX: BlipFrame = { shape: 'square', tile: '#bfeccb', glyph: '#0d1f12', raw: true };
+const ILLEGAL: BlipFrame = { shape: 'octagon', tile: '#f0c530', glyph: '#1f1a05' };
 const STORY: BlipFrame = { shape: 'square', tile: '#c9a7f5', glyph: '#1c0f2e' };
 
 /** Tile behind each icon, styled like the in-game map menu (own drawings, not game files) */
@@ -374,7 +375,7 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   waink: GOLD,
   contact: STORY,
   compound: ROBBERY,
-  illegal: ROBBERY,
+  illegal: ILLEGAL,
   safe: ROBBERY,
   towatm: ROBBERY,
   atm: ROBBERY,
