@@ -31,7 +31,7 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   tattoo:
     '<path fill-rule="evenodd" d="M16.8 2.5 21.5 7.2l-2.3 2.3-4.7-4.7 2.3-2.3Zm-3.6 3.6 4.7 4.7-6.6 6.6-6.3 2.1 2.1-6.3 6.1-7.1Zm-1.7 6.4a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/><path d="M3 20.5 6.8 19.2 4.8 17.2 3 20.5Z"/>',
   shop:
-    '<path fill-rule="evenodd" d="M9.2 3.5 5.4 9H2v2.5h1.3l1.9 8.2A1.8 1.8 0 0 0 7 21h10a1.8 1.8 0 0 0 1.8-1.3l1.9-8.2H22V9h-3.4l-3.8-5.5-1.8 1.2L16 9H8l3-4.3-1.8-1.2ZM8.5 13v5h2v-5h-2Zm5 0v5h2v-5h-2Z"/>',
+    '<path fill-rule="evenodd" d="M8 7V6a4 4 0 0 1 8 0v1h3.2l1 14.5H3.8L4.8 7H8Zm2 0h4V6a2 2 0 1 0-4 0v1Z"/>',
   electronics:
     '<path fill-rule="evenodd" d="M7 2.5A1.5 1.5 0 0 0 5.5 4v16A1.5 1.5 0 0 0 7 21.5h10a1.5 1.5 0 0 0 1.5-1.5V4A1.5 1.5 0 0 0 17 2.5H7Zm1.5 3h7v11h-7v-11Zm3.5 12.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/>',
   food:
@@ -66,6 +66,18 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
     '<path d="M12 2.4 14.9 8.4l6.6.9-4.8 4.6 1.2 6.6L12 17.3l-5.9 3.2 1.2-6.6L2.5 9.3l6.6-.9L12 2.4Z"/>',
   building:
     '<path d="M12 3 21 12l-9 9-9-9 9-9Z"/>',
+  grocery:
+    '<path fill-rule="evenodd" d="M9.2 3.5 5.4 9H2v2.5h1.3l1.9 8.2A1.8 1.8 0 0 0 7 21h10a1.8 1.8 0 0 0 1.8-1.3l1.9-8.2H22V9h-3.4l-3.8-5.5-1.8 1.2L16 9H8l3-4.3-1.8-1.2ZM8.5 13v5h2v-5h-2Zm5 0v5h2v-5h-2Z"/>',
+  jewelry:
+    '<path d="M8.6 2.5h6.8l2.1 2.8L12 9.6 6.5 5.3l2.1-2.8Z"/><path fill-rule="evenodd" d="M12 8.6a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 2.3a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4Z"/>',
+  bank:
+    '<path d="M12 2 2.5 7v2h19V7L12 2Z"/><path d="M4.5 10.5H7v7H4.5v-7Zm6.25 0h2.5v7h-2.5v-7Zm6.25 0h2.5v7H17v-7ZM2.5 19h19v2.5h-19V19Z"/>',
+  pawn:
+    '<path d="M3 2.5h18v2H3v-2Z"/><path d="M11.2 4.5h1.6v2.2h-1.6V4.5ZM5.7 4.5h1.6v6.6H5.7V4.5Zm11 0h1.6v6.6h-1.6V4.5Z"/><circle cx="12" cy="10" r="3.4"/><circle cx="6.5" cy="15.2" r="3.4"/><circle cx="17.5" cy="15.2" r="3.4"/>',
+  liquor:
+    '<path d="M10 2h4v4.3c1.8.9 3 2.7 3 4.7v9a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20v-9c0-2 1.2-3.8 3-4.7V2Z"/>',
+  pharmacy:
+    '<path fill-rule="evenodd" d="M14.6 3.4a4.9 4.9 0 0 1 6.9 6.9L10.3 21.5a4.9 4.9 0 0 1-6.9-6.9L14.6 3.4Zm-5.1 8.2-4.6 4.6a2.6 2.6 0 0 0 3.7 3.7l4.6-4.6-3.7-3.7Z"/>',
 };
 
 /** GTA VI 雷达剪影高对比实机配色（白 / 珊瑚粉 / 琥珀金 / 海湾青 / 执法蓝） */
@@ -98,6 +110,12 @@ export const BLIP_COLORS: Record<BlipIconType, string> = {
   enterable: '#2dd4bf',
   landmark: '#fbbf24',
   building: '#cbd5e1',
+  jewelry: '#67e8f9',
+  bank: '#4ade80',
+  pawn: '#f59e0b',
+  grocery: '#38bdf8',
+  liquor: '#a78bfa',
+  pharmacy: '#34d399',
 };
 
 /** 用户自定义路标预设色板 */

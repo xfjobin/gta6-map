@@ -68,7 +68,13 @@ export type BlipIconType =
   | 'event'
   | 'enterable'
   | 'landmark'
-  | 'building';
+  | 'building'
+  | 'jewelry'
+  | 'bank'
+  | 'pawn'
+  | 'grocery'
+  | 'liquor'
+  | 'pharmacy';
 
 /** 地标分类元数据 */
 export interface LandmarkCategoryMeta {

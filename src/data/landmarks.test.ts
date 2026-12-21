@@ -70,7 +70,7 @@ describe('public/data/landmarks-cn.json 真实数据集完整性', () => {
 
     expect(validCategories.size).toBe(10);
     expect(CORE_GAME_CATEGORIES).toHaveLength(9);
-    expect(validBlips.size).toBe(28);
+    expect(validBlips.size).toBe(34);
 
     const categoryCounts = new Map<LandmarkCategory, number>();
     const blipCounts = new Map<BlipIconType, number>();

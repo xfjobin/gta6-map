@@ -14,6 +14,7 @@ import type {
   RealLandmark,
 } from '../types/map';
 import { gameDistanceMeters } from '../utils/coords';
+import { refineDataset } from './refineLandmarks';
 
 const DATASET_URL = `${(import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/')}data/landmarks-cn.json`;
 
@@ -33,7 +34,7 @@ export function loadLandmarksDataset(): Promise<LandmarksDataset> {
         if (!data || !Array.isArray(data.landmarks) || !Array.isArray(data.areas)) {
           throw new Error('Landmark dataset format invalid');
         }
-        return data;
+        return refineDataset(data);
       })
       .catch((err) => {
         cachedDatasetPromise = null;

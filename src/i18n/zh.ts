@@ -250,7 +250,7 @@ export const ZH_MESSAGES: Messages = {
   },
   unnamedCategories: {
     personal: '住宿建筑',
-    weapons_crime: '武器与黑市点位',
+    weapons_crime: '未命名枪店或销赃点',
     vehicle_services: '载具服务设施',
     shops_style: '商业零售建筑',
     food_nightlife: '餐饮娱乐场所',
@@ -296,6 +296,12 @@ export const ZH_MESSAGES: Messages = {
     enterable: '可进入建筑',
     landmark: '地标与自然',
     building: '建筑',
+    jewelry: '珠宝店',
+    bank: '银行',
+    pawn: '当铺',
+    grocery: '超市与市场',
+    liquor: '酒类商店',
+    pharmacy: '药店',
   },
   tags: {
     '#safehouse': '安全屋',

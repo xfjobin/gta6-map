@@ -16,6 +16,9 @@ const ROBBERY_TYPES: ReadonlySet<BlipIconType> = new Set<BlipIconType>([
   'safehouse',
   'clothes',
   'fence',
+  'pawn',
+  'bank',
+  'jewelry',
 ]);
 
 const PARKING_RE = /\bparking\b|\bcar ?park\b/i;
