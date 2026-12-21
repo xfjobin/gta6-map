@@ -35,7 +35,7 @@ const RULES: Rule[] = [
     result: { blipType: 'pawn', category: 'weapons_crime', lodPriority: 1 },
   },
   {
-    test: (n, t) => t.has('#fence') || t.has('fence'),
+    test: (_n, t) => t.has('#fence') || t.has('fence'),
     result: { blipType: 'fence', category: 'weapons_crime', lodPriority: 1 },
   },
   {
