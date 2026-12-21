@@ -57,7 +57,7 @@ const RULES: Rule[] = [
     result: { blipType: 'gas', category: 'vehicle_services', lodPriority: 1 },
   },
   {
-    test: (n, t) => t.has('#garage'),
+    test: (_n, t) => t.has('#garage'),
     result: { blipType: 'garage', category: 'personal', lodPriority: 2 },
   },
   {
@@ -93,7 +93,7 @@ const RULES: Rule[] = [
     result: { blipType: 'clothes', category: 'shops_style', lodPriority: 2 },
   },
   {
-    test: (n, t) => t.has('#streetfood') || t.has('#deli') || t.has('#delit') || t.has('#ice'),
+    test: (_n, t) => t.has('#streetfood') || t.has('#deli') || t.has('#delit') || t.has('#ice'),
     result: { blipType: 'food', category: 'food_nightlife', lodPriority: 2 },
   },
   {
