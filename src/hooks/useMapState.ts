@@ -907,6 +907,10 @@ export function useMapState() {
       }
       return next;
     });
+    // All also brings back every hidden type and leaves Only / Robbery
+    setHiddenBlipTypes(new Set());
+    setEnterableMode('all');
+    setActivePreset(null);
   }, []);
 
   const clearAllCategories = useCallback(() => {

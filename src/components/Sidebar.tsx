@@ -677,6 +677,22 @@ export function Sidebar({
                   </div>
                 </div>
 
+                {searchQuery.trim() && (
+                  <div className="mx-4 mb-2 flex items-center justify-between gap-2 rounded-lg bg-[var(--accent-sky)]/[0.12] px-3 py-1.5 text-[12px] text-[var(--text-secondary)]">
+                    <span className="min-w-0 truncate">
+                      {locale === 'en' ? 'Map filtered by search: ' : '地图按搜索筛选：'}
+                      <span className="font-semibold text-[var(--text-primary)]">{searchQuery.trim()}</span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onSearchChange('')}
+                      className="hud-transition shrink-0 font-semibold text-[var(--accent-sky)] hover:underline"
+                    >
+                      {locale === 'en' ? 'Clear' : '清除'}
+                    </button>
+                  </div>
+                )}
+
                 <div className="divide-y divide-white/[0.07]">
                   {CORE_LEGEND_CATEGORIES.filter((cat) => (categoryBlipTypes[cat.id] ?? []).length > 0).map((cat) => {
                     const active = activeCategories.has(cat.id);
