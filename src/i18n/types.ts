@@ -69,6 +69,8 @@ export interface Messages {
       enterableOnly: string;
       enterableHide: string;
       enterableAria: string;
+      realWorld: string;
+      realWorldAria: string;
       hideCollected: string;
       hideCollectedAria: string;
       worldBuildings: string;
@@ -82,6 +84,11 @@ export interface Messages {
     categoryEmpty: string;
     nearestFiveHeading: string;
     typesHeading: string;
+    presets: {
+      heading: string;
+      robbery: string;
+      hints: { robbery: string };
+    };
     typesShowAll: string;
     typeToggleAria: (name: string) => string;
     progress: {

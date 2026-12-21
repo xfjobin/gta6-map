@@ -67,6 +67,8 @@ export const EN_MESSAGES: Messages = {
       enterableOnly: 'Only',
       enterableHide: 'Hide',
       enterableAria: 'Plain enterable buildings: show all, only them, or hide them',
+      realWorld: 'Real-World Matches',
+      realWorldAria: 'Show unnamed places matched to real-world Florida locations, and real-world details',
       hideCollected: 'Hide Collected',
       hideCollectedAria: 'Hide collected landmarks',
       worldBuildings: 'Building Archive',
@@ -80,6 +82,14 @@ export const EN_MESSAGES: Messages = {
     categoryEmpty: 'No matching spots in this category under current filters.',
     nearestFiveHeading: '5 Closest to Viewport Center',
     typesHeading: 'Types',
+    presets: {
+      heading: 'Quick Filters',
+      robbery: 'Robbery',
+      hints: {
+        robbery:
+          "Pay 'n' Spray and mod shops, gas stations, parking garages and lots, safehouses, clothing stores, fences and pawn shops, banks and jewelers. Other filters are paused.",
+      },
+    },
     typesShowAll: 'Show all types',
     typeToggleAria: (name) => `Show or hide ${name}`,
     progress: {

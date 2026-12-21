@@ -67,6 +67,8 @@ export const ZH_MESSAGES: Messages = {
       enterableOnly: '仅显示',
       enterableHide: '隐藏',
       enterableAria: '普通可进入建筑：全部、仅显示或隐藏',
+      realWorld: '现实原型匹配',
+      realWorldAria: '显示与现实佛罗里达地点匹配的未命名地点及现实对照信息',
       hideCollected: '隐藏已探索',
       hideCollectedAria: '隐藏已探索地标',
       worldBuildings: '社区建筑档案',
@@ -80,6 +82,13 @@ export const ZH_MESSAGES: Messages = {
     categoryEmpty: '当前筛选条件下该分类暂无匹配地点。',
     nearestFiveHeading: '距当前视口中心最近 5 处',
     typesHeading: '类型',
+    presets: {
+      heading: '快捷筛选',
+      robbery: '抢劫',
+      hints: {
+        robbery: '喷漆店与改装店、加油站、停车场与立体车库、安全屋、服装店、销赃点与当铺、银行与珠宝店。其他筛选暂停。',
+      },
+    },
     typesShowAll: '显示全部类型',
     typeToggleAria: (name) => `显示或隐藏${name}`,
     progress: {

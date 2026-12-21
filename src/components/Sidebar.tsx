@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { LANDMARK_CATEGORIES, LANDMARK_CATEGORY_MAP } from '../data/categories';
 import { sortLandmarksByDistance } from '../data/landmarksLoader';
+import { QUICK_PRESETS, type QuickPreset } from '../data/presets';
 import type { ImportResult, MapViewport } from '../hooks/useMapState';
 import {
   getCategoryLabel,
@@ -62,6 +63,11 @@ interface SidebarProps {
   blipTypeCounts: Record<BlipIconType, number>;
   categoryBlipTypes: Record<LandmarkCategory, BlipIconType[]>;
   plainEnterableCount: number;
+  showRealWorld: boolean;
+  onShowRealWorldChange: (v: boolean) => void;
+  realWorldOnlyCount: number;
+  activePreset: QuickPreset | null;
+  onActivePresetChange: (preset: QuickPreset | null) => void;
   hideCollected: boolean;
   onHideCollectedChange: (v: boolean) => void;
   showWorldBuildings: boolean;
@@ -148,6 +154,11 @@ export function Sidebar({
   blipTypeCounts,
   categoryBlipTypes,
   plainEnterableCount,
+  showRealWorld,
+  onShowRealWorldChange,
+  realWorldOnlyCount,
+  activePreset,
+  onActivePresetChange,
   hideCollected,
   onHideCollectedChange,
   showWorldBuildings,
@@ -454,6 +465,37 @@ export function Sidebar({
 
               {/* 精简行内显示开关 */}
               <div className="space-y-2.5 px-4 py-3 text-[13px]">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--text-primary)]">{t.sidebar.presets.heading}</span>
+                    <div className="flex items-center gap-1.5">
+                      {QUICK_PRESETS.map((preset) => {
+                        const on = activePreset === preset;
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            aria-pressed={on}
+                            onClick={() => onActivePresetChange(on ? null : preset)}
+                            className={`hud-transition h-6 rounded-md px-2.5 text-[12px] font-semibold ${
+                              on
+                                ? 'bg-[var(--accent-primary)] text-white'
+                                : 'bg-white/[0.06] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                            }`}
+                          >
+                            {t.sidebar.presets[preset]}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  {activePreset && (
+                    <p className="mt-1.5 text-[12px] leading-snug text-[var(--text-muted)]">
+                      {t.sidebar.presets.hints[activePreset]}
+                    </p>
+                  )}
+                </div>
+
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[var(--text-primary)]">
                     {t.sidebar.filters.enterable}
@@ -492,6 +534,21 @@ export function Sidebar({
                       );
                     })}
                   </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-primary)]">
+                    {t.sidebar.filters.realWorld}
+                    <span className="tabular ml-1.5 text-[var(--text-muted)]">
+                      {realWorldOnlyCount.toLocaleString()}
+                    </span>
+                  </span>
+                  <ToggleSwitch
+                    checked={showRealWorld}
+                    onChange={() => onShowRealWorldChange(!showRealWorld)}
+                    accentVar="var(--accent-sky)"
+                    ariaLabel={t.sidebar.filters.realWorldAria}
+                  />
                 </div>
 
                 <div className="flex items-center justify-between gap-2">

@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ALL_BLIP_ICON_TYPES, CORE_GAME_CATEGORIES, LANDMARK_CATEGORIES } from '../data/categories';
 import { loadLandmarksDataset, searchLandmarks } from '../data/landmarksLoader';
+import { matchesPreset, type QuickPreset } from '../data/presets';
 import { detectBrowserLocale, getMessages, parseUrlLocale } from '../i18n';
 import type {
   BlipIconType,
@@ -76,6 +77,12 @@ interface StoredFilters {
   hiddenTypes: BlipIconType[];
   enterableMode: EnterableFilterMode;
   hideCollected: boolean;
+  showRealWorld: boolean;
+}
+
+/** Unnamed places whose only detail is a community real-world (Florida) match */
+export function isRealWorldOnly(item: RealLandmark): boolean {
+  return !item.isNamed && Boolean(item.realWorldAddress || item.realWorldLatLng);
 }
 
 const VALID_CATEGORY_IDS: ReadonlySet<string> = new Set<string>(LANDMARK_CATEGORIES.map((c) => c.id));
@@ -95,7 +102,13 @@ export function readStoredFilters(): StoredFilters | null {
       : [];
     const enterableMode: EnterableFilterMode =
       parsed.enterableMode === 'only' || parsed.enterableMode === 'hide' ? parsed.enterableMode : 'all';
-    return { categories, hiddenTypes, enterableMode, hideCollected: parsed.hideCollected === true };
+    return {
+      categories,
+      hiddenTypes,
+      enterableMode,
+      hideCollected: parsed.hideCollected === true,
+      showRealWorld: parsed.showRealWorld === true,
+    };
   } catch {
     return null;
   }
@@ -450,6 +463,9 @@ export function useMapState() {
     () => storedFilters?.enterableMode ?? 'all',
   );
   const [hideCollected, setHideCollected] = useState<boolean>(() => storedFilters?.hideCollected ?? false);
+  const [activePreset, setActivePreset] = useState<QuickPreset | null>(null);
+  // Real-world matches are off by default
+  const [showRealWorld, setShowRealWorld] = useState<boolean>(() => storedFilters?.showRealWorld ?? false);
 
   useEffect(() => {
     writeStoredFilters({
@@ -457,8 +473,9 @@ export function useMapState() {
       hiddenTypes: [...hiddenBlipTypes],
       enterableMode,
       hideCollected,
+      showRealWorld,
     });
-  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected]);
+  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected, showRealWorld]);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const [selectedPoiId, setSelection] = useState<string | null>(initialHash.poi ?? null);
@@ -607,9 +624,10 @@ export function useMapState() {
       if (enterableMode === 'only' && item.blipType !== 'enterable') return false;
       if (enterableMode === 'hide' && item.blipType === 'enterable') return false;
       if (hideCollected && collectedIds.has(item.id)) return false;
+      if (!showRealWorld && isRealWorldOnly(item)) return false;
       return true;
     });
-  }, [dataset, searchQuery, enterableMode, hideCollected, collectedIds]);
+  }, [dataset, searchQuery, enterableMode, hideCollected, collectedIds, showRealWorld]);
 
   /** Count per type, before hidden types are taken out */
   const blipTypeCounts = useMemo(() => {
@@ -656,9 +674,37 @@ export function useMapState() {
   }, [baseFilteredLandmarks]);
 
   const filteredLandmarks = useMemo(() => {
+    if (activePreset && dataset) {
+      // A preset is its own view: search and hide-collected still apply, other filters don't
+      const trimmed = searchQuery.trim();
+      const candidates = trimmed
+        ? searchLandmarks(dataset.landmarks, trimmed, dataset.landmarks.length)
+        : dataset.landmarks;
+      return candidates.filter(
+        (item) => matchesPreset(activePreset, item) && !(hideCollected && collectedIds.has(item.id)),
+      );
+    }
     if (enterableMode === 'only') return baseFilteredLandmarks;
     return baseFilteredLandmarks.filter((item) => activeCategories.has(item.category));
-  }, [baseFilteredLandmarks, activeCategories, enterableMode]);
+  }, [
+    baseFilteredLandmarks,
+    activeCategories,
+    enterableMode,
+    activePreset,
+    dataset,
+    searchQuery,
+    hideCollected,
+    collectedIds,
+  ]);
+
+  /** Unnamed real-world matches outside the Building Archive */
+  const realWorldOnlyCount = useMemo(
+    () =>
+      (dataset?.landmarks ?? []).filter(
+        (item) => item.category !== 'world_buildings' && isRealWorldOnly(item),
+      ).length,
+    [dataset],
+  );
 
   /** Plain enterable buildings in the dataset (no other type) */
   const plainEnterableCount = useMemo(
@@ -955,6 +1001,11 @@ export function useMapState() {
     blipTypeCounts,
     categoryBlipTypes,
     plainEnterableCount,
+    showRealWorld,
+    setShowRealWorld,
+    activePreset,
+    setActivePreset,
+    realWorldOnlyCount,
     hideCollected,
     setHideCollected,
     searchQuery,

@@ -38,6 +38,7 @@ interface PoiDetailDrawerProps {
   onFlyToCoord: (coord: GameCoord, zoom?: number) => void;
   onSelectLandmark: (landmark: RealLandmark) => void;
   onBuildShareUrl: (landmark: RealLandmark) => string;
+  showRealWorld: boolean;
 }
 
 /** 构造安全的 OpenStreetMap 现实坐标外链，校验经纬度范围防非法协议或畸形参数 */
@@ -73,6 +74,7 @@ export function PoiDetailDrawer({
   onFlyToCoord,
   onSelectLandmark,
   onBuildShareUrl,
+  showRealWorld,
 }: PoiDetailDrawerProps) {
   const { locale, t } = useI18n();
   const [copied, setCopied] = useState(false);
@@ -107,7 +109,7 @@ export function PoiDetailDrawer({
   const locationLine = getLandmarkLocationLine(landmark, locale);
   const categoryLabel = getCategoryLabel(landmark.category, locale);
   const osmUrl = buildSafeOsmUrl(landmark.realWorldLatLng, landmark.realWorldAddress);
-  const hasRealWorldInfo = Boolean(landmark.realWorldAddress || landmark.realWorldLatLng);
+  const hasRealWorldInfo = showRealWorld && Boolean(landmark.realWorldAddress || landmark.realWorldLatLng);
 
   const handleCopyLink = async () => {
     const url = onBuildShareUrl(landmark);

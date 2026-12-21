@@ -245,6 +245,11 @@ export function App() {
           blipTypeCounts={state.blipTypeCounts}
           categoryBlipTypes={state.categoryBlipTypes}
           plainEnterableCount={state.plainEnterableCount}
+          showRealWorld={state.showRealWorld}
+          onShowRealWorldChange={state.setShowRealWorld}
+          realWorldOnlyCount={state.realWorldOnlyCount}
+          activePreset={state.activePreset}
+          onActivePresetChange={state.setActivePreset}
           hideCollected={state.hideCollected}
           onHideCollectedChange={state.setHideCollected}
           showWorldBuildings={state.showWorldBuildings}
@@ -290,6 +295,7 @@ export function App() {
             onFlyToCoord={handleFlyToCoord}
             onSelectLandmark={handleSelectLandmark}
             onBuildShareUrl={state.buildShareUrl}
+            showRealWorld={state.showRealWorld}
           />
 
           {/* 底部实时坐标、区域与比例尺遥测栏 */}
