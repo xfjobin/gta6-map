@@ -66,7 +66,7 @@ export const ZH_MESSAGES: Messages = {
       enterableAll: '全部',
       enterableOnly: '仅显示',
       enterableHide: '隐藏',
-      enterableAria: '可进入建筑筛选',
+      enterableAria: '普通可进入建筑：全部、仅显示或隐藏',
       hideCollected: '隐藏已探索',
       hideCollectedAria: '隐藏已探索地标',
       worldBuildings: '社区建筑档案',

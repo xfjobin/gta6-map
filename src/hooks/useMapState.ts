@@ -602,8 +602,10 @@ export function useMapState() {
       : dataset.landmarks;
 
     return candidates.filter((item) => {
-      if (enterableMode === 'only' && !item.isEnterable) return false;
-      if (enterableMode === 'hide' && item.isEnterable) return false;
+      // "Enterable" means the plain enterable buildings: places with no other type
+      // (shops, bars, Ammu-Nations and so on keep their own icons and filters)
+      if (enterableMode === 'only' && item.blipType !== 'enterable') return false;
+      if (enterableMode === 'hide' && item.blipType === 'enterable') return false;
       if (hideCollected && collectedIds.has(item.id)) return false;
       return true;
     });
@@ -640,9 +642,10 @@ export function useMapState() {
 
   /** 不含分类开关的基准筛选集合，供 9+1 分类计数与近距展开使用 */
   const baseFilteredLandmarks = useMemo(() => {
-    if (hiddenBlipTypes.size === 0) return preTypeLandmarks;
+    // Only mode is its own view: ignore hidden types so it never comes up empty
+    if (enterableMode === 'only' || hiddenBlipTypes.size === 0) return preTypeLandmarks;
     return preTypeLandmarks.filter((item) => !hiddenBlipTypes.has(item.blipType));
-  }, [preTypeLandmarks, hiddenBlipTypes]);
+  }, [preTypeLandmarks, hiddenBlipTypes, enterableMode]);
 
   const categoryCounts = useMemo(() => {
     const counts = createEmptyCategoryCounts();
@@ -653,8 +656,15 @@ export function useMapState() {
   }, [baseFilteredLandmarks]);
 
   const filteredLandmarks = useMemo(() => {
+    if (enterableMode === 'only') return baseFilteredLandmarks;
     return baseFilteredLandmarks.filter((item) => activeCategories.has(item.category));
-  }, [baseFilteredLandmarks, activeCategories]);
+  }, [baseFilteredLandmarks, activeCategories, enterableMode]);
+
+  /** Plain enterable buildings in the dataset (no other type) */
+  const plainEnterableCount = useMemo(
+    () => (dataset?.landmarks ?? []).filter((item) => item.blipType === 'enterable').length,
+    [dataset],
+  );
 
   const progressStats = useMemo(() => {
     const totalCount = dataset?.meta.totalCount ?? 0;
@@ -944,6 +954,7 @@ export function useMapState() {
     showBlipTypes,
     blipTypeCounts,
     categoryBlipTypes,
+    plainEnterableCount,
     hideCollected,
     setHideCollected,
     searchQuery,

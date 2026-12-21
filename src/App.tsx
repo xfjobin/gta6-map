@@ -244,6 +244,7 @@ export function App() {
           onShowBlipTypes={state.showBlipTypes}
           blipTypeCounts={state.blipTypeCounts}
           categoryBlipTypes={state.categoryBlipTypes}
+          plainEnterableCount={state.plainEnterableCount}
           hideCollected={state.hideCollected}
           onHideCollectedChange={state.setHideCollected}
           showWorldBuildings={state.showWorldBuildings}

@@ -61,6 +61,7 @@ interface SidebarProps {
   onShowBlipTypes: (types: readonly BlipIconType[]) => void;
   blipTypeCounts: Record<BlipIconType, number>;
   categoryBlipTypes: Record<LandmarkCategory, BlipIconType[]>;
+  plainEnterableCount: number;
   hideCollected: boolean;
   onHideCollectedChange: (v: boolean) => void;
   showWorldBuildings: boolean;
@@ -146,6 +147,7 @@ export function Sidebar({
   onShowBlipTypes,
   blipTypeCounts,
   categoryBlipTypes,
+  plainEnterableCount,
   hideCollected,
   onHideCollectedChange,
   showWorldBuildings,
@@ -456,7 +458,7 @@ export function Sidebar({
                   <span className="text-[var(--text-primary)]">
                     {t.sidebar.filters.enterable}
                     <span className="tabular ml-1.5 text-[var(--accent-teal)]">
-                      {progressStats.enterableTotalCount.toLocaleString()}
+                      {plainEnterableCount.toLocaleString()}
                     </span>
                   </span>
                   <div

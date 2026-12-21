@@ -62,11 +62,11 @@ export const EN_MESSAGES: Messages = {
     filters: {
       onlyEnterable: 'Enterable Only',
       onlyEnterableAria: 'Show enterable interiors only',
-      enterable: 'Enterable',
+      enterable: 'Enterable Buildings',
       enterableAll: 'All',
       enterableOnly: 'Only',
       enterableHide: 'Hide',
-      enterableAria: 'Enterable interiors filter',
+      enterableAria: 'Plain enterable buildings: show all, only them, or hide them',
       hideCollected: 'Hide Collected',
       hideCollectedAria: 'Hide collected landmarks',
       worldBuildings: 'Building Archive',
