@@ -134,7 +134,7 @@ describe('i18n runtime & dictionaries', () => {
     expect(getLandmarkLocationLine(SAMPLE_NAMED_LANDMARK, 'zh')).toBe('罪恶都市海滩 · 海洋海滩');
     expect(getLandmarkLocationLine(SAMPLE_NAMED_LANDMARK, 'en')).toBe('Vice City Beach · Ocean Beach');
 
-    expect(getCategoryLabel('personal', 'en')).toBe('Safehouses & Lodging');
+    expect(getCategoryLabel('personal', 'en')).toBe('Personal');
     expect(formatLocalizedTag('enterable', 'en')).toBe('Enterable');
     expect(formatLocalizedTag('enterable', 'zh')).toBe('可进入室内');
     expect(formatLocalizedTag('church', 'zh')).toBe('教堂');
