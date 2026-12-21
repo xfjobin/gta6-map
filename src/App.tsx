@@ -237,8 +237,13 @@ export function App() {
           onSearchChange={state.setSearchQuery}
           searchInputRef={searchInputRef}
           focusSearchNonce={focusSearchNonce}
-          onlyEnterable={state.onlyEnterable}
-          onOnlyEnterableChange={state.setOnlyEnterable}
+          enterableMode={state.enterableMode}
+          onEnterableModeChange={state.setEnterableMode}
+          hiddenBlipTypes={state.hiddenBlipTypes}
+          onToggleBlipType={state.toggleBlipType}
+          onShowBlipTypes={state.showBlipTypes}
+          blipTypeCounts={state.blipTypeCounts}
+          categoryBlipTypes={state.categoryBlipTypes}
           hideCollected={state.hideCollected}
           onHideCollectedChange={state.setHideCollected}
           showWorldBuildings={state.showWorldBuildings}

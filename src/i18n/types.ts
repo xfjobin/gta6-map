@@ -5,7 +5,7 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 GEMINI.md
  */
 
-import type { LandmarkCategory, Locale } from '../types/map';
+import type { BlipIconType, LandmarkCategory, Locale } from '../types/map';
 
 export type LodTierKey = 'overview' | 'regional' | 'district' | 'street' | 'building';
 
@@ -64,6 +64,11 @@ export interface Messages {
     filters: {
       onlyEnterable: string;
       onlyEnterableAria: string;
+      enterable: string;
+      enterableAll: string;
+      enterableOnly: string;
+      enterableHide: string;
+      enterableAria: string;
       hideCollected: string;
       hideCollectedAria: string;
       worldBuildings: string;
@@ -76,6 +81,9 @@ export interface Messages {
     categoryToggleAria: (name: string) => string;
     categoryEmpty: string;
     nearestFiveHeading: string;
+    typesHeading: string;
+    typesShowAll: string;
+    typeToggleAria: (name: string) => string;
     progress: {
       allPoints: string;
       coreLegend: string;
@@ -195,6 +203,7 @@ export interface Messages {
   unnamedCategories: Record<LandmarkCategory, string>;
   lodTiers: Record<LodTierKey, { name: string; detail: string }>;
   tags: Record<string, string>;
+  blipTypes: Record<BlipIconType, string>;
   travel: {
     minutesSeconds: (mins: number, secs: number) => string;
     secondsOnly: (secs: number) => string;

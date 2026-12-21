@@ -26,7 +26,9 @@ import {
   useI18n,
 } from '../i18n';
 import type {
+  BlipIconType,
   CustomPin,
+  EnterableFilterMode,
   GameCoord,
   LandmarkCategory,
   LandmarksDataset,
@@ -52,8 +54,13 @@ interface SidebarProps {
   onSearchChange: (q: string) => void;
   searchInputRef: RefObject<HTMLInputElement | null>;
   focusSearchNonce?: number;
-  onlyEnterable: boolean;
-  onOnlyEnterableChange: (v: boolean) => void;
+  enterableMode: EnterableFilterMode;
+  onEnterableModeChange: (mode: EnterableFilterMode) => void;
+  hiddenBlipTypes: Set<BlipIconType>;
+  onToggleBlipType: (type: BlipIconType) => void;
+  onShowBlipTypes: (types: readonly BlipIconType[]) => void;
+  blipTypeCounts: Record<BlipIconType, number>;
+  categoryBlipTypes: Record<LandmarkCategory, BlipIconType[]>;
   hideCollected: boolean;
   onHideCollectedChange: (v: boolean) => void;
   showWorldBuildings: boolean;
@@ -132,8 +139,13 @@ export function Sidebar({
   onSearchChange,
   searchInputRef,
   focusSearchNonce = 0,
-  onlyEnterable,
-  onOnlyEnterableChange,
+  enterableMode,
+  onEnterableModeChange,
+  hiddenBlipTypes,
+  onToggleBlipType,
+  onShowBlipTypes,
+  blipTypeCounts,
+  categoryBlipTypes,
   hideCollected,
   onHideCollectedChange,
   showWorldBuildings,
@@ -442,17 +454,42 @@ export function Sidebar({
               <div className="space-y-2.5 px-4 py-3 text-[13px]">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[var(--text-primary)]">
-                    {t.sidebar.filters.onlyEnterable}
+                    {t.sidebar.filters.enterable}
                     <span className="tabular ml-1.5 text-[var(--accent-teal)]">
                       {progressStats.enterableTotalCount.toLocaleString()}
                     </span>
                   </span>
-                  <ToggleSwitch
-                    checked={onlyEnterable}
-                    onChange={() => onOnlyEnterableChange(!onlyEnterable)}
-                    accentVar="var(--accent-teal)"
-                    ariaLabel={t.sidebar.filters.onlyEnterableAria}
-                  />
+                  <div
+                    role="radiogroup"
+                    aria-label={t.sidebar.filters.enterableAria}
+                    className="flex shrink-0 items-center rounded-lg bg-white/[0.06] p-0.5"
+                  >
+                    {(
+                      [
+                        ['all', t.sidebar.filters.enterableAll],
+                        ['only', t.sidebar.filters.enterableOnly],
+                        ['hide', t.sidebar.filters.enterableHide],
+                      ] as const
+                    ).map(([mode, label]) => {
+                      const selected = enterableMode === mode;
+                      return (
+                        <button
+                          key={mode}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          onClick={() => onEnterableModeChange(mode)}
+                          className={`hud-transition h-6 rounded-md px-2 text-[12px] font-medium ${
+                            selected
+                              ? 'bg-[var(--accent-teal)] text-[#04201c]'
+                              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                          }`}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
@@ -564,6 +601,49 @@ export function Sidebar({
 
                         {isExpanded && (
                           <div className="bg-black/25 px-4 py-1.5">
+                            {(categoryBlipTypes[cat.id]?.length ?? 0) > 1 && (
+                              <div className="pb-2 pt-1">
+                                <div className="flex items-center justify-between py-1 text-[13px] text-[var(--text-muted)]">
+                                  <span>{t.sidebar.typesHeading}</span>
+                                  {categoryBlipTypes[cat.id].some((type) => hiddenBlipTypes.has(type)) && (
+                                    <button
+                                      type="button"
+                                      onClick={() => onShowBlipTypes(categoryBlipTypes[cat.id])}
+                                      className="hud-transition text-[13px] text-[var(--accent-sky)] hover:underline"
+                                    >
+                                      {t.sidebar.typesShowAll}
+                                    </button>
+                                  )}
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {categoryBlipTypes[cat.id].map((type) => {
+                                    const shown = !hiddenBlipTypes.has(type);
+                                    const typeLabel = t.blipTypes[type];
+                                    return (
+                                      <button
+                                        key={type}
+                                        type="button"
+                                        aria-pressed={shown}
+                                        aria-label={t.sidebar.typeToggleAria(typeLabel)}
+                                        onClick={() => onToggleBlipType(type)}
+                                        className={`hud-transition inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium ${
+                                          shown
+                                            ? 'border-white/20 bg-white/[0.08] text-[var(--text-primary)]'
+                                            : 'border-white/10 bg-transparent text-[var(--text-muted)] line-through decoration-white/30'
+                                        }`}
+                                        style={shown ? { borderColor: `${cat.color}66` } : undefined}
+                                      >
+                                        <BlipSvgIcon blipType={type} size={13} color={shown ? cat.color : '#64748b'} />
+                                        <span>{typeLabel}</span>
+                                        <span className="tabular text-[var(--text-muted)]">
+                                          {(blipTypeCounts[type] ?? 0).toLocaleString()}
+                                        </span>
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            )}
                             {expandedNearestFive.length === 0 ? (
                               <p className="py-2 text-[13px] text-[var(--text-muted)]">
                                 {t.sidebar.categoryEmpty}

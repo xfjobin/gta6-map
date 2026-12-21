@@ -6,11 +6,13 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CORE_GAME_CATEGORIES } from '../data/categories';
+import { ALL_BLIP_ICON_TYPES, CORE_GAME_CATEGORIES, LANDMARK_CATEGORIES } from '../data/categories';
 import { loadLandmarksDataset, searchLandmarks } from '../data/landmarksLoader';
 import { detectBrowserLocale, getMessages, parseUrlLocale } from '../i18n';
 import type {
+  BlipIconType,
   CustomPin,
+  EnterableFilterMode,
   GameCoord,
   LandmarkCategory,
   LandmarksDataset,
@@ -65,6 +67,48 @@ const VALID_VIEW_MODES: ReadonlySet<TileViewMode> = new Set([
 ]);
 
 const CORE_CATEGORY_SET: ReadonlySet<LandmarkCategory> = new Set(CORE_GAME_CATEGORIES);
+
+/** Map filters (categories, hidden types, enterable mode, hide collected) kept between visits */
+export const FILTERS_STORAGE_KEY = 'gta6-leonida-filters-v1';
+
+interface StoredFilters {
+  categories: LandmarkCategory[];
+  hiddenTypes: BlipIconType[];
+  enterableMode: EnterableFilterMode;
+  hideCollected: boolean;
+}
+
+const VALID_CATEGORY_IDS: ReadonlySet<string> = new Set<string>(LANDMARK_CATEGORIES.map((c) => c.id));
+const VALID_BLIP_TYPES: ReadonlySet<string> = new Set<string>(ALL_BLIP_ICON_TYPES);
+
+export function readStoredFilters(): StoredFilters | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    const raw = window.localStorage.getItem(FILTERS_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredFilters>;
+    const categories = Array.isArray(parsed.categories)
+      ? (parsed.categories.filter((c) => VALID_CATEGORY_IDS.has(c)) as LandmarkCategory[])
+      : [...CORE_GAME_CATEGORIES];
+    const hiddenTypes = Array.isArray(parsed.hiddenTypes)
+      ? (parsed.hiddenTypes.filter((b) => VALID_BLIP_TYPES.has(b)) as BlipIconType[])
+      : [];
+    const enterableMode: EnterableFilterMode =
+      parsed.enterableMode === 'only' || parsed.enterableMode === 'hide' ? parsed.enterableMode : 'all';
+    return { categories, hiddenTypes, enterableMode, hideCollected: parsed.hideCollected === true };
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredFilters(filters: StoredFilters) {
+  try {
+    if (typeof window === 'undefined') return;
+    window.localStorage.setItem(FILTERS_STORAGE_KEY, JSON.stringify(filters));
+  } catch {
+    // storage full or blocked: filters just won't be remembered
+  }
+}
 
 function createEmptyCategoryCounts(): Record<LandmarkCategory, number> {
   return {
@@ -395,11 +439,26 @@ export function useMapState() {
   }, [editState]);
 
   // 默认仅勾选 GTA VI 实机 9 大核心分类，world_buildings 默认关闭
+  const storedFilters = useMemo(() => readStoredFilters(), []);
   const [activeCategories, setActiveCategories] = useState<Set<LandmarkCategory>>(
-    () => new Set<LandmarkCategory>(CORE_GAME_CATEGORIES),
+    () => new Set<LandmarkCategory>(storedFilters?.categories ?? CORE_GAME_CATEGORIES),
   );
-  const [onlyEnterable, setOnlyEnterable] = useState<boolean>(false);
-  const [hideCollected, setHideCollected] = useState<boolean>(false);
+  const [hiddenBlipTypes, setHiddenBlipTypes] = useState<Set<BlipIconType>>(
+    () => new Set<BlipIconType>(storedFilters?.hiddenTypes ?? []),
+  );
+  const [enterableMode, setEnterableMode] = useState<EnterableFilterMode>(
+    () => storedFilters?.enterableMode ?? 'all',
+  );
+  const [hideCollected, setHideCollected] = useState<boolean>(() => storedFilters?.hideCollected ?? false);
+
+  useEffect(() => {
+    writeStoredFilters({
+      categories: [...activeCategories],
+      hiddenTypes: [...hiddenBlipTypes],
+      enterableMode,
+      hideCollected,
+    });
+  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected]);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const [selectedPoiId, setSelection] = useState<string | null>(initialHash.poi ?? null);
@@ -534,8 +593,8 @@ export function useMapState() {
     return landmarkById.get(selectedPoiId) ?? null;
   }, [landmarkById, selectedPoiId]);
 
-  /** 不含分类开关的基准筛选集合，供 9+1 分类计数与近距展开使用 */
-  const baseFilteredLandmarks = useMemo(() => {
+  /** Search + enterable + collected filters, before hidden types (used for per-type counts) */
+  const preTypeLandmarks = useMemo(() => {
     if (!dataset) return [];
     const trimmed = searchQuery.trim();
     const candidates = trimmed
@@ -543,11 +602,47 @@ export function useMapState() {
       : dataset.landmarks;
 
     return candidates.filter((item) => {
-      if (onlyEnterable && !item.isEnterable) return false;
+      if (enterableMode === 'only' && !item.isEnterable) return false;
+      if (enterableMode === 'hide' && item.isEnterable) return false;
       if (hideCollected && collectedIds.has(item.id)) return false;
       return true;
     });
-  }, [dataset, searchQuery, onlyEnterable, hideCollected, collectedIds]);
+  }, [dataset, searchQuery, enterableMode, hideCollected, collectedIds]);
+
+  /** Count per type, before hidden types are taken out */
+  const blipTypeCounts = useMemo(() => {
+    const counts = {} as Record<BlipIconType, number>;
+    for (const type of ALL_BLIP_ICON_TYPES) counts[type] = 0;
+    for (const item of preTypeLandmarks) counts[item.blipType] += 1;
+    return counts;
+  }, [preTypeLandmarks]);
+
+  /** Types that exist in each category of the dataset, most common first */
+  const categoryBlipTypes = useMemo(() => {
+    const totals = new Map<LandmarkCategory, Map<BlipIconType, number>>();
+    for (const item of dataset?.landmarks ?? []) {
+      let bucket = totals.get(item.category);
+      if (!bucket) {
+        bucket = new Map();
+        totals.set(item.category, bucket);
+      }
+      bucket.set(item.blipType, (bucket.get(item.blipType) ?? 0) + 1);
+    }
+    const result = {} as Record<LandmarkCategory, BlipIconType[]>;
+    for (const meta of LANDMARK_CATEGORIES) {
+      const bucket = totals.get(meta.id);
+      result[meta.id] = bucket
+        ? [...bucket.entries()].sort((a, b) => b[1] - a[1]).map(([type]) => type)
+        : [];
+    }
+    return result;
+  }, [dataset]);
+
+  /** 不含分类开关的基准筛选集合，供 9+1 分类计数与近距展开使用 */
+  const baseFilteredLandmarks = useMemo(() => {
+    if (hiddenBlipTypes.size === 0) return preTypeLandmarks;
+    return preTypeLandmarks.filter((item) => !hiddenBlipTypes.has(item.blipType));
+  }, [preTypeLandmarks, hiddenBlipTypes]);
 
   const categoryCounts = useMemo(() => {
     const counts = createEmptyCategoryCounts();
@@ -653,6 +748,24 @@ export function useMapState() {
 
   const clearAllCategories = useCallback(() => {
     setActiveCategories(new Set());
+  }, []);
+
+  const toggleBlipType = useCallback((type: BlipIconType) => {
+    setHiddenBlipTypes((prev) => {
+      const next = new Set(prev);
+      if (next.has(type)) next.delete(type);
+      else next.add(type);
+      return next;
+    });
+  }, []);
+
+  const showBlipTypes = useCallback((types: readonly BlipIconType[]) => {
+    setHiddenBlipTypes((prev) => {
+      if (!types.some((type) => prev.has(type))) return prev;
+      const next = new Set(prev);
+      for (const type of types) next.delete(type);
+      return next;
+    });
   }, []);
 
   const toggleCollected = useCallback((landmarkId: string) => {
@@ -824,8 +937,13 @@ export function useMapState() {
     clearAllCategories,
     showWorldBuildings,
     onToggleWorldBuildings,
-    onlyEnterable,
-    setOnlyEnterable,
+    enterableMode,
+    setEnterableMode,
+    hiddenBlipTypes,
+    toggleBlipType,
+    showBlipTypes,
+    blipTypeCounts,
+    categoryBlipTypes,
     hideCollected,
     setHideCollected,
     searchQuery,

@@ -14,6 +14,7 @@ import {
   useState,
 } from 'react';
 import L from 'leaflet';
+import { enableSmoothWheelZoom } from './smoothWheelZoom';
 import { findNearestAreaAt } from '../data/landmarksLoader';
 import {
   getAreaName,
@@ -320,8 +321,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
       maxZoom: MAX_MAP_ZOOM,
       zoomSnap: 0,
       zoomDelta: 0.75,
-      wheelPxPerZoomLevel: 120,
-      wheelDebounceTime: 40,
+      scrollWheelZoom: false,
       bounceAtZoomLimits: false,
       zoomAnimation: true,
       markerZoomAnimation: true,
@@ -337,6 +337,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
       gy: initialViewport.gy,
     });
     map.setView([initLat, initLng], initialViewport.z);
+    const disableSmoothWheelZoom = enableSmoothWheelZoom(map);
 
     const overlayLayer = createOverlayGridLayer(overlays, latestRef.current.locale);
     overlayLayer.addTo(map);
@@ -454,6 +455,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
     setMapReady(true);
 
     return () => {
+      disableSmoothWheelZoom();
       if (cursorRafId !== null) {
         window.cancelAnimationFrame(cursorRafId);
       }

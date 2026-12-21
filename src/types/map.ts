@@ -175,6 +175,9 @@ export interface LODTierInfo {
   metersPerPixel: number;
 }
 
+/** Enterable filter: show all, only enterable, or hide enterable */
+export type EnterableFilterMode = 'all' | 'only' | 'hide';
+
 /** 交互工具模式 */
 export type ToolMode = 'browse' | 'measure' | 'pin';
 
