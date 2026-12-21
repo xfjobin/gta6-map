@@ -288,8 +288,6 @@ interface BlipFrame {
 
 const CREAM: BlipFrame = { shape: 'square', tile: '#f3efe6', glyph: '#111421' };
 const ROBBERY: BlipFrame = { shape: 'octagon', tile: '#8fd694', glyph: '#0d1f12' };
-/** Places with no icon in the game's map: small neutral marker, name on hover */
-const NEUTRAL: BlipFrame = { shape: 'square', tile: '#c3c9d4', glyph: '#39404f', plain: true };
 const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a' };
 const GOLD: BlipFrame = { shape: 'square', tile: '#f2c94c', glyph: '#2a1f05' };
 const STORY: BlipFrame = { shape: 'square', tile: '#c9a7f5', glyph: '#1c0f2e' };
