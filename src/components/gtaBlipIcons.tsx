@@ -153,6 +153,7 @@ const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a'
 
 /** Tile behind each icon, styled like the in-game map menu (own drawings, not game files) */
 const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
+  safehouse: { shape: 'square', tile: '#5fe0c0', glyph: '#0b2420' },
   bank: ROBBERY,
   jewelry: ROBBERY,
   shop: CREAM,
