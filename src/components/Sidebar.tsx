@@ -748,7 +748,6 @@ export function Sidebar({
                                             ? 'border-white/20 bg-white/[0.08] text-[var(--text-primary)]'
                                             : 'border-white/10 bg-transparent text-[var(--text-muted)] line-through decoration-white/30'
                                         }`}
-                                        style={shown ? { borderColor: `${cat.color}66` } : undefined}
                                       >
                                         <BlipSvgIcon blipType={type} size={13} color={shown ? cat.color : '#64748b'} />
                                         <span>{typeLabel}</span>

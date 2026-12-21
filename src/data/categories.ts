@@ -109,7 +109,7 @@ export const LANDMARK_CATEGORIES: LandmarkCategoryMeta[] = [
     nameZh: '餐饮与夜生活',
     color: '#e879f9',
     iconName: 'Martini',
-    blipType: 'nightclub',
+    blipType: 'food',
     isCoreGameCategory: true,
     descriptionZh: '餐厅、快餐店、酒吧、夜店与成人俱乐部',
   },
