@@ -196,7 +196,7 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   op_polilla:
     '<path d="M12 7c.6 0 1 .5 1 1.2v9.3c0 .7-.4 1.2-1 1.2s-1-.5-1-1.2V8.2C11 7.5 11.4 7 12 7Z"/><path d="M11 9.5C8.5 5.5 4.5 4 2 5c.3 3.5 2.4 6.2 5.5 6.8C5 12.5 3.5 14.5 4 17c2.3.3 5.2-1.4 7-4.5ZM13 9.5C15.5 5.5 19.5 4 22 5c-.3 3.5-2.4 6.2-5.5 6.8 2.5.7 4 2.7 3.5 5.2-2.3.3-5.2-1.4-7-4.5Z"/><path d="M11.4 7 9.8 4.2M12.6 7l1.6-2.8" stroke="currentColor" stroke-width=".9" fill="none"/>',
   op_finalchapter:
-    '<path fill-rule="evenodd" d="M12 3c-4.4 0-7.5 3-7.5 7 0 2.3 1 4 2.6 5v3h2.2v-2h1.4v2h2.6v-2h1.4v2h2.2v-3c1.6-1 2.6-2.7 2.6-5 0-4-3.1-7-7.5-7Zm-3.2 6.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Zm6.4 0a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/>',
+    '<path d="M12 1.5C9 5 4.5 8.5 4.5 14a7.5 7.5 0 0 0 15 0c0-5.5-4.5-9-7.5-12.5Z"/><ellipse cx="12" cy="14.2" rx="4.3" ry="4.9" fill="__TILE__"/><circle cx="10.3" cy="13.1" r="1.25"/><circle cx="13.7" cy="13.1" r="1.25"/><path d="M9.3 16.1h5.4l-.7 1.8h-4z"/><path d="M11.1 16.1v1.8M12.9 16.1v1.8" stroke="__TILE__" stroke-width=".55"/>',
   bigbank:
     '<path d="M12 2.5 21.5 7.2V9h-19V7.2L12 2.5Z"/><circle cx="12" cy="6.3" r="1" fill="__TILE__"/><path d="M3 10.5h1.7v6.8H3zM6 10.5h1.7v6.8H6zM16.3 10.5H18v6.8h-1.7zM19.3 10.5H21v6.8h-1.7z"/><text x="12" y="16.9" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="8.5">$</text><path d="M2.5 18.6h19v1.6h-19zM5 21.2h14v1H5z"/>',
 };
