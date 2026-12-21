@@ -6,6 +6,7 @@
  */
 
 import type { BlipIconType, LandmarkCategory, RealLandmark } from '../types/map';
+import { toMenuSection } from './menuSections';
 
 export interface ExtraPlaceRow {
   id: string;
@@ -139,7 +140,7 @@ function namesMatch(a: string, b: string): boolean {
 
 export function toExtraLandmark(row: ExtraPlaceRow): RealLandmark {
   const [category, blipType, lodPriority] = mapExtraCategory(row.c);
-  return {
+  return toMenuSection({
     id: row.id,
     rawTitle: row.n,
     nameEn: row.n,
@@ -158,7 +159,7 @@ export function toExtraLandmark(row: ExtraPlaceRow): RealLandmark {
     tags: [],
     note: row.note,
     source: row.s,
-  };
+  });
 }
 
 /** Convert extra rows and drop the ones gtadb already has (same icon nearby, or same name close by) */

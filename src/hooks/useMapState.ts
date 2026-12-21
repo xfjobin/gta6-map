@@ -148,6 +148,8 @@ function writeStoredFilters(filters: StoredFilters) {
 function createEmptyCategoryCounts(): Record<LandmarkCategory, number> {
   return {
     personal: 0,
+    story: 0,
+    ammunation: 0,
     weapons_crime: 0,
     vehicle_services: 0,
     shops_style: 0,
@@ -878,6 +880,14 @@ export function useMapState() {
     });
   }, []);
 
+  const hideBlipTypes = useCallback((types: readonly BlipIconType[]) => {
+    setHiddenBlipTypes((prev) => {
+      const next = new Set(prev);
+      for (const type of types) next.add(type);
+      return next;
+    });
+  }, []);
+
   const toggleCollected = useCallback((landmarkId: string) => {
     const collect = !collectedIds.has(landmarkId);
     editState((latest) => ({
@@ -1052,6 +1062,7 @@ export function useMapState() {
     hiddenBlipTypes,
     toggleBlipType,
     showBlipTypes,
+    hideBlipTypes,
     blipTypeCounts,
     categoryBlipTypes,
     plainEnterableCount,

@@ -29,6 +29,8 @@ export interface OverlayOptions {
  */
 export type LandmarkCategory =
   | 'personal'
+  | 'story'
+  | 'ammunation'
   | 'weapons_crime'
   | 'vehicle_services'
   | 'shops_style'
@@ -119,7 +121,11 @@ export type BlipIconType =
   | 'knifeflight'
   | 'race'
   | 'stunt'
-  | 'bridge';
+  | 'bridge'
+  | 'fire'
+  | 'tower'
+  | 'prison'
+  | 'civic';
 
 /** 地标分类元数据 */
 export interface LandmarkCategoryMeta {

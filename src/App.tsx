@@ -242,6 +242,7 @@ export function App() {
           hiddenBlipTypes={state.hiddenBlipTypes}
           onToggleBlipType={state.toggleBlipType}
           onShowBlipTypes={state.showBlipTypes}
+          onHideBlipTypes={state.hideBlipTypes}
           blipTypeCounts={state.blipTypeCounts}
           categoryBlipTypes={state.categoryBlipTypes}
           plainEnterableCount={state.plainEnterableCount}

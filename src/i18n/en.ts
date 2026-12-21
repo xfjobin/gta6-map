@@ -213,40 +213,40 @@ export const EN_MESSAGES: Messages = {
   },
   categories: {
     personal: {
-      name: 'Safehouses & Lodging',
-      description: 'Safehouses, resorts, hotels, and motels',
+      name: 'Personal',
+      description: 'Safehouses and hotels',
     },
     weapons_crime: {
-      name: 'Weapons & Crime',
-      description: 'Gun stores, ammunation shops, and black market fences',
+      name: 'Robberies',
+      description: 'Banks, jewelers, safes, towable ATMs, payday loans, illegal operations and fences',
     },
     vehicle_services: {
-      name: 'Vehicle Services',
-      description: 'Gas stations, mod shops, Pay N Spray, and car washes',
+      name: 'Vehicles',
+      description: 'Mod shops, Pay \'n\' Spray, gas, car washes, chargers, garages and transport',
     },
     shops_style: {
-      name: 'Shops & Style',
-      description: 'Clothing, barbers, tattoos, electronics, and retail',
+      name: 'Style',
+      description: 'Clothes, footwear, hair and beauty, tattoos and electronics',
     },
     food_nightlife: {
-      name: 'Food & Nightlife',
-      description: 'Restaurants, fast food, bars, nightclubs, and lounges',
+      name: 'Food & Drink',
+      description: 'Convenience stores, fast food, cafes, liquor stores, bars and clubs',
     },
     activities: {
       name: 'Activities',
-      description: 'Racetracks, gyms, sports courts, and recreation',
+      description: 'Races, stunts, shooting ranges, drones, gyms, golf, fishing, arcades and sports',
     },
     transport: {
-      name: 'Transit & Aviation',
-      description: 'Airports, marinas, rail, metro, and bus hubs',
+      name: 'Transport',
+      description: 'Airports, marinas and stations',
     },
     emergency_gov: {
       name: 'Emergency & Civic',
-      description: 'Police stations, prisons, hospitals, and public buildings',
+      description: 'Police, fire stations, hospitals, prisons and public buildings',
     },
     landmarks_events: {
-      name: 'Landmarks & Events',
-      description: 'Iconic landmarks, natural wonders, events, and interiors',
+      name: 'Exploration',
+      description: 'Collectibles, random events, mysteries, rare animals, landmarks and interiors',
     },
     collectibles: {
       name: 'Collectibles',
@@ -259,6 +259,14 @@ export const EN_MESSAGES: Messages = {
     world_buildings: {
       name: 'Building Archive',
       description: 'Community-mapped residential, industrial, and misc structures',
+    },
+    story: {
+      name: 'Story',
+      description: 'Story contacts and the cars they want',
+    },
+    ammunation: {
+      name: 'Ammu-Nation',
+      description: 'Gun stores, pawn shops and unique weapons',
     },
   },
   unnamedCategories: {
@@ -274,6 +282,8 @@ export const EN_MESSAGES: Messages = {
     collectibles: 'Collectible',
     stunts_races: 'Stunt or Race',
     world_buildings: 'Mapped Building',
+    story: 'Story Place',
+    ammunation: 'Gun Shop',
   },
   lodTiers: {
     overview: { name: 'State Overview', detail: 'Statewide coastline & major regions (Z0-Z1)' },
@@ -285,13 +295,13 @@ export const EN_MESSAGES: Messages = {
   blipTypes: {
     safehouse: 'Safehouses',
     hotel: 'Hotels & Motels',
-    gun: 'Gun Shops',
+    gun: "Gun Stores",
     fence: 'Fences',
     gas: 'Gas Stations',
     modshop: 'Mod Shops',
     carwash: 'Car Washes',
     clothes: 'Clothing',
-    hair: 'Barbers & Salons',
+    hair: "Hair & Beauty",
     tattoo: 'Tattoo Parlors',
     shop: 'Other Stores',
     electronics: 'Electronics',
@@ -305,8 +315,8 @@ export const EN_MESSAGES: Messages = {
     airport: 'Airports',
     marina: 'Marinas',
     transit: 'Transit Stops',
-    police: 'Police & Jails',
-    hospital: 'Hospitals',
+    police: "Police Stations",
+    hospital: "Hospitals",
     event: 'Events',
     enterable: 'Enterable Buildings',
     landmark: 'Landmarks & Nature',
@@ -314,7 +324,7 @@ export const EN_MESSAGES: Messages = {
     jewelry: 'Jewelers',
     bank: 'Banks',
     pawn: 'Pawn Shops',
-    grocery: 'Supermarkets & Markets',
+    grocery: "Convenience Stores",
     liquor: 'Liquor Stores',
     pharmacy: 'Pharmacies',
     spray: "Pay 'n' Sprays",
@@ -360,6 +370,10 @@ export const EN_MESSAGES: Messages = {
     race: "Races",
     stunt: "Stunt Jumps",
     bridge: "Under the Bridges",
+    fire: "Fire Stations",
+    tower: "Towers",
+    prison: "Prisons",
+    civic: "Public Buildings",
   },
   blipTypeOne: {
     safehouse: "Safehouse",
@@ -439,6 +453,10 @@ export const EN_MESSAGES: Messages = {
     race: "Race",
     stunt: "Stunt jump",
     bridge: "Under the bridge",
+    fire: "Fire station",
+    tower: "Tower",
+    prison: "Prison",
+    civic: "Public building",
   },
   tags: {
     '#safehouse': 'Safehouse',

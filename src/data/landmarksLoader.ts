@@ -15,6 +15,7 @@ import type {
 } from '../types/map';
 import { gameDistanceMeters } from '../utils/coords';
 import { refineDataset } from './refineLandmarks';
+import { EN_MESSAGES } from '../i18n/en';
 import { mergeExtraPlaces, type ExtraPlacesFile } from './gta6help';
 
 const DATASET_URL = `${(import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/')}data/landmarks-cn.json`;
@@ -100,7 +101,10 @@ export function searchLandmarks(
     const realAddr = (lm.realWorldAddress ?? '').toLowerCase();
     const idLower = lm.id.toLowerCase();
 
-    const combined = `${nameZh} ${nameEn} ${districtZh} ${districtEn} ${areaZh} ${areaEn} ${realAddr} ${idLower}`;
+    const typeLabel = `${EN_MESSAGES.blipTypes[lm.blipType] ?? ''} ${EN_MESSAGES.blipTypeOne[lm.blipType] ?? ''} ${
+      EN_MESSAGES.categories[lm.category]?.name ?? ''
+    }`.toLowerCase();
+    const combined = `${nameZh} ${nameEn} ${districtZh} ${districtEn} ${areaZh} ${areaEn} ${realAddr} ${idLower} ${typeLabel}`;
 
     let matchedAll = true;
     for (const token of tokens) {

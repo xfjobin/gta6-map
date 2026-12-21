@@ -60,6 +60,7 @@ interface SidebarProps {
   hiddenBlipTypes: Set<BlipIconType>;
   onToggleBlipType: (type: BlipIconType) => void;
   onShowBlipTypes: (types: readonly BlipIconType[]) => void;
+  onHideBlipTypes: (types: readonly BlipIconType[]) => void;
   blipTypeCounts: Record<BlipIconType, number>;
   categoryBlipTypes: Record<LandmarkCategory, BlipIconType[]>;
   plainEnterableCount: number;
@@ -156,6 +157,7 @@ export function Sidebar({
   hiddenBlipTypes,
   onToggleBlipType,
   onShowBlipTypes,
+  onHideBlipTypes,
   blipTypeCounts,
   categoryBlipTypes,
   plainEnterableCount,
@@ -654,7 +656,7 @@ export function Sidebar({
                 </div>
 
                 <div className="divide-y divide-white/[0.07]">
-                  {CORE_LEGEND_CATEGORIES.map((cat) => {
+                  {CORE_LEGEND_CATEGORIES.filter((cat) => (categoryBlipTypes[cat.id] ?? []).length > 0).map((cat) => {
                     const active = activeCategories.has(cat.id);
                     const count = categoryCounts[cat.id] ?? 0;
                     const isExpanded = expandedCategory === cat.id;
@@ -710,16 +712,32 @@ export function Sidebar({
                               <div className="pb-2 pt-1">
                                 <div className="flex items-center justify-between py-1 text-[13px] text-[var(--text-muted)]">
                                   <span>{t.sidebar.typesHeading}</span>
-                                  {categoryBlipTypes[cat.id].some((type) => hiddenBlipTypes.has(type)) && (
-                                    <button
-                                      type="button"
-                                      onClick={() => onShowBlipTypes(categoryBlipTypes[cat.id])}
-                                      className="hud-transition text-[13px] text-[var(--accent-sky)] hover:underline"
-                                    >
-                                      {t.sidebar.typesShowAll}
-                                    </button>
-                                  )}
+                                  <span className="flex items-center gap-3">
+                                    {categoryBlipTypes[cat.id].some((type) => !hiddenBlipTypes.has(type)) && (
+                                      <button
+                                        type="button"
+                                        onClick={() => onHideBlipTypes(categoryBlipTypes[cat.id])}
+                                        className="hud-transition text-[13px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                                      >
+                                        {locale === 'en' ? 'Hide all' : '全部隐藏'}
+                                      </button>
+                                    )}
+                                    {categoryBlipTypes[cat.id].some((type) => hiddenBlipTypes.has(type)) && (
+                                      <button
+                                        type="button"
+                                        onClick={() => onShowBlipTypes(categoryBlipTypes[cat.id])}
+                                        className="hud-transition text-[13px] text-[var(--accent-sky)] hover:underline"
+                                      >
+                                        {t.sidebar.typesShowAll}
+                                      </button>
+                                    )}
+                                  </span>
                                 </div>
+                                <p className="pb-1.5 text-[12px] text-[var(--text-muted)]">
+                                  {locale === 'en'
+                                    ? 'Tap a type to show or hide it. Tap Only to keep just that one.'
+                                    : '点按类型显示或隐藏，点按“仅此”只保留该类型。'}
+                                </p>
                                 <div className="flex flex-wrap gap-1.5">
                                   {categoryBlipTypes[cat.id].map((type) => {
                                     const shown = !hiddenBlipTypes.has(type);
@@ -742,6 +760,26 @@ export function Sidebar({
                                         <span>{typeLabel}</span>
                                         <span className="tabular text-[var(--text-muted)]">
                                           {(blipTypeCounts[type] ?? 0).toLocaleString()}
+                                        </span>
+                                        <span
+                                          role="button"
+                                          tabIndex={0}
+                                          aria-label={locale === 'en' ? `Only ${typeLabel}` : `仅显示${typeLabel}`}
+                                          onClick={(event) => {
+                                            event.stopPropagation();
+                                            onHideBlipTypes(categoryBlipTypes[cat.id].filter((other) => other !== type));
+                                            onShowBlipTypes([type]);
+                                          }}
+                                          onKeyDown={(event) => {
+                                            if (event.key !== 'Enter' && event.key !== ' ') return;
+                                            event.preventDefault();
+                                            event.stopPropagation();
+                                            onHideBlipTypes(categoryBlipTypes[cat.id].filter((other) => other !== type));
+                                            onShowBlipTypes([type]);
+                                          }}
+                                          className="ml-0.5 rounded-full bg-white/[0.08] px-1.5 text-[11px] font-semibold text-[var(--text-secondary)] no-underline hover:bg-white/[0.16] hover:text-[var(--text-primary)]"
+                                        >
+                                          {locale === 'en' ? 'Only' : '仅此'}
                                         </span>
                                       </button>
                                     );

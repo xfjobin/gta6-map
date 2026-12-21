@@ -42,13 +42,40 @@ export const LANDMARK_CATEGORIES: LandmarkCategoryMeta[] = [
     descriptionZh: '安全屋、度假酒店与汽车旅馆住宿设施',
   },
   {
+    id: 'story',
+    nameZh: '剧情',
+    color: '#c9a7f5',
+    iconName: 'BookOpen',
+    blipType: 'contact',
+    isCoreGameCategory: false,
+    descriptionZh: '剧情联系人与他们要的车辆',
+  },
+  {
     id: 'weapons_crime',
     nameZh: '武器与黑市',
     color: '#f43f5e',
     iconName: 'Crosshair',
-    blipType: 'gun',
+    blipType: 'bank',
     isCoreGameCategory: true,
     descriptionZh: '枪械商店、军火铺与黑市销赃点位',
+  },
+  {
+    id: 'activities',
+    nameZh: '活动与休闲',
+    color: '#2dd4bf',
+    iconName: 'Trophy',
+    blipType: 'racetrack',
+    isCoreGameCategory: true,
+    descriptionZh: '赛道、健身房、球场、摩天轮与户外娱乐',
+  },
+  {
+    id: 'landmarks_events',
+    nameZh: '地标与奇遇',
+    color: '#fbbf24',
+    iconName: 'Compass',
+    blipType: 'mystery',
+    isCoreGameCategory: true,
+    descriptionZh: '标志地标、自然奇观、随机事件与可进入建筑',
   },
   {
     id: 'vehicle_services',
@@ -58,6 +85,15 @@ export const LANDMARK_CATEGORIES: LandmarkCategoryMeta[] = [
     blipType: 'modshop',
     isCoreGameCategory: true,
     descriptionZh: '加油站、改装车行、喷漆厂与洗车服务',
+  },
+  {
+    id: 'ammunation',
+    nameZh: '军火店',
+    color: '#f3efe6',
+    iconName: 'Crosshair',
+    blipType: 'gun',
+    isCoreGameCategory: false,
+    descriptionZh: '枪店、当铺与独特武器',
   },
   {
     id: 'shops_style',
@@ -78,24 +114,6 @@ export const LANDMARK_CATEGORIES: LandmarkCategoryMeta[] = [
     descriptionZh: '餐厅、快餐店、酒吧、夜店与成人俱乐部',
   },
   {
-    id: 'activities',
-    nameZh: '活动与休闲',
-    color: '#2dd4bf',
-    iconName: 'Trophy',
-    blipType: 'racetrack',
-    isCoreGameCategory: true,
-    descriptionZh: '赛道、健身房、球场、摩天轮与户外娱乐',
-  },
-  {
-    id: 'transport',
-    nameZh: '交通与航运',
-    color: '#60a5fa',
-    iconName: 'Plane',
-    blipType: 'airport',
-    isCoreGameCategory: true,
-    descriptionZh: '机场、游艇码头、铁路、轻轨与公交枢纽',
-  },
-  {
     id: 'emergency_gov',
     nameZh: '警局与医疗',
     color: '#93c5fd',
@@ -105,13 +123,13 @@ export const LANDMARK_CATEGORIES: LandmarkCategoryMeta[] = [
     descriptionZh: '警察局、监狱、医院与市政公共设施',
   },
   {
-    id: 'landmarks_events',
-    nameZh: '地标与奇遇',
-    color: '#fbbf24',
-    iconName: 'Compass',
-    blipType: 'landmark',
+    id: 'transport',
+    nameZh: '交通与航运',
+    color: '#60a5fa',
+    iconName: 'Plane',
+    blipType: 'airport',
     isCoreGameCategory: true,
-    descriptionZh: '标志地标、自然奇观、随机事件与可进入建筑',
+    descriptionZh: '机场、游艇码头、铁路、轻轨与公交枢纽',
   },
   {
     id: 'collectibles',
@@ -148,7 +166,13 @@ export const CORE_GAME_CATEGORIES: LandmarkCategory[] = LANDMARK_CATEGORIES.filt
 ).map((meta) => meta.id);
 
 /** Categories turned on the first time the map opens: the 9 core ones plus the extra-place categories */
-export const DEFAULT_ON_CATEGORIES: LandmarkCategory[] = [...CORE_GAME_CATEGORIES, 'collectibles', 'stunts_races'];
+export const DEFAULT_ON_CATEGORIES: LandmarkCategory[] = [
+  ...CORE_GAME_CATEGORIES,
+  'story',
+  'ammunation',
+  'collectibles',
+  'stunts_races',
+];
 
 /** 全部 28 种 GTA VI 实机雷达剪影图标类型列表 */
 export const ALL_BLIP_ICON_TYPES: readonly BlipIconType[] = [
@@ -229,6 +253,10 @@ export const ALL_BLIP_ICON_TYPES: readonly BlipIconType[] = [
   'race',
   'stunt',
   'bridge',
+  'fire',
+  'tower',
+  'prison',
+  'civic',
 ] as const;
 
 /** O(1) 分类元数据查询字典 */

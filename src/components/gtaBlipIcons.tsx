@@ -57,7 +57,7 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   police:
     '<path fill-rule="evenodd" d="M12 2.2 4 5.4v6.2c0 4.9 3.4 9.1 8 10.4 4.6-1.3 8-5.5 8-10.4V5.4L12 2.2Zm0 4.4 1.1 2.4 2.6.3-1.9 1.8.5 2.6-2.3-1.3-2.3 1.3.5-2.6-1.9-1.8 2.6-.3L12 6.6Z"/>',
   hospital:
-    '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3Z"/>',
+    '<path d="M5.5 3.5h3.4v6.7h6.2V3.5h3.4v17h-3.4v-6.9H8.9v6.9H5.5v-17Z"/>',
   event:
     '<path d="M13.2 2 4.5 13.3h6.2L9.8 22l9.7-11.8h-6.3L13.2 2Z"/>',
   enterable:
@@ -84,46 +84,93 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
     '<path d="M2.5 14.5h4l3.6 2.2h5.3a1.3 1.3 0 0 1 0 2.6H10v.9h6.6l4.4-3.2a1.4 1.4 0 0 1 1.8 2.1l-5.6 4.4H2.5v-9Z"/><circle cx="14.5" cy="7.5" r="5.5"/><path fill="__TILE__" d="M13.9 3.9h1.2v.8c.9.1 1.5.7 1.6 1.5h-1.3c-.1-.3-.4-.5-.9-.5s-.8.2-.8.5.3.4 1.1.6c1.2.3 1.9.7 1.9 1.6 0 .8-.6 1.4-1.6 1.5v.8h-1.2v-.8c-1-.1-1.7-.7-1.7-1.6h1.3c.1.4.4.6 1 .6.5 0 .8-.2.8-.5s-.3-.4-1.2-.7c-1.1-.3-1.8-.7-1.8-1.5s.6-1.3 1.6-1.5v-.8Z"/>',
   garage:
     '<path fill-rule="evenodd" d="M3 21V8.5L12 3l9 5.5V21h-2.5V11h-13v10H3Z"/><path d="M7 12.2h10v1.8H7zm0 3h10v1.8H7zm0 3h10v1.8H7z"/>',
-  arcade: '<circle cx="12" cy="12" r="5"/>',
-  mystery: '<circle cx="12" cy="12" r="5"/>',
-  fishing: '<circle cx="12" cy="12" r="5"/>',
-  golf: '<circle cx="12" cy="12" r="5"/>',
-  pool: '<circle cx="12" cy="12" r="5"/>',
-  range: '<circle cx="12" cy="12" r="5"/>',
-  carmeet: '<circle cx="12" cy="12" r="5"/>',
-  animal: '<circle cx="12" cy="12" r="5"/>',
-  weapon: '<circle cx="12" cy="12" r="5"/>',
-  busstop: '<circle cx="12" cy="12" r="5"/>',
-  contactcar: '<circle cx="12" cy="12" r="5"/>',
-  evcharger: '<circle cx="12" cy="12" r="5"/>',
-  vehicle: '<circle cx="12" cy="12" r="5"/>',
-  card: '<circle cx="12" cy="12" r="5"/>',
-  streetart: '<circle cx="12" cy="12" r="5"/>',
-  flamingo: '<circle cx="12" cy="12" r="5"/>',
-  doubloon: '<circle cx="12" cy="12" r="5"/>',
-  treasure: '<circle cx="12" cy="12" r="5"/>',
-  watch: '<circle cx="12" cy="12" r="5"/>',
-  meditation: '<circle cx="12" cy="12" r="5"/>',
-  meteorite: '<circle cx="12" cy="12" r="5"/>',
-  mural: '<circle cx="12" cy="12" r="5"/>',
-  playlist: '<circle cx="12" cy="12" r="5"/>',
-  reading: '<circle cx="12" cy="12" r="5"/>',
-  magazine: '<circle cx="12" cy="12" r="5"/>',
-  scoop: '<circle cx="12" cy="12" r="5"/>',
-  underwater: '<circle cx="12" cy="12" r="5"/>',
-  waink: '<circle cx="12" cy="12" r="5"/>',
-  contact: '<circle cx="12" cy="12" r="5"/>',
-  compound: '<circle cx="12" cy="12" r="5"/>',
-  illegal: '<circle cx="12" cy="12" r="5"/>',
-  safe: '<circle cx="12" cy="12" r="5"/>',
-  towatm: '<circle cx="12" cy="12" r="5"/>',
-  atm: '<circle cx="12" cy="12" r="5"/>',
-  basejump: '<circle cx="12" cy="12" r="5"/>',
-  drone: '<circle cx="12" cy="12" r="5"/>',
-  knifeflight: '<circle cx="12" cy="12" r="5"/>',
-  race: '<circle cx="12" cy="12" r="5"/>',
-  stunt: '<circle cx="12" cy="12" r="5"/>',
-  bridge: '<circle cx="12" cy="12" r="5"/>',
+  arcade:
+    '<circle cx="12" cy="5.2" r="2.8"/><path d="M11 7h2v7h-2zM4 14h16l1 6.5H3z"/>',
+  mystery:
+    '<path d="M12 2.8c-3.1 0-5.2 1.9-5.4 4.8h3c.1-1.3 1-2.1 2.4-2.1 1.4 0 2.3.8 2.3 2 0 1-.5 1.6-1.7 2.4-1.6 1-2.3 2-2.2 3.8v.9h2.9v-.8c0-1.1.4-1.6 1.8-2.5 1.5-1 2.4-2.2 2.4-4 0-2.6-2.2-4.5-5.5-4.5Zm-1.7 13.9h3.3V20h-3.3v-3.3Z"/>',
+  fishing:
+    '<path fill-rule="evenodd" d="M2.5 12c2.6-3.6 6-5.4 9.6-5.4 3.2 0 5.7 1.6 7.4 3.8L21.5 7v10l-2-3.4c-1.7 2.2-4.2 3.8-7.4 3.8-3.6 0-7-1.8-9.6-5.4Zm5.8-1.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/>',
+  golf:
+    '<path d="M8 2.5h1.8v1l8 3.7-8 3.7V18H8V2.5Z"/><ellipse cx="9" cy="19.5" rx="6.5" ry="2"/>',
+  pool:
+    '<path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/><circle cx="12" cy="10.3" r="1.3"/><circle cx="12" cy="13.6" r="1.6"/>',
+  range:
+    '<path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 2.5a7 7 0 1 1 0 14 7 7 0 0 1 0-14Zm0 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/>',
+  carmeet:
+    '<path fill-rule="evenodd" d="M5.2 7.2C5.6 6 6.6 5.2 7.9 5.2h8.2c1.3 0 2.3.8 2.7 2l1.4 4.1c.9.4 1.8 1.3 1.8 2.5V18h-2.5v1.8h-3V18H7.4v1.8h-3V18H2v-4.2c0-1.2.9-2.1 1.8-2.5l1.4-4.1Zm2.5.6-1.1 3.4h10.8l-1.1-3.4H7.7ZM5.8 13.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm12.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/><circle cx="8" cy="2.4" r="1.1"/><circle cx="12" cy="2.4" r="1.1"/><circle cx="16" cy="2.4" r="1.1"/>',
+  animal:
+    '<ellipse cx="12" cy="15.5" rx="4.6" ry="4"/><ellipse cx="5.8" cy="10" rx="1.9" ry="2.4"/><ellipse cx="18.2" cy="10" rx="1.9" ry="2.4"/><ellipse cx="9.2" cy="5.6" rx="1.9" ry="2.4"/><ellipse cx="14.8" cy="5.6" rx="1.9" ry="2.4"/>',
+  weapon:
+    '<path d="M3 19.4 14.6 7.8l1.6 1.6L4.6 21 3 19.4Zm12.6-12.6L19.8 2.6c.9.9 1.6 2.4 1.6 3.6l-4.2 2.2-1.6-1.6Z"/><path d="M13.8 10.6 15.4 9l2.1 2.1-1.6 1.6z"/>',
+  busstop:
+    '<path fill-rule="evenodd" d="M5 3h14a1.5 1.5 0 0 1 1.5 1.5V18H19v2.5h-3V18H8v2.5H5V18H3.5V4.5A1.5 1.5 0 0 1 5 3Zm1 2.5v6h12v-6H6Zm1.5 8.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Zm9 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/>',
+  contactcar:
+    '<path fill-rule="evenodd" d="M5.2 7.2C5.6 6 6.6 5.2 7.9 5.2h8.2c1.3 0 2.3.8 2.7 2l1.4 4.1c.9.4 1.8 1.3 1.8 2.5V18h-2.5v1.8h-3V18H7.4v1.8h-3V18H2v-4.2c0-1.2.9-2.1 1.8-2.5l1.4-4.1Zm2.5.6-1.1 3.4h10.8l-1.1-3.4H7.7ZM5.8 13.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm12.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/>',
+  evcharger:
+    '<path fill-rule="evenodd" d="M4 4h16v16H4V4Zm9.5 1.8L7.6 13h3.8l-1 5.2 6-7.5h-3.9l1-4.9Z"/>',
+  vehicle:
+    '<path fill-rule="evenodd" d="M5.2 7.2C5.6 6 6.6 5.2 7.9 5.2h8.2c1.3 0 2.3.8 2.7 2l1.4 4.1c.9.4 1.8 1.3 1.8 2.5V18h-2.5v1.8h-3V18H7.4v1.8h-3V18H2v-4.2c0-1.2.9-2.1 1.8-2.5l1.4-4.1Zm2.5.6-1.1 3.4h10.8l-1.1-3.4H7.7ZM5.8 13.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm12.4 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/>',
+  card:
+    '<path fill-rule="evenodd" d="M6.5 2.5h11a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5Zm5.5 5.2-3 4.3 3 4.3 3-4.3-3-4.3Z"/>',
+  streetart:
+    '<path d="M8 8h7a1 1 0 0 1 1 1v12H7V9a1 1 0 0 1 1-1Zm1.5-3h4v2h-4zM15 3.2h1.8V5H15zM18 2h1.6v1.6H18zM18 5h1.6v1.6H18z"/>',
+  flamingo:
+    '<circle cx="15" cy="4.5" r="2"/><path d="M16.8 4.2 20 5.4l-3 1.3z"/><path d="M14 6.2c-.4 1.6.5 2.6 1 3.6.6 1.3-.4 2.4-1.8 2.4H9.4a4 4 0 0 0 0 8h.6l-1.5 1.8h2l1.3-1.8h.6a4.6 4.6 0 0 0 4.2-6.4c-.4-1-.9-1.6-.8-2.5.1-1 .9-1.7.5-3.6l-2.3-1.5Z"/>',
+  doubloon:
+    '<path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm0 4 1.6 3.4 3.7.4-2.8 2.5.8 3.7L12 14.7l-3.3 1.8.8-3.7-2.8-2.5 3.7-.4L12 6.5Z"/>',
+  treasure:
+    '<path fill-rule="evenodd" d="M4 9a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1H4V9Zm0 2.5h16V20H4v-8.5Zm6.5 1.5v3h3v-3h-3Z"/>',
+  watch:
+    '<path fill-rule="evenodd" d="M8.5 2h7l.8 3.6a7 7 0 0 1 0 12.8L15.5 22h-7l-.8-3.6a7 7 0 0 1 0-12.8L8.5 2ZM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm-.8 1.5h1.6v3.2l2 1.4-.9 1.3-2.7-1.9V9Z"/>',
+  meditation:
+    '<circle cx="12" cy="5" r="2.3"/><path d="M12 8.5c-1.7 0-3 1.3-3 3v2.5l-4.5 2.2.8 1.6 4.4-1.6h4.6l4.4 1.6.8-1.6L15 14v-2.5c0-1.7-1.3-3-3-3ZM4 19h16v2H4z"/>',
+  meteorite:
+    '<circle cx="9.5" cy="14.5" r="6"/><path d="M14.6 8.4 20.3 2.7l1 1-5.7 5.7zM17 11.6l4.3-4.3 1 1-4.3 4.3zM11.4 6l4.3-4.3 1 1-4.3 4.3z"/>',
+  mural:
+    '<path fill-rule="evenodd" d="M2.5 4h19v16h-19V4Zm2 2v12h15V6h-15Zm1.5 10 3.5-4.5 2.5 3 2-2.5L17.5 16H6Zm9.5-8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/>',
+  playlist:
+    '<path d="M9 4.5 20 2.5v12.3a3 3 0 1 1-2-2.8V6.8l-7 1.3v8.7a3 3 0 1 1-2-2.8V4.5Z"/>',
+  reading:
+    '<path d="M3 4.5c3-.6 5.8-.2 8 1.4V20c-2.2-1.4-5-1.8-8-1.2V4.5Zm18 0c-3-.6-5.8-.2-8 1.4V20c2.2-1.4 5-1.8 8-1.2V4.5Z"/>',
+  magazine:
+    '<path fill-rule="evenodd" d="M5 2.5h12l2 2v17H5V2.5Zm2.5 3v2h9v-2h-9Zm0 4v6.5h5V9.5h-5Zm6.5 0V11h2.5V9.5H14Zm0 3V14h2.5v-1.5H14Zm-6.5 5V19h9v-1.5h-9Z"/>',
+  scoop:
+    '<path fill-rule="evenodd" d="M2 7h20v11H2V7Zm2.5 2v7h1.6V9H4.5Zm3.5 0v7h1.6V9H8Zm3.5 0v7h1.6V9h-1.6Zm3.5 0v7h1.6V9H15Zm3.4 0v7H20V9h-1.6Z"/>',
+  underwater:
+    '<circle cx="9" cy="4.8" r="1.6"/><circle cx="13" cy="7.8" r="1.2"/><circle cx="10.5" cy="10.4" r="0.9"/><path d="M2 14.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5V16c-2 0-2 1.5-4 1.5s-2-1.5-4-1.5-2 1.5-4 1.5-2-1.5-4-1.5-2 1.5-4 1.5v-1.5Zm0 4.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5v1.5c-2 0-2 1.5-4 1.5s-2-1.5-4-1.5-2 1.5-4 1.5-2-1.5-4-1.5-2 1.5-4 1.5V19Z"/>',
+  waink:
+    '<path fill-rule="evenodd" d="M8.5 4h7l1.5 2.5h3.5A1.5 1.5 0 0 1 22 8v10.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5V8a1.5 1.5 0 0 1 1.5-1.5H7L8.5 4ZM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z"/>',
+  contact:
+    '<circle cx="12" cy="7" r="4"/><path d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7v.5H4v-.5Z"/>',
+  compound:
+    '<path d="M3 21V7h3v2.5h2.5V7h3v2.5H14V7h3v2.5h1V7h3v14h-7.5v-5h-3v5H3Z"/>',
+  illegal:
+    '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><rect x="11.4" y="8.5" width="1.2" height="7" fill="__TILE__" transform="rotate(-45 12 12)"/>',
+  safe:
+    '<path fill-rule="evenodd" d="M3.5 3h17v16.5H19V21h-3v-1.5H8V21H5v-1.5H3.5V3ZM12 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 1.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>',
+  towatm:
+    '<path fill-rule="evenodd" d="M6 9h12v12H6V9Zm2 2v3h8v-3H8Zm1 5v1.5h6V16H9Z"/><path d="M11.3 1.5h1.4v3.8a1.9 1.9 0 1 1-3.6.9h1.4a.6.6 0 0 0 .8.4V1.5Z"/>',
+  atm:
+    '<path fill-rule="evenodd" d="M4 3h16v18H4V3Zm2.5 2.5v4h11v-4h-11Zm1.5 7v2h3v-2H8Zm5 0v2h3v-2h-3Zm-5 3.5v2h3v-2H8Zm5 0v2h3v-2h-3Z"/>',
+  basejump:
+    '<path d="M2 11a10 6.5 0 0 1 20 0H2Z"/><path d="M3.2 11.7 11 18.5h2l7.8-6.8-1-.8-7 6.2h-1.6l-7-6.2z"/><rect x="10.5" y="18" width="3" height="4" rx="1"/>',
+  drone:
+    '<path d="M9.5 10h5v4h-5zM3.5 7h6v1.6h-6zM14.5 7h6v1.6h-6zM3.5 15.4h6V17h-6zM14.5 15.4h6V17h-6zM5.8 8h1.4v8H5.8zM16.8 8h1.4v8h-1.4z"/>',
+  knifeflight:
+    '<path d="M2 3h2.5v18H2zM19.5 3H22v18h-2.5z"/><path d="M12 5c.6 0 1 .4 1 1v4l4.5 2.6V14L13 12.8v3.4l1.6 1.2V19L12 18.2 9.4 19v-1.6l1.6-1.2v-3.4L6.5 14v-1.4L11 10V6c0-.6.4-1 1-1Z"/>',
+  race: '<path fill-rule="evenodd" d="M4.5 3v18.5H7V14h12.5V4H7V3H4.5ZM7 6h3v3H7V6Zm6 0h3v3h-3V6Zm-3 3h3v3h-3V9Zm6 0h2v3h-2V9Z"/>',
+  stunt:
+    '<path d="M2 20.5 13 13v7.5H2Z"/><path d="M13.6 9.6c2.5-4 6.4-5 8.4-4.6l-.3 1.6c-1.6-.3-5 .6-7.2 4l-.9-1Z"/><path d="M18.8 3.2 22.6 5l-2.7 3.2z"/>',
+  bridge:
+    '<path d="M2 9h20v2.2h-2v9.3h-2.5v-4.3a5.5 5.5 0 0 0-11 0v4.3H4v-9.3H2V9Z"/><path d="M2 5.5h20v1.6H2z"/>',
+  fire:
+    '<path fill-rule="evenodd" d="M2 8.5h11.5V6.5h3.2l3.8 4.6H22v5.4H2V8.5Zm13.2 0v2.8h3.6L16.5 8.5h-1.3Z"/><path d="M3 4.5h9.5v1.4H3z"/><circle cx="6.5" cy="17.5" r="2.4"/><circle cx="17.5" cy="17.5" r="2.4"/><circle cx="6.5" cy="17.5" r="0.9" fill="__TILE__"/><circle cx="17.5" cy="17.5" r="0.9" fill="__TILE__"/>',
+  tower:
+    '<path fill-rule="evenodd" d="M5.5 3h13l-1.8 5.5H7.3L5.5 3Zm2.4 1.6.8 2.3h6.6l.8-2.3H7.9Z"/><path d="M10.2 9.5h3.6v10h3.2V21H7v-1.5h3.2v-10Z"/>',
+  prison:
+    '<path d="M3.5 3h17v2.2h-17zM3.5 18.8h17V21h-17zM5 5h2v14H5zM9 5h2v14H9zM13 5h2v14h-2zM17 5h2v14h-2z"/>',
+  civic:
+    '<path d="M12 2.5 21.5 8v1.5h-19V8L12 2.5ZM4 11h2.5v7H4zM8.5 11H11v7H8.5zM13 11h2.5v7H13zM17.5 11H20v7h-2.5zM2.5 19.5h19V21h-19z"/>',
 };
 
 /** GTA VI 雷达剪影高对比实机配色（白 / 珊瑚粉 / 琥珀金 / 海湾青 / 执法蓝） */
@@ -205,6 +252,10 @@ export const BLIP_COLORS: Record<BlipIconType, string> = {
   race: '#c3c9d4',
   stunt: '#c3c9d4',
   bridge: '#c3c9d4',
+  fire: '#c3c9d4',
+  tower: '#c3c9d4',
+  prison: '#c3c9d4',
+  civic: '#c3c9d4',
 };
 
 /** 用户自定义路标预设色板 */
@@ -240,6 +291,8 @@ const ROBBERY: BlipFrame = { shape: 'octagon', tile: '#8fd694', glyph: '#0d1f12'
 /** Places with no icon in the game's map: small neutral marker, name on hover */
 const NEUTRAL: BlipFrame = { shape: 'square', tile: '#c3c9d4', glyph: '#39404f', plain: true };
 const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a' };
+const GOLD: BlipFrame = { shape: 'square', tile: '#f2c94c', glyph: '#2a1f05' };
+const STORY: BlipFrame = { shape: 'square', tile: '#c9a7f5', glyph: '#1c0f2e' };
 
 /** Tile behind each icon, styled like the in-game map menu (own drawings, not game files) */
 const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
@@ -247,17 +300,17 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   bank: ROBBERY,
   loans: ROBBERY,
   garage: { shape: 'square', tile: '#5fe0c0', glyph: '#0b2420' },
-  hotel: NEUTRAL,
-  police: NEUTRAL,
-  hospital: NEUTRAL,
-  airport: NEUTRAL,
-  marina: NEUTRAL,
+  hotel: CREAM,
+  police: { shape: 'square', tile: '#3e6fd8', glyph: '#ffffff' },
+  hospital: { shape: 'square', tile: '#e5484d', glyph: '#ffffff' },
+  airport: CREAM,
+  marina: CREAM,
   jewelry: ROBBERY,
   shop: CREAM,
   grocery: CREAM,
   gun: CREAM,
   pawn: CREAM,
-  fence: CREAM,
+  fence: ROBBERY,
   gas: CREAM,
   carwash: CREAM,
   transit: CREAM,
@@ -274,46 +327,51 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   racetrack: ACTIVITY,
   sport: ACTIVITY,
   gym: ACTIVITY,
-  arcade: NEUTRAL,
-  mystery: NEUTRAL,
-  fishing: NEUTRAL,
-  golf: NEUTRAL,
-  pool: NEUTRAL,
-  range: NEUTRAL,
-  carmeet: NEUTRAL,
-  animal: NEUTRAL,
-  weapon: NEUTRAL,
-  busstop: NEUTRAL,
-  contactcar: NEUTRAL,
-  evcharger: NEUTRAL,
-  vehicle: NEUTRAL,
-  card: NEUTRAL,
-  streetart: NEUTRAL,
-  flamingo: NEUTRAL,
-  doubloon: NEUTRAL,
-  treasure: NEUTRAL,
-  watch: NEUTRAL,
-  meditation: NEUTRAL,
-  meteorite: NEUTRAL,
-  mural: NEUTRAL,
-  playlist: NEUTRAL,
-  reading: NEUTRAL,
-  magazine: NEUTRAL,
-  scoop: NEUTRAL,
-  underwater: NEUTRAL,
-  waink: NEUTRAL,
-  contact: NEUTRAL,
-  compound: NEUTRAL,
-  illegal: NEUTRAL,
-  safe: NEUTRAL,
-  towatm: NEUTRAL,
-  atm: NEUTRAL,
-  basejump: NEUTRAL,
-  drone: NEUTRAL,
-  knifeflight: NEUTRAL,
-  race: NEUTRAL,
-  stunt: NEUTRAL,
-  bridge: NEUTRAL,
+  arcade: ACTIVITY,
+  mystery: GOLD,
+  fishing: ACTIVITY,
+  golf: ACTIVITY,
+  pool: ACTIVITY,
+  range: ACTIVITY,
+  carmeet: ACTIVITY,
+  animal: GOLD,
+  weapon: CREAM,
+  busstop: CREAM,
+  contactcar: STORY,
+  evcharger: CREAM,
+  vehicle: CREAM,
+  card: GOLD,
+  streetart: GOLD,
+  flamingo: GOLD,
+  doubloon: GOLD,
+  treasure: GOLD,
+  watch: GOLD,
+  meditation: GOLD,
+  meteorite: GOLD,
+  mural: GOLD,
+  playlist: GOLD,
+  reading: GOLD,
+  magazine: GOLD,
+  scoop: GOLD,
+  underwater: GOLD,
+  waink: GOLD,
+  contact: STORY,
+  compound: ROBBERY,
+  illegal: ROBBERY,
+  safe: ROBBERY,
+  towatm: ROBBERY,
+  atm: ROBBERY,
+  basejump: ACTIVITY,
+  drone: ACTIVITY,
+  knifeflight: ACTIVITY,
+  race: ACTIVITY,
+  stunt: ACTIVITY,
+  bridge: ACTIVITY,
+  tower: CREAM,
+  fire: { shape: 'square', tile: '#f28c38', glyph: '#1f0d02' },
+  prison: { shape: 'square', tile: '#7c8597', glyph: '#0e1118' },
+  civic: { shape: 'square', tile: '#b9c2d3', glyph: '#1a2030' },
+  event: GOLD,
 };
 
 const MUTED_COLOR = '#64748b';

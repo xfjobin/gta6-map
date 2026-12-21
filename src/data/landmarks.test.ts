@@ -68,9 +68,9 @@ describe('public/data/landmarks-cn.json 真实数据集完整性', () => {
     const validBlips = new Set<BlipIconType>(ALL_BLIP_ICON_TYPES);
     const validLod = new Set<number>([1, 2, 3]);
 
-    expect(validCategories.size).toBe(12);
+    expect(validCategories.size).toBe(14);
     expect(CORE_GAME_CATEGORIES).toHaveLength(9);
-    expect(validBlips.size).toBe(77);
+    expect(validBlips.size).toBe(81);
 
     const categoryCounts = new Map<LandmarkCategory, number>();
     const blipCounts = new Map<BlipIconType, number>();
@@ -162,7 +162,7 @@ describe('public/data/landmarks-cn.json 真实数据集完整性', () => {
 
 describe('GTA VI 9+1 分类元数据、雷达图标解析与词典翻译', () => {
   it('正确定义 9 大实机核心分类与 1 个社区建筑档案分类', () => {
-    expect(LANDMARK_CATEGORIES).toHaveLength(12);
+    expect(LANDMARK_CATEGORIES).toHaveLength(14);
     expect(CORE_GAME_CATEGORIES).toHaveLength(9);
     expect(CORE_GAME_CATEGORIES).not.toContain('world_buildings');
     expect(LANDMARK_CATEGORY_MAP.personal.isCoreGameCategory).toBe(true);

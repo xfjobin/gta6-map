@@ -5,6 +5,7 @@
  */
 
 import type { BlipIconType, LandmarkCategory, LandmarksDataset, RealLandmark } from '../types/map';
+import { toMenuSection } from './menuSections';
 
 interface Refinement {
   blipType: BlipIconType;
@@ -104,6 +105,33 @@ const RULES: Rule[] = [
 
 const SPRAY_RE = /pay\s*'?\s*n\s*'?\s*spray/i;
 
+/** Civic places: gtadb files most of them under police ("Police or Jail"); the name says what they are */
+const CIVIC_SOURCE_TYPES: ReadonlySet<BlipIconType> = new Set<BlipIconType>([
+  'police', 'hospital', 'airport', 'shop', 'enterable', 'landmark', 'building',
+]);
+const FIRE_RE = /\bfire\s+(station|dept|department|rescue|district|house|hall)\b|\bfirehouse\b|\bvolunteer fire\b/i;
+const HOSPITAL_RE = /hospital|medical cent|health ?care|\bclinic\b|blood center|urgent care/i;
+const TOWER_RE = /control tower|radar (tower|station)|radio tower|cell tower|water tower|observation tower/i;
+const PRISON_RE = /prison|\bjail\b|correctional|detention/i;
+const POLICE_RE = /police|sheriff|coast guard|trooper|\bswat\b|patrol/i;
+const CIVIC_RE = /courthouse|court house|town hall|city hall|community (cent|hall)|\blibrary\b|legal services/i;
+const SIGHT_RE = /museum|church|chapel|cathedral|praise|\bpark\b/i;
+
+function refineCivic(item: RealLandmark): RealLandmark | null {
+  if (!item.isNamed || !CIVIC_SOURCE_TYPES.has(item.blipType)) return null;
+  const n = `${item.nameEn} ${item.rawTitle}`;
+  const set = (blipType: BlipIconType, category: LandmarkCategory): RealLandmark =>
+    blipType === item.blipType ? item : { ...item, blipType, category };
+  if (FIRE_RE.test(n)) return set('fire', 'emergency_gov');
+  if (HOSPITAL_RE.test(n)) return set('hospital', 'emergency_gov');
+  if (TOWER_RE.test(n)) return set('tower', 'landmarks_events');
+  if (PRISON_RE.test(n)) return set('prison', 'emergency_gov');
+  if (POLICE_RE.test(n)) return set('police', 'emergency_gov');
+  if (CIVIC_RE.test(n)) return set('civic', 'emergency_gov');
+  if (item.blipType === 'police') return SIGHT_RE.test(n) ? set('landmark', 'landmarks_events') : set('civic', 'emergency_gov');
+  return null;
+}
+
 export function refineLandmark(item: RealLandmark): RealLandmark {
   // Pay 'n' Spray shares the mod shop icon in the source data; give it its own
   if (
@@ -112,6 +140,8 @@ export function refineLandmark(item: RealLandmark): RealLandmark {
   ) {
     return { ...item, blipType: 'spray', category: 'vehicle_services', lodPriority: 1 };
   }
+  const civic = refineCivic(item);
+  if (civic) return civic;
   if (!GENERIC_TYPES.has(item.blipType)) return item;
   // Unnamed places keep their icon: only the name or a specific tag can say what a place is
   const tags = new Set(item.tags.map((tag) => tag.trim().toLowerCase()));
@@ -135,6 +165,8 @@ export function isParking(item: RealLandmark): boolean {
 export function refineDataset(data: LandmarksDataset): LandmarksDataset {
   return {
     ...data,
-    landmarks: data.landmarks.filter((item) => !isParking(item)).map(refineLandmark),
+    landmarks: data.landmarks
+      .filter((item) => !isParking(item))
+      .map((item) => toMenuSection(refineLandmark(item))),
   };
 }

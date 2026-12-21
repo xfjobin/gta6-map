@@ -212,40 +212,40 @@ export const ZH_MESSAGES: Messages = {
   },
   categories: {
     personal: {
-      name: '个人与住宿',
-      description: '安全屋、度假酒店与汽车旅馆住宿设施',
+      name: '个人',
+      description: '安全屋与酒店',
     },
     weapons_crime: {
-      name: '武器与黑市',
-      description: '枪械商店、军火铺与黑市销赃点位',
+      name: '抢劫',
+      description: '银行、珠宝店、保险箱、ATM 与非法生意',
     },
     vehicle_services: {
-      name: '载具与改装',
-      description: '加油站、改装车行、喷漆厂与洗车服务',
+      name: '载具',
+      description: '改装店、喷漆、加油、洗车、车库与交通',
     },
     shops_style: {
-      name: '商店与造型',
-      description: '服饰、理发、纹身、电子产品与便利店零售',
+      name: '造型',
+      description: '服饰、理发、纹身与电子产品',
     },
     food_nightlife: {
-      name: '餐饮与夜生活',
-      description: '餐厅、快餐店、酒吧、夜店与成人俱乐部',
+      name: '餐饮',
+      description: '便利店、快餐、咖啡、酒铺与酒吧',
     },
     activities: {
-      name: '活动与休闲',
-      description: '赛道、健身房、球场、摩天轮与户外娱乐',
+      name: '活动',
+      description: '比赛、特技、射击场、健身房与运动',
     },
     transport: {
-      name: '交通与航运',
-      description: '机场、游艇码头、铁路、轻轨与公交枢纽',
+      name: '交通',
+      description: '机场、码头与车站',
     },
     emergency_gov: {
-      name: '警局与医疗',
-      description: '警察局、监狱、医院与市政公共设施',
+      name: '应急与市政',
+      description: '警局、消防站、医院、监狱与公共建筑',
     },
     landmarks_events: {
-      name: '地标与奇遇',
-      description: '标志地标、自然奇观、随机事件与可进入建筑',
+      name: '探索',
+      description: '收藏品、随机事件、谜团与地标',
     },
     collectibles: {
       name: '收藏品',
@@ -258,6 +258,14 @@ export const ZH_MESSAGES: Messages = {
     world_buildings: {
       name: '城市建筑档案',
       description: '社区测绘住宅、工业、公用与未细分城市建筑',
+    },
+    story: {
+      name: '剧情',
+      description: '剧情联系人与车辆',
+    },
+    ammunation: {
+      name: '军火店',
+      description: '枪店、当铺与独特武器',
     },
   },
   unnamedCategories: {
@@ -273,6 +281,8 @@ export const ZH_MESSAGES: Messages = {
     collectibles: '收藏品',
     stunts_races: '特技或竞速',
     world_buildings: '未命名建筑',
+    story: '剧情地点',
+    ammunation: '枪店',
   },
   lodTiers: {
     overview: { name: '全州总览', detail: '洲际海域轮廓与主城区块（Z0-Z1）' },
@@ -359,6 +369,10 @@ export const ZH_MESSAGES: Messages = {
     race: "比赛",
     stunt: "特技跳跃",
     bridge: "桥下穿越",
+    fire: "消防站",
+    tower: "塔",
+    prison: "监狱",
+    civic: "公共建筑",
   },
   blipTypeOne: {
     safehouse: '安全屋',
@@ -438,6 +452,10 @@ export const ZH_MESSAGES: Messages = {
     race: "比赛",
     stunt: "特技跳跃",
     bridge: "桥下穿越",
+    fire: "消防站",
+    tower: "塔",
+    prison: "监狱",
+    civic: "公共建筑",
   },
   tags: {
     '#safehouse': '安全屋',
