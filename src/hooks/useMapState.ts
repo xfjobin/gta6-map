@@ -100,6 +100,57 @@ const CORE_IDS_V1: ReadonlySet<string> = new Set<string>([
 ]);
 const VALID_BLIP_TYPES: ReadonlySet<string> = new Set<string>(ALL_BLIP_ICON_TYPES);
 
+export const VIEWS_STORAGE_KEY = 'gta6-leonida-views-v1';
+
+/** A filter setup Xavier saved under his own name ("My Categories") */
+export interface SavedView {
+  id: string;
+  name: string;
+  categories: LandmarkCategory[];
+  hiddenTypes: BlipIconType[];
+  enterableMode: EnterableFilterMode;
+  enterablePlacesOnly: boolean;
+  showGtadb: boolean;
+  showRealWorld: boolean;
+  hideCollected: boolean;
+  preset: QuickPreset | null;
+}
+
+function readSavedViews(): SavedView[] {
+  try {
+    if (typeof window === 'undefined') return [];
+    const raw = window.localStorage.getItem(VIEWS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((v): v is SavedView => Boolean(v) && typeof v.id === 'string' && typeof v.name === 'string')
+      .map((v) => ({
+        id: v.id,
+        name: v.name.slice(0, 40),
+        categories: (Array.isArray(v.categories) ? v.categories : []).filter((c) => VALID_CATEGORY_IDS.has(c)),
+        hiddenTypes: (Array.isArray(v.hiddenTypes) ? v.hiddenTypes : []).filter((b) => VALID_BLIP_TYPES.has(b)),
+        enterableMode: v.enterableMode === 'only' || v.enterableMode === 'hide' ? v.enterableMode : 'all',
+        enterablePlacesOnly: v.enterablePlacesOnly === true,
+        showGtadb: v.showGtadb === true,
+        showRealWorld: v.showRealWorld === true,
+        hideCollected: v.hideCollected === true,
+        preset: v.preset === 'robbery' ? 'robbery' : null,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+function writeSavedViews(views: SavedView[]) {
+  try {
+    if (typeof window === 'undefined') return;
+    window.localStorage.setItem(VIEWS_STORAGE_KEY, JSON.stringify(views));
+  } catch {
+    // storage full or blocked
+  }
+}
+
 export function readStoredFilters(): StoredFilters | null {
   try {
     if (typeof window === 'undefined') return null;
@@ -888,6 +939,62 @@ export function useMapState() {
     });
   }, []);
 
+  const [savedViews, setSavedViews] = useState<SavedView[]>(() => readSavedViews());
+  const [activeViewId, setActiveViewId] = useState<string | null>(null);
+  useEffect(() => {
+    writeSavedViews(savedViews);
+  }, [savedViews]);
+
+  const saveCurrentView = useCallback(
+    (name: string) => {
+      const trimmed = name.trim().slice(0, 40);
+      if (!trimmed) return;
+      const view: SavedView = {
+        id: `v${Date.now().toString(36)}`,
+        name: trimmed,
+        categories: [...activeCategories],
+        hiddenTypes: [...hiddenBlipTypes],
+        enterableMode,
+        enterablePlacesOnly,
+        showGtadb,
+        showRealWorld,
+        hideCollected,
+        preset: activePreset,
+      };
+      setSavedViews((prev) => [...prev, view]);
+      setActiveViewId(view.id);
+    },
+    [activeCategories, hiddenBlipTypes, enterableMode, enterablePlacesOnly, showGtadb, showRealWorld, hideCollected, activePreset],
+  );
+
+  const applyView = useCallback(
+    (id: string) => {
+      const view = savedViews.find((v) => v.id === id);
+      if (!view) return;
+      setActiveCategories(new Set(view.categories));
+      setHiddenBlipTypes(new Set(view.hiddenTypes));
+      setEnterableMode(view.enterableMode);
+      setEnterablePlacesOnly(view.enterablePlacesOnly);
+      setShowGtadb(view.showGtadb);
+      setShowRealWorld(view.showRealWorld);
+      setHideCollected(view.hideCollected);
+      setActivePreset(view.preset);
+      setActiveViewId(id);
+    },
+    [savedViews],
+  );
+
+  const renameView = useCallback((id: string, name: string) => {
+    const trimmed = name.trim().slice(0, 40);
+    if (!trimmed) return;
+    setSavedViews((prev) => prev.map((v) => (v.id === id ? { ...v, name: trimmed } : v)));
+  }, []);
+
+  const deleteView = useCallback((id: string) => {
+    setSavedViews((prev) => prev.filter((v) => v.id !== id));
+    setActiveViewId((prev) => (prev === id ? null : prev));
+  }, []);
+
   const toggleCollected = useCallback((landmarkId: string) => {
     const collect = !collectedIds.has(landmarkId);
     editState((latest) => ({
@@ -1063,6 +1170,12 @@ export function useMapState() {
     toggleBlipType,
     showBlipTypes,
     hideBlipTypes,
+    savedViews,
+    activeViewId,
+    saveCurrentView,
+    applyView,
+    renameView,
+    deleteView,
     blipTypeCounts,
     categoryBlipTypes,
     plainEnterableCount,

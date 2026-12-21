@@ -19,6 +19,8 @@ import {
 import { LANDMARK_CATEGORIES, LANDMARK_CATEGORY_MAP } from '../data/categories';
 import { sortLandmarksByDistance } from '../data/landmarksLoader';
 import { QUICK_PRESETS, type QuickPreset } from '../data/presets';
+import { MyCategories } from './MyCategories';
+import type { SavedView } from '../hooks/useMapState';
 import type { ImportResult, MapViewport } from '../hooks/useMapState';
 import {
   getCategoryLabel,
@@ -61,6 +63,12 @@ interface SidebarProps {
   onToggleBlipType: (type: BlipIconType) => void;
   onShowBlipTypes: (types: readonly BlipIconType[]) => void;
   onHideBlipTypes: (types: readonly BlipIconType[]) => void;
+  savedViews: readonly SavedView[];
+  activeViewId: string | null;
+  onSaveView: (name: string) => void;
+  onApplyView: (id: string) => void;
+  onRenameView: (id: string, name: string) => void;
+  onDeleteView: (id: string) => void;
   blipTypeCounts: Record<BlipIconType, number>;
   categoryBlipTypes: Record<LandmarkCategory, BlipIconType[]>;
   plainEnterableCount: number;
@@ -158,6 +166,12 @@ export function Sidebar({
   onToggleBlipType,
   onShowBlipTypes,
   onHideBlipTypes,
+  savedViews,
+  activeViewId,
+  onSaveView,
+  onApplyView,
+  onRenameView,
+  onDeleteView,
   blipTypeCounts,
   categoryBlipTypes,
   plainEnterableCount,
@@ -477,6 +491,14 @@ export function Sidebar({
 
               {/* 精简行内显示开关 */}
               <div className="space-y-2.5 px-4 py-3 text-[13px]">
+                <MyCategories
+                  views={savedViews}
+                  activeId={activeViewId}
+                  onSave={onSaveView}
+                  onApply={onApplyView}
+                  onRename={onRenameView}
+                  onDelete={onDeleteView}
+                />
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[var(--text-primary)]">{t.sidebar.presets.heading}</span>

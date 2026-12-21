@@ -243,6 +243,12 @@ export function App() {
           onToggleBlipType={state.toggleBlipType}
           onShowBlipTypes={state.showBlipTypes}
           onHideBlipTypes={state.hideBlipTypes}
+          savedViews={state.savedViews}
+          activeViewId={state.activeViewId}
+          onSaveView={state.saveCurrentView}
+          onApplyView={state.applyView}
+          onRenameView={state.renameView}
+          onDeleteView={state.deleteView}
           blipTypeCounts={state.blipTypeCounts}
           categoryBlipTypes={state.categoryBlipTypes}
           plainEnterableCount={state.plainEnterableCount}
