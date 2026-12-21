@@ -145,7 +145,7 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   compound:
     '<path d="M3 21V7h3v2.5h2.5V7h3v2.5H14V7h3v2.5h1V7h3v14h-7.5v-5h-3v5H3Z"/>',
   illegal:
-    '<path fill-rule="evenodd" d="M12 2.5c-4.2 0-7 3.2-7 7.6v5.4c0 3.6 3 6 7 6s7-2.4 7-6v-5.4c0-4.4-2.8-7.6-7-7.6Zm-4.6 7.8h9.2v2.6H7.4v-2.6Zm2.6 5.6h4v2.2h-4v-2.2Z"/>',
+    '<path d="M8.2 3.2c.8-.9 2.2-.8 2.7.2.7-.4 1.6-.1 1.8.7l-.9.6c.6.6.7 1.5.3 2.2l1.4.9-1.7.4c.2 1.4.9 2.6 2 3.4l1.9-3.6c1-1.9 3.1-2.8 5.1-2.2-1.4.7-2.2 1.8-2.4 3.2 1.3-.5 2.6-.2 3.5.7-1.7.1-2.8.9-3.3 2.2-.9 2.9-3.3 5-6.3 5.3v2.2h1.6v1.2H9.5V20h1.2v-2.4c-3.2-.9-5.2-3.8-4.9-7.1l.4-3.6-1.8-.6 1.5-1.2c.3-.8 1.1-1.4 2.3-1.9Z"/>',
   safe:
     '<path fill-rule="evenodd" d="M3.5 3h17v16.5H19V21h-3v-1.5H8V21H5v-1.5H3.5V3ZM12 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 1.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>',
   towatm:
@@ -297,6 +297,8 @@ interface BlipFrame {
   shape: 'square' | 'octagon' | 'circle';
   /** Draw the glyph at full size (lettered contact icons) */
   raw?: boolean;
+  /** Map-pin shape with a point at the bottom, like the game's mission markers */
+  pin?: boolean;
   tile: string;
   glyph: string;
   /** Draw a plain dot instead of the glyph (no in-game icon exists) */
@@ -307,9 +309,9 @@ const CREAM: BlipFrame = { shape: 'square', tile: '#f3efe6', glyph: '#111421' };
 const ROBBERY: BlipFrame = { shape: 'octagon', tile: '#8fd694', glyph: '#0d1f12' };
 const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a' };
 const GOLD: BlipFrame = { shape: 'square', tile: '#f2c94c', glyph: '#2a1f05' };
-const DROP: BlipFrame = { shape: 'circle', tile: '#bfeccb', glyph: '#0d1f12', raw: true };
+const DROP: BlipFrame = { shape: 'circle', tile: '#bfeccb', glyph: '#0d1f12', raw: true, pin: true };
 const DROP_BOX: BlipFrame = { shape: 'square', tile: '#bfeccb', glyph: '#0d1f12', raw: true };
-const ILLEGAL: BlipFrame = { shape: 'octagon', tile: '#f0c530', glyph: '#1f1a05' };
+const ILLEGAL: BlipFrame = { shape: 'octagon', tile: '#f3dc72', glyph: '#15130a', pin: true };
 const STORY: BlipFrame = { shape: 'square', tile: '#c9a7f5', glyph: '#1c0f2e' };
 
 /** Tile behind each icon, styled like the in-game map menu (own drawings, not game files) */
@@ -399,9 +401,24 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
 
 const MUTED_COLOR = '#64748b';
 
+const PIN_OUTLINE = 'stroke="#060a14" stroke-width="1.2" stroke-linejoin="round"';
+
+function pinInner(blipType: BlipIconType, frame: BlipFrame, tile: string, glyph: string): string {
+  const shape =
+    frame.shape === 'octagon'
+      ? `<path d="M7.6 1h8.8l5.6 5.6v7.8l-5.6 5.4h-2.2L12 23l-2.2-3.2H7.6L2 14.4V6.6Z" fill="${tile}" ${PIN_OUTLINE}/>`
+      : `<path d="M12 1a9.4 9.4 0 0 1 3.3 18.2L12 23l-3.3-3.8A9.4 9.4 0 0 1 12 1Z" fill="${tile}" ${PIN_OUTLINE}/>`;
+  const inner = getBlipSvgInner(blipType).split('__TILE__').join(tile);
+  if (frame.raw) {
+    return `${shape}<g transform="translate(12 10.2) scale(0.86) translate(-12 -12)">${inner}</g>`;
+  }
+  return `${shape}<g transform="translate(12 10.4) scale(0.6) translate(-12 -12)" fill="${glyph}" color="${glyph}" stroke="none">${inner}</g>`;
+}
+
 function framedInner(blipType: BlipIconType, frame: BlipFrame, muted: boolean): string {
   const tile = muted ? '#475569' : frame.tile;
   const glyph = muted ? '#94a3b8' : frame.glyph;
+  if (frame.pin) return pinInner(blipType, frame, tile, glyph);
   const shape =
     frame.shape === 'circle'
       ? `<circle cx="12" cy="12" r="11" fill="${tile}" stroke="#060a14" stroke-width="1.3"/>`
