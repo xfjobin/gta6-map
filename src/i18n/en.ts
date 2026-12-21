@@ -54,7 +54,7 @@ export const EN_MESSAGES: Messages = {
     githubTitle: 'GitHub Repository (NoManPlay/gta6-map)',
   },
   sidebar: {
-    searchPlaceholder: 'Search places, districts or Florida sites (/)',
+    searchPlaceholder: 'Search categories and types (/)',
     clearSearchAria: 'Clear search query',
     searchHitsLabel: 'Matches',
     searchEmptyHint: 'No matches found. Enable Building Archive or try another keyword.',

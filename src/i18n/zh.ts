@@ -54,7 +54,7 @@ export const ZH_MESSAGES: Messages = {
     githubTitle: 'GitHub 开源仓库 (NoManPlay/gta6-map)',
   },
   sidebar: {
-    searchPlaceholder: '搜索地名、街区或现实地址 (/ 聚焦)',
+    searchPlaceholder: '搜索分类与类型 (/ 聚焦)',
     clearSearchAria: '清空搜索词',
     searchHitsLabel: '搜索命中',
     searchEmptyHint: '未找到匹配地点，可开启「社区建筑档案」或更换关键词。',

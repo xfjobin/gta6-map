@@ -7,7 +7,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ALL_BLIP_ICON_TYPES, DEFAULT_ON_CATEGORIES, LANDMARK_CATEGORIES } from '../data/categories';
-import { loadLandmarksDataset, searchLandmarks } from '../data/landmarksLoader';
+import { loadLandmarksDataset } from '../data/landmarksLoader';
 import { matchesPreset, type QuickPreset } from '../data/presets';
 import { detectBrowserLocale, getMessages, parseUrlLocale } from '../i18n';
 import type {
@@ -715,10 +715,8 @@ export function useMapState() {
   /** Search + enterable + collected filters, before hidden types (used for per-type counts) */
   const preTypeLandmarks = useMemo(() => {
     if (!dataset) return [];
-    const trimmed = searchQuery.trim();
-    const candidates = trimmed
-      ? searchLandmarks(dataset.landmarks, trimmed, dataset.landmarks.length)
-      : dataset.landmarks;
+    // The search box only filters the category list, not the map
+    const candidates = dataset.landmarks;
 
     return candidates.filter((item) => {
       // "Enterable" means the plain enterable buildings: places with no other type
@@ -730,7 +728,7 @@ export function useMapState() {
       if (effEnterablePlacesOnly && !item.isEnterable) return false;
       return true;
     });
-  }, [dataset, searchQuery, effEnterableMode, hideCollected, collectedIds, showRealWorld, effEnterablePlacesOnly]);
+  }, [dataset, effEnterableMode, hideCollected, collectedIds, showRealWorld, effEnterablePlacesOnly]);
 
   /** Count per type, before hidden types are taken out */
   const blipTypeCounts = useMemo(() => {
@@ -779,10 +777,7 @@ export function useMapState() {
   const filteredLandmarks = useMemo(() => {
     if (activePreset && dataset) {
       // A preset is its own view: search and hide-collected still apply, other filters don't
-      const trimmed = searchQuery.trim();
-      const candidates = trimmed
-        ? searchLandmarks(dataset.landmarks, trimmed, dataset.landmarks.length)
-        : dataset.landmarks;
+      const candidates = dataset.landmarks;
       return candidates.filter(
         (item) =>
           matchesPreset(activePreset, item) &&
@@ -798,7 +793,6 @@ export function useMapState() {
     effEnterableMode,
     activePreset,
     dataset,
-    searchQuery,
     hideCollected,
     collectedIds,
     effEnterablePlacesOnly,

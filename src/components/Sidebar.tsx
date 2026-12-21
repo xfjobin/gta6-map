@@ -16,7 +16,7 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { LANDMARK_CATEGORIES, LANDMARK_CATEGORY_MAP } from '../data/categories';
+import { LANDMARK_CATEGORIES } from '../data/categories';
 import { sortLandmarksByDistance } from '../data/landmarksLoader';
 import { QUICK_PRESETS, type QuickPreset } from '../data/presets';
 import { MyCategories } from './MyCategories';
@@ -207,6 +207,29 @@ export function Sidebar({
   const { locale, t } = useI18n();
   const [activeTab, setActiveTab] = useState<SidebarTab>('legend');
   const [expandedCategory, setExpandedCategory] = useState<LandmarkCategory | null>(null);
+  // The search box filters the sections and types listed here, not the map
+  const searchTerm = searchQuery.trim().toLowerCase();
+  const sectionNameMatches = (cat: LandmarkCategory) =>
+    getCategoryLabel(cat, locale).toLowerCase().includes(searchTerm);
+  const typeLabelMatches = (type: BlipIconType) =>
+    `${t.blipTypes[type]} ${t.blipTypeOne[type]}`.toLowerCase().includes(searchTerm);
+  const sectionMatchesSearch = (cat: LandmarkCategory) =>
+    !searchTerm || sectionNameMatches(cat) || (categoryBlipTypes[cat] ?? []).some(typeLabelMatches);
+  const typeMatchesSearch = (cat: LandmarkCategory, type: BlipIconType) =>
+    !searchTerm || sectionNameMatches(cat) || typeLabelMatches(type);
+  useEffect(() => {
+    if (!searchTerm) return;
+    const first = LANDMARK_CATEGORIES.find(
+      (cat) =>
+        cat.id !== 'world_buildings' &&
+        (categoryBlipTypes[cat.id] ?? []).length > 0 &&
+        (getCategoryLabel(cat.id, locale).toLowerCase().includes(searchTerm) ||
+          (categoryBlipTypes[cat.id] ?? []).some((type) =>
+            `${t.blipTypes[type]} ${t.blipTypeOne[type]}`.toLowerCase().includes(searchTerm),
+          )),
+    );
+    if (first) setExpandedCategory(first.id);
+  }, [searchTerm, categoryBlipTypes, locale, t]);
   const [expandedAreaIds, setExpandedAreaIds] = useState<Set<string>>(() => new Set());
   const [importFeedback, setImportFeedback] = useState<ImportResult | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -288,10 +311,6 @@ export function Sidebar({
     }
   };
 
-  const searchPreviewList = useMemo(
-    () => (searchQuery.trim() ? filteredLandmarks.slice(0, 25) : []),
-    [searchQuery, filteredLandmarks],
-  );
 
   /** 当前展开分类下距视口中心最近的 5 处真实地点（GTA VI 暂停菜单图例按近到远浏览） */
   const expandedNearestFive = useMemo(() => {
@@ -435,58 +454,7 @@ export function Sidebar({
                   )}
                 </div>
 
-                {searchQuery.trim() && !dataset && (
-                  <p role="status" className="mt-2.5 border-t border-white/10 py-2 text-[13px] text-[var(--text-muted)]">
-                    {datasetLoadFailed ? t.app.errorHeading : t.app.loadingTitle}
-                  </p>
-                )}
 
-                {searchQuery.trim() && dataset && (
-                  <div className="mt-2.5 border-t border-white/10 pt-2">
-                    <div className="mb-1 flex items-center justify-between text-[13px] text-[var(--text-muted)]">
-                      <span>{t.sidebar.searchHitsLabel}</span>
-                      <span className="tabular text-[var(--text-secondary)]">
-                        {t.sidebar.hitCount(filteredLandmarks.length)}
-                      </span>
-                    </div>
-                    {searchPreviewList.length === 0 ? (
-                      <p className="py-2 text-[13px] text-[var(--text-muted)]">
-                        {t.sidebar.searchEmptyHint}
-                      </p>
-                    ) : (
-                      <ul className="hud-scroll max-h-52 divide-y divide-white/[0.06] overflow-y-auto">
-                        {searchPreviewList.map((item) => {
-                          const catMeta = LANDMARK_CATEGORY_MAP[item.category];
-                          return (
-                            <li key={item.id}>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  onSelectLandmark(item);
-                                  onFlyToCoord(item.coords, 5.5);
-                                  closeOnMobile();
-                                }}
-                                className="hud-transition flex w-full items-center gap-2.5 py-2 text-left hover:bg-[var(--surface-hover)]"
-                              >
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center">
-                                  <BlipSvgIcon blipType={item.blipType} size={16} color={catMeta?.color ?? '#38bdf8'} />
-                                </span>
-                                <div className="min-w-0 flex-1">
-                                  <div className="truncate text-[13px] font-medium text-[var(--text-primary)]">
-                                    {getLandmarkDisplayName(item, locale)}
-                                  </div>
-                                  <div className="truncate text-[13px] text-[var(--text-muted)]">
-                                    {getLandmarkLocationLine(item, locale)}
-                                  </div>
-                                </div>
-                              </button>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </div>
-                )}
               </div>
 
               {/* 精简行内显示开关 */}
@@ -677,24 +645,10 @@ export function Sidebar({
                   </div>
                 </div>
 
-                {searchQuery.trim() && (
-                  <div className="mx-4 mb-2 flex items-center justify-between gap-2 rounded-lg bg-[var(--accent-sky)]/[0.12] px-3 py-1.5 text-[12px] text-[var(--text-secondary)]">
-                    <span className="min-w-0 truncate">
-                      {locale === 'en' ? 'Map filtered by search: ' : '地图按搜索筛选：'}
-                      <span className="font-semibold text-[var(--text-primary)]">{searchQuery.trim()}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => onSearchChange('')}
-                      className="hud-transition shrink-0 font-semibold text-[var(--accent-sky)] hover:underline"
-                    >
-                      {locale === 'en' ? 'Clear' : '清除'}
-                    </button>
-                  </div>
-                )}
-
                 <div className="divide-y divide-white/[0.07]">
-                  {CORE_LEGEND_CATEGORIES.filter((cat) => (categoryBlipTypes[cat.id] ?? []).length > 0).map((cat) => {
+                  {CORE_LEGEND_CATEGORIES.filter(
+                    (cat) => (categoryBlipTypes[cat.id] ?? []).length > 0 && sectionMatchesSearch(cat.id),
+                  ).map((cat) => {
                     const active = activeCategories.has(cat.id);
                     const count = categoryCounts[cat.id] ?? 0;
                     const isExpanded = expandedCategory === cat.id;
@@ -777,7 +731,7 @@ export function Sidebar({
                                     : '点按类型显示或隐藏，点按“仅此”只保留该类型。'}
                                 </p>
                                 <div className="flex flex-wrap gap-1.5">
-                                  {categoryBlipTypes[cat.id].map((type) => {
+                                  {categoryBlipTypes[cat.id].filter((type) => typeMatchesSearch(cat.id, type)).map((type) => {
                                     const shown = !hiddenBlipTypes.has(type);
                                     const typeLabel = t.blipTypes[type];
                                     return (
