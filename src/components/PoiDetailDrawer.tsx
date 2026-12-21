@@ -242,7 +242,7 @@ export function PoiDetailDrawer({
             className={`hud-transition flex w-full items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-[14px] font-semibold ${
               isCollected
                 ? 'bg-teal-500/20 text-[var(--accent-teal)] hover:bg-teal-500/30'
-                : 'bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-primary-hover)]'
+                : 'bg-[var(--accent-primary)] text-[var(--menu-ink)] hover:bg-[var(--accent-primary-hover)]'
             }`}
           >
             {isCollected ? <CheckCircle2 size={17} /> : <Circle size={17} />}

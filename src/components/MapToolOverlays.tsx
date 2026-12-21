@@ -338,7 +338,7 @@ export function MapToolOverlays({
                 </button>
                 <button
                   type="submit"
-                  className="hud-transition rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-[14px] font-semibold whitespace-nowrap text-white hover:bg-[var(--accent-primary-hover)]"
+                  className="hud-transition rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-[14px] font-semibold whitespace-nowrap text-[var(--menu-ink)] hover:bg-[var(--accent-primary-hover)]"
                 >
                   {t.overlays.pinModal.save}
                 </button>

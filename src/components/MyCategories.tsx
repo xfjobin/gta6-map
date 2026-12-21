@@ -42,7 +42,7 @@ export function MyCategories({ views, activeId, onSave, onApply, onRename, onDel
   return (
     <div>
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[var(--text-primary)]">{en ? 'My Categories' : '我的分类'}</span>
+        <span className="menu-heading text-[15px]">{en ? 'My Categories' : '我的分类'}</span>
         <span className="flex items-center gap-3">
           {views.length > 0 && (
             <button
@@ -135,9 +135,9 @@ export function MyCategories({ views, activeId, onSave, onApply, onRename, onDel
                   type="button"
                   aria-pressed={activeId === view.id}
                   onClick={() => (editing ? (setRenamingId(view.id), setRenameDraft(view.name)) : onApply(view.id))}
-                  className={`hud-transition h-7 rounded-full border px-3 text-[12px] font-semibold ${
+                  className={`hud-transition h-8 rounded-full border px-3.5 text-[13px] font-bold ${
                     activeId === view.id
-                      ? 'border-transparent bg-[var(--accent-primary)] text-white'
+                      ? 'border-transparent bg-[var(--accent-primary)] text-[var(--menu-ink)]'
                       : 'border-white/15 bg-white/[0.06] text-[var(--text-primary)] hover:bg-white/[0.12]'
                   }`}
                   title={editing ? (en ? 'Rename' : '重命名') : undefined}

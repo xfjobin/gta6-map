@@ -129,7 +129,7 @@ export function MapControlsBar({
               aria-pressed={active}
               className={`hud-transition h-8 rounded-lg px-2 text-[13px] font-medium whitespace-nowrap sm:px-2.5 ${
                 active
-                  ? 'bg-[var(--accent-primary)] text-white'
+                  ? 'bg-[var(--accent-primary)] text-[var(--menu-ink)]'
                   : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -332,7 +332,7 @@ export function MapControlsBar({
                 <span className="text-[13px] text-[var(--text-muted)]">{emptyUrlHint}</span>
                 <button
                   type="submit"
-                  className="hud-transition inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--accent-primary)] px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap text-white hover:bg-[var(--accent-primary-hover)]"
+                  className="hud-transition inline-flex shrink-0 items-center gap-1 rounded-lg bg-[var(--accent-primary)] px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap text-[var(--menu-ink)] hover:bg-[var(--accent-primary-hover)]"
                 >
                   {urlSaved ? <Check size={14} /> : null}
                   <span>{urlSaved ? appliedLabel : t.controls.layerPopover.applyUrl}</span>

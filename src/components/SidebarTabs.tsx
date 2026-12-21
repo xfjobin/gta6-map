@@ -168,7 +168,7 @@ export function PinsTabPanel({
             onStartPinTool();
             onCloseMobile();
           }}
-          className="hud-transition flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2.5 text-[14px] font-semibold text-white hover:bg-[var(--accent-primary-hover)]"
+          className="hud-transition flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2.5 text-[14px] font-semibold text-[var(--menu-ink)] hover:bg-[var(--accent-primary-hover)]"
         >
           <Flag size={16} />
           <span>{t.sidebar.pinsTab.addButton}</span>

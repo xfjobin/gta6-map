@@ -29,7 +29,16 @@
 
 .font-display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
+}
+
+/* Section headings styled like the game's map menu (TARGETS, DROP-OFFS) */
+.menu-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
 }
 
 .tabular {
@@ -40,14 +49,15 @@
   background-color: var(--surface-hud);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-hairline);
-  box-shadow: 0 20px 48px rgba(2, 6, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 44px rgba(6, 8, 20, 0.55);
 }
 
 .gta-accent-bar {
+  display: none;
   height: 2px;
   width: 100%;
-  background: linear-gradient(90deg, #ff3b8d 0%, #fb923c 52%, #2dd4bf 100%);
+  background: linear-gradient(90deg, #f2c230 0%, #fb923c 52%, #2dd4bf 100%);
 }
 
 .hud-transition {
@@ -104,10 +114,10 @@
   background-color: var(--surface-hud-solid);
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  padding: 5px 10px;
+  border-radius: 4px;
+  padding: 6px 11px;
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 700;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
   white-space: nowrap;
 }
@@ -140,14 +150,14 @@
   inset: -6px;
   pointer-events: none;
   background:
-    linear-gradient(#ff3b8d, #ff3b8d) left top / 7px 2px no-repeat,
-    linear-gradient(#ff3b8d, #ff3b8d) left top / 2px 7px no-repeat,
-    linear-gradient(#ff3b8d, #ff3b8d) right top / 7px 2px no-repeat,
-    linear-gradient(#ff3b8d, #ff3b8d) right top / 2px 7px no-repeat,
-    linear-gradient(#ff3b8d, #ff3b8d) left bottom / 7px 2px no-repeat,
-    linear-gradient(#ff3b8d, #ff3b8d) left bottom / 2px 7px no-repeat,
-    linear-gradient(#ff3b8d, #ff3b8d) right bottom / 7px 2px no-repeat,
-    linear-gradient(#ff3b8d, #ff3b8d) right bottom / 2px 7px no-repeat;
+    linear-gradient(#f2c230, #f2c230) left top / 7px 2px no-repeat,
+    linear-gradient(#f2c230, #f2c230) left top / 2px 7px no-repeat,
+    linear-gradient(#f2c230, #f2c230) right top / 7px 2px no-repeat,
+    linear-gradient(#f2c230, #f2c230) right top / 2px 7px no-repeat,
+    linear-gradient(#f2c230, #f2c230) left bottom / 7px 2px no-repeat,
+    linear-gradient(#f2c230, #f2c230) left bottom / 2px 7px no-repeat,
+    linear-gradient(#f2c230, #f2c230) right bottom / 7px 2px no-repeat,
+    linear-gradient(#f2c230, #f2c230) right bottom / 2px 7px no-repeat;
   animation: reticle-lock 1.5s var(--ease-out-smooth) infinite;
 }
 
@@ -172,8 +182,8 @@
   height: 17px;
   padding: 0 4px;
   border-radius: 4px;
-  background-color: #080c16;
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  background-color: #222846;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   color: #f1f5f9;
   font-size: 13px;
   font-weight: 700;

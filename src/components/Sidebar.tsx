@@ -469,7 +469,7 @@ export function Sidebar({
                 />
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[var(--text-primary)]">{t.sidebar.presets.heading}</span>
+                    <span className="menu-heading text-[15px]">{t.sidebar.presets.heading}</span>
                     <div className="flex items-center gap-1.5">
                       {QUICK_PRESETS.map((preset) => {
                         const on = activePreset === preset;
@@ -481,7 +481,7 @@ export function Sidebar({
                             onClick={() => onActivePresetChange(on ? null : preset)}
                             className={`hud-transition h-6 rounded-md px-2.5 text-[12px] font-semibold ${
                               on
-                                ? 'bg-[var(--accent-primary)] text-white'
+                                ? 'bg-[var(--accent-primary)] text-[var(--menu-ink)]'
                                 : 'bg-white/[0.06] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                             }`}
                           >
@@ -620,7 +620,7 @@ export function Sidebar({
               {/* GTA VI 实机 9 大核心分类图例（点击展开距当前视口最近的 5 处地点） */}
               <div>
                 <div className="flex items-center justify-between px-4 py-2.5 text-[13px]">
-                  <span className="font-semibold text-[var(--text-secondary)]">
+                  <span className="menu-heading text-[20px] leading-none">
                     {t.sidebar.legendHeading}
                     <span className="tabular ml-1.5 font-normal text-[var(--text-muted)]">
                       {t.sidebar.legendShowingCount(filteredLandmarks.length)}
@@ -645,7 +645,7 @@ export function Sidebar({
                   </div>
                 </div>
 
-                <div className="divide-y divide-white/[0.07]">
+                <div className="divide-y divide-white/[0.16]">
                   {CORE_LEGEND_CATEGORIES.filter(
                     (cat) => (categoryBlipTypes[cat.id] ?? []).length > 0 && sectionMatchesSearch(cat.id),
                   ).map((cat) => {
@@ -657,8 +657,10 @@ export function Sidebar({
                     return (
                       <div key={cat.id}>
                         <div
-                          className={`hud-transition flex items-center gap-2 px-4 py-2 ${
-                            isExpanded ? 'bg-white/[0.06]' : 'hover:bg-[var(--surface-hover)]'
+                          className={`hud-transition flex min-h-[50px] items-center gap-2 px-4 py-2 ${
+                            isExpanded
+                              ? 'bg-[var(--menu-cream)] [&_*]:!text-[var(--menu-ink)]'
+                              : 'hover:bg-[var(--surface-hover)]'
                           }`}
                         >
                           <button
@@ -667,15 +669,15 @@ export function Sidebar({
                             className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                             aria-expanded={isExpanded}
                           >
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center">
                               <BlipSvgIcon
                                 blipType={cat.blipType}
-                                size={18}
+                                size={24}
                                 color={active ? cat.color : '#64748b'}
                               />
                             </span>
                             <span
-                              className={`truncate text-[14px] font-medium ${
+                              className={`truncate text-[16px] font-bold ${
                                 active ? 'text-[var(--text-primary)]' : 'text-[var(--text-muted)]'
                               }`}
                             >
@@ -685,7 +687,7 @@ export function Sidebar({
                               {count.toLocaleString()}
                             </span>
                             <span className="shrink-0 text-[var(--text-muted)]">
-                              {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                              {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
                             </span>
                           </button>
 
@@ -694,7 +696,7 @@ export function Sidebar({
                             checked={active}
                             onChange={() => onToggleCategory(cat.id)}
                             aria-label={t.sidebar.categoryToggleAria(catLabel)}
-                            className="h-4 w-4 shrink-0 cursor-pointer accent-[var(--accent-primary)]"
+                            className="h-5 w-5 shrink-0 cursor-pointer accent-[var(--accent-primary)]"
                           />
                         </div>
 
@@ -741,7 +743,7 @@ export function Sidebar({
                                         aria-pressed={shown}
                                         aria-label={t.sidebar.typeToggleAria(typeLabel)}
                                         onClick={() => onToggleBlipType(type)}
-                                        className={`hud-transition inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-medium ${
+                                        className={`hud-transition inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[13px] font-semibold ${
                                           shown
                                             ? 'border-white/20 bg-white/[0.08] text-[var(--text-primary)]'
                                             : 'border-white/10 bg-transparent text-[var(--text-muted)] line-through decoration-white/30'
