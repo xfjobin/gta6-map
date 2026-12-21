@@ -164,7 +164,7 @@ const BIG_BANK_JOBS: ReadonlySet<string> = new Set(['lombank - downtown', 'fleec
 const BIG_BANK_SPOTS: ReadonlyArray<[number, number]> = [
   [1401, 363], // Lombank - Ocean Beach (west)
   [1651, 32], // Lombank - Ocean Beach (south)
-  [1622, 237], // ShoreFront - Ocean Beach (south)
+  [1777, 1152], // ShoreFront - Ocean Beach (north; the south one is the small job, per Xavier's screenshot)
   [1691, 58], // Fleeca - Ocean Beach (south)
 ];
 
