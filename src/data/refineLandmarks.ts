@@ -95,6 +95,16 @@ export function refineLandmark(item: RealLandmark): RealLandmark {
   return item;
 }
 
+/** Parking lots and garages are left off the map (Xavier doesn't use them) */
+const PARKING_RE = /\bparking\b|\bcar ?park\b/i;
+
+export function isParking(item: RealLandmark): boolean {
+  return PARKING_RE.test(`${item.nameEn} ${item.rawTitle}`);
+}
+
 export function refineDataset(data: LandmarksDataset): LandmarksDataset {
-  return { ...data, landmarks: data.landmarks.map(refineLandmark) };
+  return {
+    ...data,
+    landmarks: data.landmarks.filter((item) => !isParking(item)).map(refineLandmark),
+  };
 }

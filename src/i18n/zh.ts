@@ -86,7 +86,7 @@ export const ZH_MESSAGES: Messages = {
       heading: '快捷筛选',
       robbery: '抢劫',
       hints: {
-        robbery: '喷漆店与改装店、加油站、停车场与立体车库、安全屋、服装店、销赃点与当铺、银行与珠宝店。其他筛选暂停。',
+        robbery: '喷漆店与改装店、加油站、安全屋、服装店、销赃点与当铺、银行与珠宝店。其他筛选暂停。',
       },
     },
     typesShowAll: '显示全部类型',

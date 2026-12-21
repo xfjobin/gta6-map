@@ -87,7 +87,7 @@ export const EN_MESSAGES: Messages = {
       robbery: 'Robbery',
       hints: {
         robbery:
-          "Pay 'n' Spray and mod shops, gas stations, parking garages and lots, safehouses, clothing stores, fences and pawn shops, banks and jewelers. Other filters are paused.",
+          "Pay 'n' Spray and mod shops, gas stations, safehouses, clothing stores, fences and pawn shops, banks and jewelers. Other filters are paused.",
       },
     },
     typesShowAll: 'Show all types',

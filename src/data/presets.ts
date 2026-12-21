@@ -21,7 +21,6 @@ const ROBBERY_TYPES: ReadonlySet<BlipIconType> = new Set<BlipIconType>([
   'jewelry',
 ]);
 
-const PARKING_RE = /\bparking\b|\bcar ?park\b/i;
 const FENCE_RE = /\bpawn\b/i;
 const TARGET_RE = /\bbank\b|jewel/i;
 
@@ -29,7 +28,7 @@ export function matchesRobberyPreset(item: RealLandmark): boolean {
   if (ROBBERY_TYPES.has(item.blipType)) return true;
   if (item.tags.some((tag) => tag.toLowerCase() === "#pay'n'spray")) return true;
   const name = `${item.nameEn} ${item.rawTitle}`;
-  return PARKING_RE.test(name) || FENCE_RE.test(name) || TARGET_RE.test(item.nameEn);
+  return FENCE_RE.test(name) || TARGET_RE.test(item.nameEn);
 }
 
 export function matchesPreset(preset: QuickPreset, item: RealLandmark): boolean {
