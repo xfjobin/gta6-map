@@ -171,6 +171,16 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
     '<path d="M3.5 3h17v2.2h-17zM3.5 18.8h17V21h-17zM5 5h2v14H5zM9 5h2v14H9zM13 5h2v14h-2zM17 5h2v14h-2z"/>',
   civic:
     '<path d="M12 2.5 21.5 8v1.5h-19V8L12 2.5ZM4 11h2.5v7H4zM8.5 11H11v7H8.5zM13 11h2.5v7H13zM17.5 11H20v7h-2.5zM2.5 19.5h19V21h-19z"/>',
+  drop_randy:
+    '<text x="10.6" y="15.4" text-anchor="middle" font-family="Arial Narrow, Roboto Condensed, Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="-0.4" fill="#0d1f12">RK</text><text x="19.2" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#0d1f12">$</text>',
+  drop_moses:
+    '<text x="10.6" y="15.4" text-anchor="middle" font-family="Arial Narrow, Roboto Condensed, Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="-0.4" fill="#0d1f12">MW</text><text x="19.2" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#0d1f12">$</text>',
+  drop_tyrone:
+    '<text x="10.6" y="15.4" text-anchor="middle" font-family="Arial Narrow, Roboto Condensed, Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="-0.4" fill="#0d1f12">TR</text><text x="19.2" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#0d1f12">$</text>',
+  drop_yasmani:
+    '<text x="10.6" y="15.4" text-anchor="middle" font-family="Arial Narrow, Roboto Condensed, Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="-0.4" fill="#0d1f12">YC</text><text x="19.2" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#0d1f12">$</text>',
+  drop_dunk:
+    '<path fill="#0d1f12" d="M3.5 8.5h11.5a1.5 1.5 0 0 1 1.5 1.5v5h2.5v1.4h-4.5v-1.2H6.8a1.7 1.7 0 0 1-3.3 0H3V9a.5.5 0 0 1 .5-.5Zm1.5 1.6v2.6h2.3v-2.6H5Zm3.5 0v4.4h2V10.1h-2Zm3.2 0v2.6H14v-2.6h-2.3Z"/><text x="19.2" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#0d1f12">$</text>',
 };
 
 /** GTA VI 雷达剪影高对比实机配色（白 / 珊瑚粉 / 琥珀金 / 海湾青 / 执法蓝） */
@@ -256,6 +266,11 @@ export const BLIP_COLORS: Record<BlipIconType, string> = {
   tower: '#c3c9d4',
   prison: '#c3c9d4',
   civic: '#c3c9d4',
+  drop_randy: '#bfeccb',
+  drop_moses: '#bfeccb',
+  drop_tyrone: '#bfeccb',
+  drop_yasmani: '#bfeccb',
+  drop_dunk: '#bfeccb',
 };
 
 /** 用户自定义路标预设色板 */
@@ -279,7 +294,9 @@ export function getBlipSvgInner(blipType: BlipIconType): string {
 }
 
 interface BlipFrame {
-  shape: 'square' | 'octagon';
+  shape: 'square' | 'octagon' | 'circle';
+  /** Draw the glyph at full size (lettered contact icons) */
+  raw?: boolean;
   tile: string;
   glyph: string;
   /** Draw a plain dot instead of the glyph (no in-game icon exists) */
@@ -290,6 +307,8 @@ const CREAM: BlipFrame = { shape: 'square', tile: '#f3efe6', glyph: '#111421' };
 const ROBBERY: BlipFrame = { shape: 'octagon', tile: '#8fd694', glyph: '#0d1f12' };
 const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a' };
 const GOLD: BlipFrame = { shape: 'square', tile: '#f2c94c', glyph: '#2a1f05' };
+const DROP: BlipFrame = { shape: 'circle', tile: '#bfeccb', glyph: '#0d1f12', raw: true };
+const DROP_BOX: BlipFrame = { shape: 'square', tile: '#bfeccb', glyph: '#0d1f12', raw: true };
 const STORY: BlipFrame = { shape: 'square', tile: '#c9a7f5', glyph: '#1c0f2e' };
 
 /** Tile behind each icon, styled like the in-game map menu (own drawings, not game files) */
@@ -370,6 +389,11 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   prison: { shape: 'square', tile: '#7c8597', glyph: '#0e1118' },
   civic: { shape: 'square', tile: '#b9c2d3', glyph: '#1a2030' },
   event: GOLD,
+  drop_randy: DROP,
+  drop_moses: DROP,
+  drop_tyrone: DROP,
+  drop_yasmani: DROP,
+  drop_dunk: DROP_BOX,
 };
 
 const MUTED_COLOR = '#64748b';
@@ -378,12 +402,15 @@ function framedInner(blipType: BlipIconType, frame: BlipFrame, muted: boolean): 
   const tile = muted ? '#475569' : frame.tile;
   const glyph = muted ? '#94a3b8' : frame.glyph;
   const shape =
-    frame.shape === 'octagon'
+    frame.shape === 'circle'
+      ? `<circle cx="12" cy="12" r="11" fill="${tile}" stroke="#060a14" stroke-width="1.3"/>`
+      : frame.shape === 'octagon'
       ? `<path d="M7.4 0.8h9.2l6.6 6.6v9.2l-6.6 6.6H7.4L0.8 16.6V7.4Z" fill="${tile}" stroke="#060a14" stroke-width="1.3"/>`
       : `<rect x="0.8" y="0.8" width="22.4" height="22.4" rx="5.2" fill="${tile}" stroke="#060a14" stroke-width="1.3"/>`;
   const inner = frame.plain
     ? '<circle cx="12" cy="12" r="5"/>'
     : getBlipSvgInner(blipType).split('__TILE__').join(tile);
+  if (frame.raw) return `${shape}${inner}`;
   return `${shape}<g transform="translate(12 12) scale(0.66) translate(-12 -12)" fill="${glyph}" color="${glyph}" stroke="none">${inner}</g>`;
 }
 

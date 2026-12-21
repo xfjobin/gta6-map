@@ -373,6 +373,11 @@ export const ZH_MESSAGES: Messages = {
     tower: "塔",
     prison: "监狱",
     civic: "公共建筑",
+    drop_randy: "Randy",
+    drop_moses: "Moses",
+    drop_tyrone: "Tyrone",
+    drop_yasmani: "Yasmani",
+    drop_dunk: "Dunk's Trailer",
   },
   blipTypeOne: {
     safehouse: '安全屋',
@@ -456,6 +461,11 @@ export const ZH_MESSAGES: Messages = {
     tower: "塔",
     prison: "监狱",
     civic: "公共建筑",
+    drop_randy: "Drop-off: Randy (vehicles)",
+    drop_moses: "Drop-off: Moses (vehicles)",
+    drop_tyrone: "Drop-off: Tyrone (goods)",
+    drop_yasmani: "Drop-off: Yasmani (goods)",
+    drop_dunk: "Drop-off: Dunk's Trailer (goods)",
   },
   tags: {
     '#safehouse': '安全屋',

@@ -138,8 +138,21 @@ function namesMatch(a: string, b: string): boolean {
   return short.length >= 5 && long.includes(short);
 }
 
+/** Drop-off contacts, listed under Robberies > Drop-offs in the game's map menu */
+const DROP_OFFS: Record<string, BlipIconType> = {
+  randy: 'drop_randy',
+  moses: 'drop_moses',
+  tyrone: 'drop_tyrone',
+  yasmani: 'drop_yasmani',
+  "dunk's trailer": 'drop_dunk',
+};
+
 export function toExtraLandmark(row: ExtraPlaceRow): RealLandmark {
-  const [category, blipType, lodPriority] = mapExtraCategory(row.c);
+  const mapped = mapExtraCategory(row.c);
+  const drop = row.c === 'contacts' ? DROP_OFFS[row.n.trim().toLowerCase()] : undefined;
+  const [category, blipType, lodPriority]: [LandmarkCategory, BlipIconType, 1 | 2 | 3] = drop
+    ? ['weapons_crime', drop, 1]
+    : mapped;
   return toMenuSection({
     id: row.id,
     rawTitle: row.n,

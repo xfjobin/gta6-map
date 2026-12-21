@@ -257,6 +257,11 @@ export const ALL_BLIP_ICON_TYPES: readonly BlipIconType[] = [
   'tower',
   'prison',
   'civic',
+  'drop_randy',
+  'drop_moses',
+  'drop_tyrone',
+  'drop_yasmani',
+  'drop_dunk',
 ] as const;
 
 /** O(1) 分类元数据查询字典 */

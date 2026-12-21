@@ -125,7 +125,12 @@ export type BlipIconType =
   | 'fire'
   | 'tower'
   | 'prison'
-  | 'civic';
+  | 'civic'
+  | 'drop_randy'
+  | 'drop_moses'
+  | 'drop_tyrone'
+  | 'drop_yasmani'
+  | 'drop_dunk';
 
 /** 地标分类元数据 */
 export interface LandmarkCategoryMeta {

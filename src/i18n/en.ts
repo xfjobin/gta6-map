@@ -374,6 +374,11 @@ export const EN_MESSAGES: Messages = {
     tower: "Towers",
     prison: "Prisons",
     civic: "Public Buildings",
+    drop_randy: "Randy",
+    drop_moses: "Moses",
+    drop_tyrone: "Tyrone",
+    drop_yasmani: "Yasmani",
+    drop_dunk: "Dunk's Trailer",
   },
   blipTypeOne: {
     safehouse: "Safehouse",
@@ -457,6 +462,11 @@ export const EN_MESSAGES: Messages = {
     tower: "Tower",
     prison: "Prison",
     civic: "Public building",
+    drop_randy: "Drop-off: Randy (vehicles)",
+    drop_moses: "Drop-off: Moses (vehicles)",
+    drop_tyrone: "Drop-off: Tyrone (goods)",
+    drop_yasmani: "Drop-off: Yasmani (goods)",
+    drop_dunk: "Drop-off: Dunk's Trailer (goods)",
   },
   tags: {
     '#safehouse': 'Safehouse',
