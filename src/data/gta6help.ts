@@ -159,30 +159,27 @@ const GANG_OPS: Record<string, BlipIconType> = {
   "final chapter": 'op_finalchapter',
 };
 
-/** The 14 small Bank Jobs in the game's map menu */
-const SMALL_BANK_JOBS: ReadonlySet<string> = new Set([
-  'shorefront - watson bay',
-  'shorefront - downtown',
-  'fleeca - peacock bay',
-  'lombank - peacock bay',
-  'shorefront - ocean beach',
-  'shorefront - rockridge',
-  'fleeca - ocean beach',
-  'lombank - bayside',
-  'lombank - ocean beach',
-  'fleeca - washington beach',
-  'druthers state bank',
-  'fleeca - key lento',
-  'shorefront - ambrosia',
-  'gibson brothers bank',
-]);
+/** The game's Big Bank Jobs list. Ocean Beach has a small and a big branch of the same name, so those go by spot */
+const BIG_BANK_JOBS: ReadonlySet<string> = new Set(['lombank - downtown', 'fleeca - tequesta', 'fleeca - downtown', 'fleeca - vcia']);
+const BIG_BANK_SPOTS: ReadonlyArray<[number, number]> = [
+  [1401, 363], // Lombank - Ocean Beach (west)
+  [1651, 32], // Lombank - Ocean Beach (south)
+  [1622, 237], // ShoreFront - Ocean Beach (south)
+  [1691, 58], // Fleeca - Ocean Beach (south)
+];
+
+function isBigBankJob(row: ExtraPlaceRow): boolean {
+  const name = row.n.trim().toLowerCase();
+  if (BIG_BANK_JOBS.has(name)) return true;
+  return BIG_BANK_SPOTS.some(([x, y]) => Math.abs(row.x - x) < 15 && Math.abs(row.y - y) < 15);
+}
 
 export function toExtraLandmark(row: ExtraPlaceRow): RealLandmark {
   const mapped = mapExtraCategory(row.c);
   const drop = row.c === 'contacts' ? DROP_OFFS[row.n.trim().toLowerCase()] : undefined;
   const gang = row.c === 'illegal-operations' ? GANG_OPS[row.n.split(':')[0].trim().toLowerCase()] : undefined;
-  // The game's own list of small Bank Jobs (from Xavier's map menu); other banks are Big Bank Jobs
-  const bigBank = row.c === 'banks' && !SMALL_BANK_JOBS.has(row.n.trim().toLowerCase());
+  // Big Bank Jobs from the game's own list; every other bank is a small Bank Job
+  const bigBank = row.c === 'banks' && isBigBankJob(row);
   const [category, blipType, lodPriority]: [LandmarkCategory, BlipIconType, 1 | 2 | 3] = drop
     ? ['weapons_crime', drop, 1]
     : gang
