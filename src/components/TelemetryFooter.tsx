@@ -165,16 +165,40 @@ export function TelemetryFooter({
           </button>
         </div>
 
-        <a
-          href="https://gtadb.org"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hud-panel hud-transition absolute bottom-11 right-0 inline-flex min-h-6 items-center rounded-md px-2 text-[12px] whitespace-nowrap text-[var(--text-secondary)] hover:text-[var(--text-primary)] sm:static sm:h-10 sm:rounded-xl sm:px-3 sm:text-[13px]"
-          title={attributionTitle}
-          aria-label={attributionTitle}
-        >
-          CC BY 4.0 · gtadb.org
-        </a>
+        <div className="hud-panel absolute bottom-11 right-0 inline-flex min-h-6 items-center gap-1 rounded-md px-2 text-[12px] whitespace-nowrap text-[var(--text-secondary)] sm:static sm:h-10 sm:rounded-xl sm:px-3 sm:text-[13px]">
+          <a
+            href="https://gtadb.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hud-transition hover:text-[var(--text-primary)]"
+            title={attributionTitle}
+            aria-label={attributionTitle}
+          >
+            CC BY 4.0 · gtadb.org
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://gta6help.com/map/data/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hud-transition hover:text-[var(--text-primary)]"
+            title="Map data: GTA6Help (https://gta6help.com/map/data/), CC BY 4.0"
+            aria-label="Map data: GTA6Help, CC BY 4.0"
+          >
+            GTA6Help
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="https://jeanropke.github.io/GTAVIMap/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hud-transition hover:text-[var(--text-primary)]"
+            title="Location data: GTAVIMap by jeanropke (https://jeanropke.github.io/GTAVIMap/)"
+            aria-label="Location data: GTAVIMap by jeanropke"
+          >
+            GTAVIMap
+          </a>
+        </div>
       </div>
     </footer>
   );

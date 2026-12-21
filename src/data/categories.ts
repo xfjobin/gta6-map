@@ -114,6 +114,24 @@ export const LANDMARK_CATEGORIES: LandmarkCategoryMeta[] = [
     descriptionZh: '标志地标、自然奇观、随机事件与可进入建筑',
   },
   {
+    id: 'collectibles',
+    nameZh: '收藏品',
+    color: '#c3c9d4',
+    iconName: 'Gem',
+    blipType: 'card',
+    isCoreGameCategory: false,
+    descriptionZh: '收藏卡、陨石、金币、火烈鸟与其他收集品',
+  },
+  {
+    id: 'stunts_races',
+    nameZh: '特技与竞速',
+    color: '#c3c9d4',
+    iconName: 'Flag',
+    blipType: 'stunt',
+    isCoreGameCategory: false,
+    descriptionZh: '特技跳跃、比赛、低空跳伞与桥下穿越',
+  },
+  {
     id: 'world_buildings',
     nameZh: '城市建筑档案',
     color: '#94a3b8',
@@ -128,6 +146,9 @@ export const LANDMARK_CATEGORIES: LandmarkCategoryMeta[] = [
 export const CORE_GAME_CATEGORIES: LandmarkCategory[] = LANDMARK_CATEGORIES.filter(
   (meta) => meta.isCoreGameCategory,
 ).map((meta) => meta.id);
+
+/** Categories turned on the first time the map opens: the 9 core ones plus the extra-place categories */
+export const DEFAULT_ON_CATEGORIES: LandmarkCategory[] = [...CORE_GAME_CATEGORIES, 'collectibles', 'stunts_races'];
 
 /** 全部 28 种 GTA VI 实机雷达剪影图标类型列表 */
 export const ALL_BLIP_ICON_TYPES: readonly BlipIconType[] = [
@@ -168,6 +189,46 @@ export const ALL_BLIP_ICON_TYPES: readonly BlipIconType[] = [
   'spray',
   'loans',
   'garage',
+  'arcade',
+  'mystery',
+  'fishing',
+  'golf',
+  'pool',
+  'range',
+  'carmeet',
+  'animal',
+  'weapon',
+  'busstop',
+  'contactcar',
+  'evcharger',
+  'vehicle',
+  'card',
+  'streetart',
+  'flamingo',
+  'doubloon',
+  'treasure',
+  'watch',
+  'meditation',
+  'meteorite',
+  'mural',
+  'playlist',
+  'reading',
+  'magazine',
+  'scoop',
+  'underwater',
+  'waink',
+  'contact',
+  'compound',
+  'illegal',
+  'safe',
+  'towatm',
+  'atm',
+  'basejump',
+  'drone',
+  'knifeflight',
+  'race',
+  'stunt',
+  'bridge',
 ] as const;
 
 /** O(1) 分类元数据查询字典 */

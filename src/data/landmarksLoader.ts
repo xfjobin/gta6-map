@@ -15,8 +15,10 @@ import type {
 } from '../types/map';
 import { gameDistanceMeters } from '../utils/coords';
 import { refineDataset } from './refineLandmarks';
+import { mergeExtraPlaces, type ExtraPlacesFile } from './gta6help';
 
 const DATASET_URL = `${(import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/')}data/landmarks-cn.json`;
+const EXTRA_PLACES_URL = `${(import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/')}data/gta6help-places.json`;
 
 let cachedDatasetPromise: Promise<LandmarksDataset> | null = null;
 
@@ -35,6 +37,27 @@ export function loadLandmarksDataset(): Promise<LandmarksDataset> {
           throw new Error('Landmark dataset format invalid');
         }
         return refineDataset(data);
+      })
+      .then(async (core) => {
+        // Extra places (GTA6Help, GTAVIMap). If they fail to load, the map still works with gtadb alone.
+        try {
+          const res = await fetch(EXTRA_PLACES_URL);
+          if (!res.ok) return core;
+          const file = (await res.json()) as ExtraPlacesFile;
+          if (!file || !Array.isArray(file.places)) return core;
+          const extras = mergeExtraPlaces(core.landmarks, file.places);
+          return {
+            ...core,
+            meta: {
+              ...core.meta,
+              totalCount: core.meta.totalCount + extras.length,
+              namedCount: core.meta.namedCount + extras.length,
+            },
+            landmarks: [...core.landmarks, ...extras],
+          };
+        } catch {
+          return core;
+        }
       })
       .catch((err) => {
         cachedDatasetPromise = null;

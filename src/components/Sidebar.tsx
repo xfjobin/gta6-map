@@ -100,7 +100,7 @@ interface SidebarProps {
   onImportJson: (jsonText: string) => ImportResult;
 }
 
-const CORE_LEGEND_CATEGORIES = LANDMARK_CATEGORIES.filter((cat) => cat.isCoreGameCategory);
+const CORE_LEGEND_CATEGORIES = LANDMARK_CATEGORIES.filter((cat) => cat.id !== 'world_buildings');
 
 const SIDEBAR_TAB_IDS: ReadonlyArray<SidebarTab> = ['legend', 'areas', 'pins'];
 

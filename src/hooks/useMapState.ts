@@ -6,7 +6,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ALL_BLIP_ICON_TYPES, CORE_GAME_CATEGORIES, LANDMARK_CATEGORIES } from '../data/categories';
+import { ALL_BLIP_ICON_TYPES, DEFAULT_ON_CATEGORIES, LANDMARK_CATEGORIES } from '../data/categories';
 import { loadLandmarksDataset, searchLandmarks } from '../data/landmarksLoader';
 import { matchesPreset, type QuickPreset } from '../data/presets';
 import { detectBrowserLocale, getMessages, parseUrlLocale } from '../i18n';
@@ -67,7 +67,9 @@ const VALID_VIEW_MODES: ReadonlySet<TileViewMode> = new Set([
   'custom',
 ]);
 
-const CORE_CATEGORY_SET: ReadonlySet<LandmarkCategory> = new Set(CORE_GAME_CATEGORIES);
+const CORE_CATEGORY_SET: ReadonlySet<LandmarkCategory> = new Set(
+  LANDMARK_CATEGORIES.filter((c) => c.id !== 'world_buildings').map((c) => c.id),
+);
 
 /** Map filters (categories, hidden types, enterable mode, hide collected) kept between visits */
 export const FILTERS_STORAGE_KEY = 'gta6-leonida-filters-v1';
@@ -79,6 +81,8 @@ interface StoredFilters {
   hideCollected: boolean;
   showRealWorld: boolean;
   enterablePlacesOnly: boolean;
+  /** Categories that existed when the filters were saved; newer ones start on */
+  knownCategories?: LandmarkCategory[];
 }
 
 /** Unnamed places whose only detail is a community real-world (Florida) match */
@@ -87,6 +91,11 @@ export function isRealWorldOnly(item: RealLandmark): boolean {
 }
 
 const VALID_CATEGORY_IDS: ReadonlySet<string> = new Set<string>(LANDMARK_CATEGORIES.map((c) => c.id));
+/** The categories the app had before extra places were added (saved filters from then list only these) */
+const CORE_IDS_V1: ReadonlySet<string> = new Set<string>([
+  'personal', 'weapons_crime', 'vehicle_services', 'shops_style', 'food_nightlife',
+  'activities', 'transport', 'emergency_gov', 'landmarks_events', 'world_buildings',
+]);
 const VALID_BLIP_TYPES: ReadonlySet<string> = new Set<string>(ALL_BLIP_ICON_TYPES);
 
 export function readStoredFilters(): StoredFilters | null {
@@ -95,9 +104,17 @@ export function readStoredFilters(): StoredFilters | null {
     const raw = window.localStorage.getItem(FILTERS_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<StoredFilters>;
+    const known = new Set<string>(Array.isArray(parsed.knownCategories) ? parsed.knownCategories : []);
     const categories = Array.isArray(parsed.categories)
       ? (parsed.categories.filter((c) => VALID_CATEGORY_IDS.has(c)) as LandmarkCategory[])
-      : [...CORE_GAME_CATEGORIES];
+      : [...DEFAULT_ON_CATEGORIES];
+    if (Array.isArray(parsed.categories)) {
+      // A category added after these filters were saved (e.g. Collectibles) starts on
+      for (const cat of DEFAULT_ON_CATEGORIES) {
+        const isNewSince = known.size > 0 ? !known.has(cat) : !CORE_IDS_V1.has(cat);
+        if (isNewSince && !categories.includes(cat)) categories.push(cat);
+      }
+    }
     const hiddenTypes = Array.isArray(parsed.hiddenTypes)
       ? (parsed.hiddenTypes.filter((b) => VALID_BLIP_TYPES.has(b)) as BlipIconType[])
       : [];
@@ -136,6 +153,8 @@ function createEmptyCategoryCounts(): Record<LandmarkCategory, number> {
     transport: 0,
     emergency_gov: 0,
     landmarks_events: 0,
+    collectibles: 0,
+    stunts_races: 0,
     world_buildings: 0,
   };
 }
@@ -456,7 +475,7 @@ export function useMapState() {
   // 默认仅勾选 GTA VI 实机 9 大核心分类，world_buildings 默认关闭
   const storedFilters = useMemo(() => readStoredFilters(), []);
   const [activeCategories, setActiveCategories] = useState<Set<LandmarkCategory>>(
-    () => new Set<LandmarkCategory>(storedFilters?.categories ?? CORE_GAME_CATEGORIES),
+    () => new Set<LandmarkCategory>(storedFilters?.categories ?? DEFAULT_ON_CATEGORIES),
   );
   const [hiddenBlipTypes, setHiddenBlipTypes] = useState<Set<BlipIconType>>(
     () => new Set<BlipIconType>(storedFilters?.hiddenTypes ?? []),
@@ -481,6 +500,7 @@ export function useMapState() {
       hideCollected,
       showRealWorld,
       enterablePlacesOnly,
+      knownCategories: LANDMARK_CATEGORIES.map((c) => c.id),
     });
   }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected, showRealWorld, enterablePlacesOnly]);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -806,7 +826,7 @@ export function useMapState() {
 
   const selectCoreCategories = useCallback(() => {
     setActiveCategories((prev) => {
-      const next = new Set<LandmarkCategory>(CORE_GAME_CATEGORIES);
+      const next = new Set<LandmarkCategory>(DEFAULT_ON_CATEGORIES);
       if (prev.has('world_buildings')) {
         next.add('world_buildings');
       }

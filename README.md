@@ -119,5 +119,6 @@ npm run typecheck && npm test
 ## License & Attribution
 
 - **Source Code & Documentation**: Licensed under the [MIT License](./LICENSE).
+- **Extra places** (`public/data/gta6help-places.json`, built by `scripts/build-gta6help.py` from the [GTA6Help map data](https://gta6help.com/map/data/) snapshot): rows from GTA6Help are licensed CC BY 4.0, credit "Map data: GTA6Help (https://gta6help.com/map/data/), CC BY 4.0". Rows from GTAVIMap are reused under its terms ("You may reuse the data collected by GTAVIMap, subject to the rights of the game's owners"), credit "Location data: GTAVIMap by jeanropke (https://jeanropke.github.io/GTAVIMap/)". gtadb rows and the in-game screenshots linked by GTA6Help are not included.
 - **Map Tiles & Raw Landmark Data**: Files under `public/tiles/` and `public/data/` are sourced from [gtadb.org](https://map.gtadb.org) and licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)** (`gtadb.org and all contributors`). See [public/tiles/LICENSE-DATA.txt](./public/tiles/LICENSE-DATA.txt) for full terms.
 - **Disclaimer**: This is an unofficial, community-maintained open-source project and is not affiliated with, endorsed by, or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA VI, Vice City, and Leonida are trademarks of their respective owners.

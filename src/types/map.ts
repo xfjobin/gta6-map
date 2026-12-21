@@ -37,6 +37,8 @@ export type LandmarkCategory =
   | 'transport'
   | 'emergency_gov'
   | 'landmarks_events'
+  | 'collectibles'
+  | 'stunts_races'
   | 'world_buildings';
 
 /** 参照 GTA VI 游戏内小地图与暂停菜单雷达图标的 28 种矢量剪影标识 */
@@ -77,7 +79,47 @@ export type BlipIconType =
   | 'pharmacy'
   | 'spray'
   | 'loans'
-  | 'garage';
+  | 'garage'
+  | 'arcade'
+  | 'mystery'
+  | 'fishing'
+  | 'golf'
+  | 'pool'
+  | 'range'
+  | 'carmeet'
+  | 'animal'
+  | 'weapon'
+  | 'busstop'
+  | 'contactcar'
+  | 'evcharger'
+  | 'vehicle'
+  | 'card'
+  | 'streetart'
+  | 'flamingo'
+  | 'doubloon'
+  | 'treasure'
+  | 'watch'
+  | 'meditation'
+  | 'meteorite'
+  | 'mural'
+  | 'playlist'
+  | 'reading'
+  | 'magazine'
+  | 'scoop'
+  | 'underwater'
+  | 'waink'
+  | 'contact'
+  | 'compound'
+  | 'illegal'
+  | 'safe'
+  | 'towatm'
+  | 'atm'
+  | 'basejump'
+  | 'drone'
+  | 'knifeflight'
+  | 'race'
+  | 'stunt'
+  | 'bridge';
 
 /** 地标分类元数据 */
 export interface LandmarkCategoryMeta {
@@ -110,6 +152,10 @@ export interface RealLandmark {
   tags: string[];
   realWorldAddress?: string;
   realWorldLatLng?: [number, number];
+  /** Short note from the source, like a safe's code */
+  note?: string;
+  /** Where an extra place comes from (gtadb places leave this unset) */
+  source?: 'gtavimap' | 'gta6help';
 }
 
 /** 二级街区汇总（由真实点位聚合计算质心与统计数） */

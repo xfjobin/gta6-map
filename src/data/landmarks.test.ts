@@ -68,9 +68,9 @@ describe('public/data/landmarks-cn.json 真实数据集完整性', () => {
     const validBlips = new Set<BlipIconType>(ALL_BLIP_ICON_TYPES);
     const validLod = new Set<number>([1, 2, 3]);
 
-    expect(validCategories.size).toBe(10);
+    expect(validCategories.size).toBe(12);
     expect(CORE_GAME_CATEGORIES).toHaveLength(9);
-    expect(validBlips.size).toBe(37);
+    expect(validBlips.size).toBe(77);
 
     const categoryCounts = new Map<LandmarkCategory, number>();
     const blipCounts = new Map<BlipIconType, number>();
@@ -162,7 +162,7 @@ describe('public/data/landmarks-cn.json 真实数据集完整性', () => {
 
 describe('GTA VI 9+1 分类元数据、雷达图标解析与词典翻译', () => {
   it('正确定义 9 大实机核心分类与 1 个社区建筑档案分类', () => {
-    expect(LANDMARK_CATEGORIES).toHaveLength(10);
+    expect(LANDMARK_CATEGORIES).toHaveLength(12);
     expect(CORE_GAME_CATEGORIES).toHaveLength(9);
     expect(CORE_GAME_CATEGORIES).not.toContain('world_buildings');
     expect(LANDMARK_CATEGORY_MAP.personal.isCoreGameCategory).toBe(true);
@@ -424,7 +424,8 @@ describe('检索、视口距离排序、近邻查询与单例加载器', () => {
       loadLandmarksDataset(),
     ]);
     expect(a).toBe(b);
-    expect(mockFetch).toHaveBeenCalledTimes(1);
+    // one call for gtadb landmarks, one for the extra GTA6Help places
+    expect(mockFetch).toHaveBeenCalledTimes(2);
 
     resetLandmarksCache();
     const retryFetch = vi
@@ -436,7 +437,7 @@ describe('检索、视口距离排序、近邻查询与单例加载器', () => {
     await expect(loadLandmarksDataset()).rejects.toThrow('HTTP 500');
     const recovered = await loadLandmarksDataset();
     expect(recovered.meta.totalCount).toBe(dataset.meta.totalCount);
-    expect(retryFetch).toHaveBeenCalledTimes(2);
+    expect(retryFetch).toHaveBeenCalledTimes(3);
 
     resetLandmarksCache();
     vi.unstubAllGlobals();

@@ -201,6 +201,22 @@ export function PoiDetailDrawer({
             </dd>
           </div>
 
+          {landmark.note && (
+            <div className="flex items-baseline justify-between gap-4 py-2">
+              <dt className="shrink-0 text-[var(--text-muted)]">{locale === 'en' ? 'Note' : '备注'}</dt>
+              <dd className="min-w-0 break-words text-right text-[var(--text-secondary)]">{landmark.note}</dd>
+            </div>
+          )}
+
+          {landmark.source && (
+            <div className="flex items-baseline justify-between gap-4 py-2">
+              <dt className="shrink-0 text-[var(--text-muted)]">{locale === 'en' ? 'Source' : '来源'}</dt>
+              <dd className="text-right text-[var(--text-secondary)]">
+                {landmark.source === 'gtavimap' ? 'GTAVIMap by jeanropke, via GTA6Help' : 'GTA6Help, CC BY 4.0'}
+              </dd>
+            </div>
+          )}
+
           <div className="flex items-baseline justify-between gap-4 py-2">
             <dt className="shrink-0 text-[var(--text-muted)]">{t.drawer.zoomViewLabel}</dt>
             <dd className="tabular text-right text-[var(--text-secondary)]">
