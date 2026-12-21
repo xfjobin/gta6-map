@@ -343,7 +343,9 @@ export function createGtaBlipDivIcon(
     });
   }
 
-  const glyphSize = isSelected ? 24 : landmark.lodPriority === 1 ? 22 : 19;
+  const baseGlyph = isSelected ? 24 : landmark.lodPriority === 1 ? 22 : 19;
+  // Big bank jobs are drawn bigger, as in the game (a bit more on this map)
+  const glyphSize = landmark.blipType === 'bigbank' ? Math.round(baseGlyph * 1.5) : baseGlyph;
   const wrapSize = glyphSize + 8;
   const color = isSelected ? '#ffffff' : getBlipColor(landmark.blipType);
   const svgMarkup = getBlipSvgMarkup(landmark.blipType, glyphSize, color, true);

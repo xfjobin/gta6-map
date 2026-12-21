@@ -262,6 +262,15 @@ export const ALL_BLIP_ICON_TYPES: readonly BlipIconType[] = [
   'drop_tyrone',
   'drop_yasmani',
   'drop_dunk',
+  'op_kolt',
+  'op_guardia',
+  'op_san4san',
+  'op_ptt',
+  'op_m7',
+  'op_kingfishers',
+  'op_polilla',
+  'op_finalchapter',
+  'bigbank',
 ] as const;
 
 /** O(1) 分类元数据查询字典 */

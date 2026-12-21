@@ -71,7 +71,7 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   jewelry:
     '<path d="M8.6 2.5h6.8l2.1 2.8L12 9.6 6.5 5.3l2.1-2.8Z"/><path fill-rule="evenodd" d="M12 8.6a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 2.3a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4Z"/>',
   bank:
-    '<path d="M12 1.8 2.3 7v2.4h19.4V7L12 1.8Z"/><path d="M4.4 10.8h2.6v6.8H4.4zm6.3 0h2.6v6.8h-2.6zm6.3 0h2.6v6.8H17zM2.3 18.8h19.4v2.7H2.3z"/><path fill="__TILE__" d="M11.4 3.9h1.2v.6c.7.1 1.2.5 1.3 1.1h-1.1c-.1-.2-.3-.3-.7-.3-.4 0-.6.1-.6.3 0 .2.2.3.9.4 1 .2 1.5.5 1.5 1.2 0 .6-.5 1-1.3 1.1v.6h-1.2v-.6c-.8-.1-1.3-.5-1.4-1.2h1.1c.1.3.3.4.8.4.4 0 .6-.1.6-.3s-.2-.3-.9-.4c-1-.2-1.5-.5-1.5-1.2 0-.6.5-1 1.3-1.1v-.6Z"/>',
+    '<path d="M12 2.5 20.5 7.2V9h-17V7.2L12 2.5Z"/><circle cx="12" cy="6.3" r="1" fill="__TILE__"/><path d="M4.5 10.5h2.4v6.8H4.5zM17.1 10.5h2.4v6.8h-2.4z"/><text x="12" y="16.9" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="8.5">$</text><path d="M3.5 18.6h17v1.6h-17zM6 21.2h12v1H6z"/>',
   pawn:
     '<path d="M3 2.5h18v2H3v-2Z"/><path d="M11.2 4.5h1.6v2.2h-1.6V4.5ZM5.7 4.5h1.6v6.6H5.7V4.5Zm11 0h1.6v6.6h-1.6V4.5Z"/><circle cx="12" cy="10" r="3.4"/><circle cx="6.5" cy="15.2" r="3.4"/><circle cx="17.5" cy="15.2" r="3.4"/>',
   liquor:
@@ -143,9 +143,9 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
   contact:
     '<circle cx="12" cy="7" r="4"/><path d="M4 20.5c0-4.1 3.6-7 8-7s8 2.9 8 7v.5H4v-.5Z"/>',
   compound:
-    '<path d="M3 21V7h3v2.5h2.5V7h3v2.5H14V7h3v2.5h1V7h3v14h-7.5v-5h-3v5H3Z"/>',
+    '<path fill-rule="evenodd" d="M12 2.5c-4.2 0-7 3.2-7 7.6v5.4c0 3.6 3 6 7 6s7-2.4 7-6v-5.4c0-4.4-2.8-7.6-7-7.6Zm-4.6 7.8h9.2v2.6H7.4v-2.6Zm2.6 5.6h4v2.2h-4v-2.2Z"/>',
   illegal:
-    '<path d="M8.2 3.2c.8-.9 2.2-.8 2.7.2.7-.4 1.6-.1 1.8.7l-.9.6c.6.6.7 1.5.3 2.2l1.4.9-1.7.4c.2 1.4.9 2.6 2 3.4l1.9-3.6c1-1.9 3.1-2.8 5.1-2.2-1.4.7-2.2 1.8-2.4 3.2 1.3-.5 2.6-.2 3.5.7-1.7.1-2.8.9-3.3 2.2-.9 2.9-3.3 5-6.3 5.3v2.2h1.6v1.2H9.5V20h1.2v-2.4c-3.2-.9-5.2-3.8-4.9-7.1l.4-3.6-1.8-.6 1.5-1.2c.3-.8 1.1-1.4 2.3-1.9Z"/>',
+    '<path fill-rule="evenodd" d="M12 2.5c-4.2 0-7 3.2-7 7.6v5.4c0 3.6 3 6 7 6s7-2.4 7-6v-5.4c0-4.4-2.8-7.6-7-7.6Zm-4.6 7.8h9.2v2.6H7.4v-2.6Zm2.6 5.6h4v2.2h-4v-2.2Z"/>',
   safe:
     '<path fill-rule="evenodd" d="M3.5 3h17v16.5H19V21h-3v-1.5H8V21H5v-1.5H3.5V3ZM12 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 1.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/>',
   towatm:
@@ -181,6 +181,24 @@ const BLIP_SVG_INNER: Record<BlipIconType, string> = {
     '<text x="10.6" y="15.4" text-anchor="middle" font-family="Arial Narrow, Roboto Condensed, Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="-0.4" fill="#0d1f12">YC</text><text x="19.2" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#0d1f12">$</text>',
   drop_dunk:
     '<path fill="#0d1f12" d="M3.5 8.5h11.5a1.5 1.5 0 0 1 1.5 1.5v5h2.5v1.4h-4.5v-1.2H6.8a1.7 1.7 0 0 1-3.3 0H3V9a.5.5 0 0 1 .5-.5Zm1.5 1.6v2.6h2.3v-2.6H5Zm3.5 0v4.4h2V10.1h-2Zm3.2 0v2.6H14v-2.6h-2.3Z"/><text x="19.2" y="8" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#0d1f12">$</text>',
+  op_kolt:
+    '<circle cx="12" cy="12" r="10"/><text x="12" y="17" font-family="Georgia, Times New Roman, serif" font-weight="700" text-anchor="middle" font-size="14" fill="__TILE__">K</text><path d="M5.5 18.5 18.5 5.5" stroke="__TILE__" stroke-width="1.6"/>',
+  op_guardia:
+    '<path d="M8.2 3.2c.8-.9 2.2-.8 2.7.2.7-.4 1.6-.1 1.8.7l-.9.6c.6.6.7 1.5.3 2.2l1.4.9-1.7.4c.2 1.4.9 2.6 2 3.4l1.9-3.6c1-1.9 3.1-2.8 5.1-2.2-1.4.7-2.2 1.8-2.4 3.2 1.3-.5 2.6-.2 3.5.7-1.7.1-2.8.9-3.3 2.2-.9 2.9-3.3 5-6.3 5.3v2.2h1.6v1.2H9.5V20h1.2v-2.4c-3.2-.9-5.2-3.8-4.9-7.1l.4-3.6-1.8-.6 1.5-1.2c.3-.8 1.1-1.4 2.3-1.9Z"/>',
+  op_san4san:
+    '<text x="12" y="20.5" font-family="Georgia, Times New Roman, serif" font-weight="700" text-anchor="middle" font-size="24" font-style="italic">S</text><path d="M16.5 3.5c1.6.2 2.6 1.1 2.6 2.3l-1.4-.6z"/>',
+  op_ptt:
+    '<path d="M7 2.5 17 9.5M17 2.5 7 9.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><text x="12" y="20.5" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="9.5" letter-spacing="-0.5">PTT</text>',
+  op_m7:
+    '<rect x="1.5" y="5" width="21" height="14" rx="1.5"/><text x="12" y="16.5" font-family="Georgia, Times New Roman, serif" font-weight="700" text-anchor="middle" font-size="11" fill="__TILE__">M7</text>',
+  op_kingfishers:
+    '<path d="M1.5 15.8c3-2.4 6.2-3.3 9.8-3.3h7c1.7 0 3 1.1 3 2.4 0 1.4-1.3 2.5-3 2.5h-6.1l-1.6 1.7H7.8l1.1-1.7H5.2L1.5 15.8Z"/><path d="M8 12 8.6 7.5l2.3 2.1 1.5-3.2 1.5 3.2 2.3-2.1.6 4.5Z"/><circle cx="18" cy="14.3" r="1" fill="__TILE__"/>',
+  op_polilla:
+    '<path d="M12 7c.6 0 1 .5 1 1.2v9.3c0 .7-.4 1.2-1 1.2s-1-.5-1-1.2V8.2C11 7.5 11.4 7 12 7Z"/><path d="M11 9.5C8.5 5.5 4.5 4 2 5c.3 3.5 2.4 6.2 5.5 6.8C5 12.5 3.5 14.5 4 17c2.3.3 5.2-1.4 7-4.5ZM13 9.5C15.5 5.5 19.5 4 22 5c-.3 3.5-2.4 6.2-5.5 6.8 2.5.7 4 2.7 3.5 5.2-2.3.3-5.2-1.4-7-4.5Z"/><path d="M11.4 7 9.8 4.2M12.6 7l1.6-2.8" stroke="currentColor" stroke-width=".9" fill="none"/>',
+  op_finalchapter:
+    '<path fill-rule="evenodd" d="M12 3c-4.4 0-7.5 3-7.5 7 0 2.3 1 4 2.6 5v3h2.2v-2h1.4v2h2.6v-2h1.4v2h2.2v-3c1.6-1 2.6-2.7 2.6-5 0-4-3.1-7-7.5-7Zm-3.2 6.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Zm6.4 0a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8Z"/>',
+  bigbank:
+    '<path d="M12 2.5 21.5 7.2V9h-19V7.2L12 2.5Z"/><circle cx="12" cy="6.3" r="1" fill="__TILE__"/><path d="M3 10.5h1.7v6.8H3zM6 10.5h1.7v6.8H6zM16.3 10.5H18v6.8h-1.7zM19.3 10.5H21v6.8h-1.7z"/><text x="12" y="16.9" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="8.5">$</text><path d="M2.5 18.6h19v1.6h-19zM5 21.2h14v1H5z"/>',
 };
 
 /** GTA VI 雷达剪影高对比实机配色（白 / 珊瑚粉 / 琥珀金 / 海湾青 / 执法蓝） */
@@ -211,7 +229,7 @@ export const BLIP_COLORS: Record<BlipIconType, string> = {
   hospital: '#ef4444',
   event: '#facc15',
   enterable: '#2dd4bf',
-  landmark: '#fbbf24',
+  landmark: '#f1f5f9',
   building: '#cbd5e1',
   jewelry: '#67e8f9',
   bank: '#4ade80',
@@ -271,6 +289,15 @@ export const BLIP_COLORS: Record<BlipIconType, string> = {
   drop_tyrone: '#bfeccb',
   drop_yasmani: '#bfeccb',
   drop_dunk: '#bfeccb',
+  op_kolt: '#f3dc72',
+  op_guardia: '#f3dc72',
+  op_san4san: '#f3dc72',
+  op_ptt: '#f3dc72',
+  op_m7: '#f3dc72',
+  op_kingfishers: '#f3dc72',
+  op_polilla: '#f3dc72',
+  op_finalchapter: '#f3dc72',
+  bigbank: '#d3f0cf',
 };
 
 /** 用户自定义路标预设色板 */
@@ -306,12 +333,16 @@ interface BlipFrame {
 }
 
 const CREAM: BlipFrame = { shape: 'square', tile: '#f3efe6', glyph: '#111421' };
-const ROBBERY: BlipFrame = { shape: 'octagon', tile: '#8fd694', glyph: '#0d1f12' };
+const ROBBERY: BlipFrame = { shape: 'octagon', tile: '#d3f0cf', glyph: '#0d1f12', pin: true };
 const ACTIVITY: BlipFrame = { shape: 'square', tile: '#a9d8f0', glyph: '#0b1a2a' };
-const GOLD: BlipFrame = { shape: 'square', tile: '#f2c94c', glyph: '#2a1f05' };
+/** Collectibles: pink, so yellow stays for illegal operations only */
+const GOLD: BlipFrame = { shape: 'square', tile: '#f6a9cb', glyph: '#2b0f1d' };
+const ANIMAL: BlipFrame = { shape: 'square', tile: '#f6a25a', glyph: '#2a1305' };
+const EVENT: BlipFrame = { shape: 'square', tile: '#8fd3e8', glyph: '#0b1f2a' };
 const DROP: BlipFrame = { shape: 'circle', tile: '#bfeccb', glyph: '#0d1f12', raw: true, pin: true };
 const DROP_BOX: BlipFrame = { shape: 'square', tile: '#bfeccb', glyph: '#0d1f12', raw: true };
 const ILLEGAL: BlipFrame = { shape: 'octagon', tile: '#f3dc72', glyph: '#15130a', pin: true };
+const EASTER: BlipFrame = { shape: 'square', tile: '#c59cf0', glyph: '#1c0f2e' };
 const STORY: BlipFrame = { shape: 'square', tile: '#c9a7f5', glyph: '#1c0f2e' };
 
 /** Tile behind each icon, styled like the in-game map menu (own drawings, not game files) */
@@ -348,13 +379,13 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   sport: ACTIVITY,
   gym: ACTIVITY,
   arcade: ACTIVITY,
-  mystery: GOLD,
+  mystery: EASTER,
   fishing: ACTIVITY,
   golf: ACTIVITY,
   pool: ACTIVITY,
   range: ACTIVITY,
   carmeet: ACTIVITY,
-  animal: GOLD,
+  animal: ANIMAL,
   weapon: CREAM,
   busstop: CREAM,
   contactcar: STORY,
@@ -376,7 +407,7 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   underwater: GOLD,
   waink: GOLD,
   contact: STORY,
-  compound: ROBBERY,
+  compound: ILLEGAL,
   illegal: ILLEGAL,
   safe: ROBBERY,
   towatm: ROBBERY,
@@ -391,12 +422,21 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   fire: { shape: 'square', tile: '#f28c38', glyph: '#1f0d02' },
   prison: { shape: 'square', tile: '#7c8597', glyph: '#0e1118' },
   civic: { shape: 'square', tile: '#b9c2d3', glyph: '#1a2030' },
-  event: GOLD,
+  event: EVENT,
   drop_randy: DROP,
   drop_moses: DROP,
   drop_tyrone: DROP,
   drop_yasmani: DROP,
   drop_dunk: DROP_BOX,
+  op_kolt: ILLEGAL,
+  op_guardia: ILLEGAL,
+  op_san4san: ILLEGAL,
+  op_ptt: ILLEGAL,
+  op_m7: ILLEGAL,
+  op_kingfishers: ILLEGAL,
+  op_polilla: ILLEGAL,
+  op_finalchapter: ILLEGAL,
+  bigbank: ROBBERY,
 };
 
 const MUTED_COLOR = '#64748b';

@@ -130,7 +130,16 @@ export type BlipIconType =
   | 'drop_moses'
   | 'drop_tyrone'
   | 'drop_yasmani'
-  | 'drop_dunk';
+  | 'drop_dunk'
+  | 'op_kolt'
+  | 'op_guardia'
+  | 'op_san4san'
+  | 'op_ptt'
+  | 'op_m7'
+  | 'op_kingfishers'
+  | 'op_polilla'
+  | 'op_finalchapter'
+  | 'bigbank';
 
 /** 地标分类元数据 */
 export interface LandmarkCategoryMeta {

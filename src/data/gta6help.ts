@@ -119,7 +119,7 @@ export function mapExtraCategory(slug: string): Mapping {
 
 /** Types that gtadb also maps: these rows are dropped when gtadb already has the place */
 const DEDUPE_TYPES: ReadonlySet<BlipIconType> = new Set<BlipIconType>([
-  'carwash', 'transit', 'garage', 'gas', 'modshop', 'spray', 'bank', 'pawn', 'loans', 'jewelry',
+  'carwash', 'transit', 'garage', 'gas', 'modshop', 'spray', 'bank', 'bigbank', 'pawn', 'loans', 'jewelry',
   'bar', 'food', 'hair', 'grocery', 'electronics', 'gun', 'liquor', 'tattoo', 'clothes', 'gym', 'sport',
 ]);
 
@@ -147,12 +147,31 @@ const DROP_OFFS: Record<string, BlipIconType> = {
   "dunk's trailer": 'drop_dunk',
 };
 
+/** Illegal operations by the gang that runs them (the part before the colon in the name) */
+const GANG_OPS: Record<string, BlipIconType> = {
+  "kolt & associates": 'op_kolt',
+  "the guardia brothers": 'op_guardia',
+  "san4san": 'op_san4san',
+  "ptt youngin$": 'op_ptt',
+  "m7": 'op_m7',
+  "kingfishers": 'op_kingfishers',
+  "la polilla negra": 'op_polilla',
+  "final chapter": 'op_finalchapter',
+};
+
 export function toExtraLandmark(row: ExtraPlaceRow): RealLandmark {
   const mapped = mapExtraCategory(row.c);
   const drop = row.c === 'contacts' ? DROP_OFFS[row.n.trim().toLowerCase()] : undefined;
+  const gang = row.c === 'illegal-operations' ? GANG_OPS[row.n.split(':')[0].trim().toLowerCase()] : undefined;
+  // Fleeca branches are the small bank jobs; the bigger banks are the big bank jobs
+  const bigBank = row.c === 'banks' && !/^fleeca\b/i.test(row.n.trim());
   const [category, blipType, lodPriority]: [LandmarkCategory, BlipIconType, 1 | 2 | 3] = drop
     ? ['weapons_crime', drop, 1]
-    : mapped;
+    : gang
+      ? ['weapons_crime', gang, 1]
+      : bigBank
+        ? ['weapons_crime', 'bigbank', 1]
+        : mapped;
   return toMenuSection({
     id: row.id,
     rawTitle: row.n,
