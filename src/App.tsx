@@ -248,6 +248,9 @@ export function App() {
           showRealWorld={state.showRealWorld}
           onShowRealWorldChange={state.setShowRealWorld}
           realWorldOnlyCount={state.realWorldOnlyCount}
+          showGtadb={state.showGtadb}
+          onShowGtadbChange={state.setShowGtadb}
+          gtadbCount={state.gtadbCount}
           activePreset={state.activePreset}
           enterablePlacesOnly={state.enterablePlacesOnly}
           onEnterablePlacesOnlyChange={state.setEnterablePlacesOnly}

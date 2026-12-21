@@ -81,6 +81,8 @@ interface StoredFilters {
   hideCollected: boolean;
   showRealWorld: boolean;
   enterablePlacesOnly: boolean;
+  /** Show gtadb.org buildings (off: only GTA6Help and GTAVIMap places) */
+  showGtadb?: boolean;
   /** Categories that existed when the filters were saved; newer ones start on */
   knownCategories?: LandmarkCategory[];
 }
@@ -127,6 +129,7 @@ export function readStoredFilters(): StoredFilters | null {
       hideCollected: parsed.hideCollected === true,
       showRealWorld: parsed.showRealWorld === true,
       enterablePlacesOnly: parsed.enterablePlacesOnly === true,
+      showGtadb: parsed.showGtadb === true,
     };
   } catch {
     return null;
@@ -435,7 +438,7 @@ export function useMapState() {
     };
   }, [initialHash]);
 
-  const [dataset, setDataset] = useState<LandmarksDataset | null>(null);
+  const [rawDataset, setDataset] = useState<LandmarksDataset | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState<number>(0);
@@ -491,6 +494,24 @@ export function useMapState() {
   );
   // Real-world matches are off by default
   const [showRealWorld, setShowRealWorld] = useState<boolean>(() => storedFilters?.showRealWorld ?? false);
+  // gtadb.org buildings are off by default: the map shows the GTA6Help and GTAVIMap places
+  const [showGtadb, setShowGtadb] = useState<boolean>(() => storedFilters?.showGtadb ?? false);
+  const gtadbCount = useMemo(
+    () => (rawDataset ? rawDataset.landmarks.filter((item) => !item.source).length : 0),
+    [rawDataset],
+  );
+  const dataset = useMemo<LandmarksDataset | null>(() => {
+    if (!rawDataset || showGtadb || !rawDataset.extraLandmarks) return rawDataset;
+    const extras = rawDataset.extraLandmarks;
+    return {
+      ...rawDataset,
+      meta: { ...rawDataset.meta, totalCount: extras.length, namedCount: extras.length, enterableCount: 0 },
+      landmarks: extras,
+    };
+  }, [rawDataset, showGtadb]);
+  // Enterable filters only apply to gtadb buildings
+  const effEnterableMode: EnterableFilterMode = showGtadb ? enterableMode : 'all';
+  const effEnterablePlacesOnly = showGtadb && enterablePlacesOnly;
 
   useEffect(() => {
     writeStoredFilters({
@@ -500,9 +521,10 @@ export function useMapState() {
       hideCollected,
       showRealWorld,
       enterablePlacesOnly,
+      showGtadb,
       knownCategories: LANDMARK_CATEGORIES.map((c) => c.id),
     });
-  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected, showRealWorld, enterablePlacesOnly]);
+  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected, showRealWorld, enterablePlacesOnly, showGtadb]);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const [selectedPoiId, setSelection] = useState<string | null>(initialHash.poi ?? null);
@@ -648,14 +670,14 @@ export function useMapState() {
     return candidates.filter((item) => {
       // "Enterable" means the plain enterable buildings: places with no other type
       // (shops, bars, Ammu-Nations and so on keep their own icons and filters)
-      if (enterableMode === 'only' && item.blipType !== 'enterable') return false;
-      if (enterableMode === 'hide' && item.blipType === 'enterable') return false;
+      if (effEnterableMode === 'only' && item.blipType !== 'enterable') return false;
+      if (effEnterableMode === 'hide' && item.blipType === 'enterable') return false;
       if (hideCollected && collectedIds.has(item.id)) return false;
       if (!showRealWorld && isRealWorldOnly(item)) return false;
-      if (enterablePlacesOnly && !item.isEnterable) return false;
+      if (effEnterablePlacesOnly && !item.isEnterable) return false;
       return true;
     });
-  }, [dataset, searchQuery, enterableMode, hideCollected, collectedIds, showRealWorld, enterablePlacesOnly]);
+  }, [dataset, searchQuery, effEnterableMode, hideCollected, collectedIds, showRealWorld, effEnterablePlacesOnly]);
 
   /** Count per type, before hidden types are taken out */
   const blipTypeCounts = useMemo(() => {
@@ -689,9 +711,9 @@ export function useMapState() {
   /** 不含分类开关的基准筛选集合，供 9+1 分类计数与近距展开使用 */
   const baseFilteredLandmarks = useMemo(() => {
     // Only mode is its own view: ignore hidden types so it never comes up empty
-    if (enterableMode === 'only' || hiddenBlipTypes.size === 0) return preTypeLandmarks;
+    if (effEnterableMode === 'only' || hiddenBlipTypes.size === 0) return preTypeLandmarks;
     return preTypeLandmarks.filter((item) => !hiddenBlipTypes.has(item.blipType));
-  }, [preTypeLandmarks, hiddenBlipTypes, enterableMode]);
+  }, [preTypeLandmarks, hiddenBlipTypes, effEnterableMode]);
 
   const categoryCounts = useMemo(() => {
     const counts = createEmptyCategoryCounts();
@@ -712,21 +734,21 @@ export function useMapState() {
         (item) =>
           matchesPreset(activePreset, item) &&
           !(hideCollected && collectedIds.has(item.id)) &&
-          !(enterablePlacesOnly && !item.isEnterable),
+          !(effEnterablePlacesOnly && !item.isEnterable),
       );
     }
-    if (enterableMode === 'only') return baseFilteredLandmarks;
+    if (effEnterableMode === 'only') return baseFilteredLandmarks;
     return baseFilteredLandmarks.filter((item) => activeCategories.has(item.category));
   }, [
     baseFilteredLandmarks,
     activeCategories,
-    enterableMode,
+    effEnterableMode,
     activePreset,
     dataset,
     searchQuery,
     hideCollected,
     collectedIds,
-    enterablePlacesOnly,
+    effEnterablePlacesOnly,
   ]);
 
   /** Unnamed real-world matches outside the Building Archive */
@@ -1035,6 +1057,9 @@ export function useMapState() {
     plainEnterableCount,
     showRealWorld,
     setShowRealWorld,
+    showGtadb,
+    setShowGtadb,
+    gtadbCount,
     activePreset,
     setActivePreset,
     enterablePlacesOnly,

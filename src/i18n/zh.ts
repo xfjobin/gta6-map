@@ -70,6 +70,8 @@ export const ZH_MESSAGES: Messages = {
       realWorld: '现实原型匹配',
       enterablePlacesOnly: '仅可进入地点',
       enterablePlacesOnlyAria: '在所有分类中仅显示标记为可进入的地点',
+      gtadb: 'gtadb.org 建筑',
+      gtadbAria: '显示 gtadb.org 社区测绘建筑',
       realWorldAria: '显示与现实佛罗里达地点匹配的未命名地点及现实对照信息',
       hideCollected: '隐藏已探索',
       hideCollectedAria: '隐藏已探索地标',

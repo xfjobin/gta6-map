@@ -70,6 +70,8 @@ export const EN_MESSAGES: Messages = {
       realWorld: 'Real-World Matches',
       enterablePlacesOnly: 'Enterable Places Only',
       enterablePlacesOnlyAria: 'In every category, show only places marked as enterable',
+      gtadb: 'gtadb.org Buildings',
+      gtadbAria: 'Show the community-mapped gtadb.org buildings',
       realWorldAria: 'Show unnamed places matched to real-world Florida locations, and real-world details',
       hideCollected: 'Hide Collected',
       hideCollectedAria: 'Hide collected landmarks',

@@ -54,6 +54,7 @@ export function loadLandmarksDataset(): Promise<LandmarksDataset> {
               namedCount: core.meta.namedCount + extras.length,
             },
             landmarks: [...core.landmarks, ...extras],
+            extraLandmarks: mergeExtraPlaces([], file.places),
           };
         } catch {
           return core;

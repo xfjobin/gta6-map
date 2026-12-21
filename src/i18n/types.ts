@@ -73,6 +73,8 @@ export interface Messages {
       enterablePlacesOnly: string;
       enterablePlacesOnlyAria: string;
       realWorldAria: string;
+      gtadb: string;
+      gtadbAria: string;
       hideCollected: string;
       hideCollectedAria: string;
       worldBuildings: string;

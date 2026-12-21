@@ -199,6 +199,8 @@ export interface LandmarksDataset {
   };
   areas: RealAreaSummary[];
   landmarks: RealLandmark[];
+  /** Every extra (GTA6Help/GTAVIMap) place, with no gtadb duplicates removed: shown when gtadb places are off */
+  extraLandmarks?: RealLandmark[];
 }
 
 /** 用户右键或插旗放置的自定义标记 */

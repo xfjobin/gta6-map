@@ -66,6 +66,9 @@ interface SidebarProps {
   showRealWorld: boolean;
   onShowRealWorldChange: (v: boolean) => void;
   realWorldOnlyCount: number;
+  showGtadb: boolean;
+  onShowGtadbChange: (next: boolean) => void;
+  gtadbCount: number;
   activePreset: QuickPreset | null;
   enterablePlacesOnly: boolean;
   onEnterablePlacesOnlyChange: (v: boolean) => void;
@@ -159,6 +162,9 @@ export function Sidebar({
   showRealWorld,
   onShowRealWorldChange,
   realWorldOnlyCount,
+  showGtadb,
+  onShowGtadbChange,
+  gtadbCount,
   activePreset,
   onActivePresetChange,
   enterablePlacesOnly,
@@ -502,6 +508,23 @@ export function Sidebar({
 
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[var(--text-primary)]">
+                    {t.sidebar.filters.gtadb}
+                    <span className="tabular ml-1.5 text-[var(--text-muted)]">
+                      {gtadbCount.toLocaleString()}
+                    </span>
+                  </span>
+                  <ToggleSwitch
+                    checked={showGtadb}
+                    onChange={() => onShowGtadbChange(!showGtadb)}
+                    accentVar="var(--accent-sky)"
+                    ariaLabel={t.sidebar.filters.gtadbAria}
+                  />
+                </div>
+
+                {showGtadb && (
+                  <>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[var(--text-primary)]">
                     {t.sidebar.filters.enterable}
                     <span className="tabular ml-1.5 text-[var(--accent-teal)]">
                       {plainEnterableCount.toLocaleString()}
@@ -569,6 +592,8 @@ export function Sidebar({
                     ariaLabel={t.sidebar.filters.realWorldAria}
                   />
                 </div>
+                  </>
+                )}
 
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[var(--text-primary)]">
@@ -582,6 +607,7 @@ export function Sidebar({
                   />
                 </div>
 
+                {showGtadb && (
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[var(--text-primary)]">
                     {t.sidebar.filters.worldBuildings}
@@ -596,6 +622,7 @@ export function Sidebar({
                     ariaLabel={t.sidebar.filters.worldBuildingsAria}
                   />
                 </div>
+                )}
               </div>
 
               {/* GTA VI 实机 9 大核心分类图例（点击展开距当前视口最近的 5 处地点） */}
