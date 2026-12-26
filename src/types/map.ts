@@ -41,6 +41,7 @@ export type LandmarkCategory =
   | 'landmarks_events'
   | 'collectibles'
   | 'stunts_races'
+  | 'hidden_spots'
   | 'world_buildings';
 
 /** 参照 GTA VI 游戏内小地图与暂停菜单雷达图标的 28 种矢量剪影标识 */
@@ -139,7 +140,12 @@ export type BlipIconType =
   | 'op_kingfishers'
   | 'op_polilla'
   | 'op_finalchapter'
-  | 'bigbank';
+  | 'bigbank'
+  | 'hidden_money'
+  | 'hidden_drugs'
+  | 'hidden_cars'
+  | 'hidden_guns'
+  | 'hidden_clue';
 
 /** 地标分类元数据 */
 export interface LandmarkCategoryMeta {
@@ -175,7 +181,12 @@ export interface RealLandmark {
   /** Short note from the source, like a safe's code */
   note?: string;
   /** Where an extra place comes from (gtadb places leave this unset) */
-  source?: 'gtavimap' | 'gta6help';
+  source?: 'gtavimap' | 'gta6help' | 'hidden';
+  /** Hidden spots only: what it pays, the code or trick, a search radius in metres, and places it links to */
+  payout?: string;
+  how?: string[];
+  areaRadius?: number;
+  linkedIds?: string[];
 }
 
 /** 二级街区汇总（由真实点位聚合计算质心与统计数） */

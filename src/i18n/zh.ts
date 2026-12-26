@@ -88,8 +88,10 @@ export const ZH_MESSAGES: Messages = {
     typesHeading: '类型',
     presets: {
       heading: '快捷筛选',
+      hidden: '隐藏地点',
       robbery: '抢劫',
       hints: {
+        hidden: "仅显示游戏内地图没有的 30 处地点。其他筛选暂停。",
         robbery: '喷漆店与改装店、加油站、安全屋、服装店、销赃点与当铺、银行与珠宝店。其他筛选暂停。',
       },
     },
@@ -255,6 +257,10 @@ export const ZH_MESSAGES: Messages = {
       name: '特技与竞速',
       description: '特技跳跃、比赛、低空跳伞与桥下穿越',
     },
+    hidden_spots: {
+      name: '隐藏地点',
+      description: "游戏内地图不显示的抢劫点、藏匿点、载具与枪械",
+    },
     world_buildings: {
       name: '城市建筑档案',
       description: '社区测绘住宅、工业、公用与未细分城市建筑',
@@ -280,6 +286,7 @@ export const ZH_MESSAGES: Messages = {
     landmarks_events: '可进入与地标建筑',
     collectibles: '收藏品',
     stunts_races: '特技或竞速',
+    hidden_spots: '隐藏地点',
     world_buildings: '未命名建筑',
     story: '剧情地点',
     ammunation: '枪店',
@@ -387,6 +394,11 @@ export const ZH_MESSAGES: Messages = {
     op_polilla: "La Polilla Negra",
     op_finalchapter: "Final Chapter",
     bigbank: "Big Bank Jobs",
+    hidden_money: '隐藏现金',
+    hidden_drugs: '隐藏毒品',
+    hidden_cars: '隐藏载具',
+    hidden_guns: '隐藏枪械',
+    hidden_clue: '邮件线索',
   },
   blipTypeOne: {
     safehouse: '安全屋',
@@ -484,6 +496,11 @@ export const ZH_MESSAGES: Messages = {
     op_polilla: "La Polilla Negra",
     op_finalchapter: "Final Chapter",
     bigbank: "Big bank job",
+    hidden_money: '隐藏现金',
+    hidden_drugs: '隐藏毒品',
+    hidden_cars: '隐藏载具',
+    hidden_guns: '隐藏枪械',
+    hidden_clue: '邮件线索',
   },
   tags: {
     '#safehouse': '安全屋',

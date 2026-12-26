@@ -10,6 +10,16 @@ import { escapeHtml } from '../utils/coords';
 
 /** 全部 28 种 GTA VI 实机雷达剪影路径（统一 24x24 viewBox，实心几何剪影 + 负空间镂空） */
 const BLIP_SVG_INNER: Record<BlipIconType, string> = {
+  hidden_money:
+    '<path d="M10.6 1.8h2.8v2.3c2.6.4 4.4 1.8 4.9 4.1h-3.2c-.4-1-1.4-1.6-3-1.6-1.8 0-2.8.7-2.8 1.8 0 1.2 1 1.6 3.4 2.1 3.6.8 5.9 1.9 5.9 5 0 2.6-2 4.3-5.2 4.7v2.2h-2.8v-2.2c-3.1-.4-5-2.1-5.3-4.7h3.2c.3 1.4 1.5 2.2 3.5 2.2 2 0 3.2-.7 3.2-2 0-1.3-1.1-1.7-3.7-2.3C8 12.7 6 11.5 6 8.7c0-2.5 1.8-4.2 4.6-4.6V1.8Z"/>',
+  hidden_drugs:
+    '<path d="M4.6 4.6a5.2 5.2 0 0 1 7.4 0l7.4 7.4a5.23 5.23 0 0 1-7.4 7.4L4.6 12a5.2 5.2 0 0 1 0-7.4Z"/><path d="M15.7 8.3 8.3 15.7" stroke="__TILE__" stroke-width="1.8" fill="none"/>',
+  hidden_cars:
+    '<path fill-rule="evenodd" d="M5 11 6.7 6.4A2.2 2.2 0 0 1 8.8 5h6.4a2.2 2.2 0 0 1 2.1 1.4L19 11h.8A1.2 1.2 0 0 1 21 12.2V19h-3v-1.8H6V19H3v-6.8A1.2 1.2 0 0 1 4.2 11H5Zm2.7 0h8.6l-1.2-3.3H8.9L7.7 11ZM7 15.4a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z"/>',
+  hidden_guns:
+    '<path fill-rule="evenodd" d="M3 6.5h17.5a1 1 0 0 1 1 1v3.2a1 1 0 0 1-1 1H14l-.9 2.3H9.5L7.8 20H4.2l1.9-7.5H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Zm6.6 5.2-.5 1.3h2.6l.5-1.3H9.6Z"/>',
+  hidden_clue:
+    '<path d="M2.5 5h19v14h-19z"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5" stroke="__TILE__" stroke-width="1.9" fill="none"/>',
   safehouse:
     '<path fill-rule="evenodd" d="M12 2.5 2 11h3v10h14V11h3L12 2.5Zm-2 16.5v-5h4v5h-4Z"/>',
   hotel:
@@ -298,6 +308,11 @@ export const BLIP_COLORS: Record<BlipIconType, string> = {
   op_polilla: '#f3dc72',
   op_finalchapter: '#f3dc72',
   bigbank: '#d3f0cf',
+  hidden_money: '#4ade80',
+  hidden_drugs: '#3ddbd9',
+  hidden_cars: '#f4b740',
+  hidden_guns: '#ff5fa2',
+  hidden_clue: '#ffffff',
 };
 
 /** 用户自定义路标预设色板 */
@@ -437,6 +452,11 @@ const BLIP_FRAMES: Partial<Record<BlipIconType, BlipFrame>> = {
   op_polilla: ILLEGAL,
   op_finalchapter: ILLEGAL,
   bigbank: ROBBERY,
+  hidden_money: { shape: 'circle', tile: '#4ade80', glyph: '#06210f' },
+  hidden_drugs: { shape: 'circle', tile: '#3ddbd9', glyph: '#042322' },
+  hidden_cars: { shape: 'circle', tile: '#f4b740', glyph: '#271a02' },
+  hidden_guns: { shape: 'circle', tile: '#ff5fa2', glyph: '#2b0718' },
+  hidden_clue: { shape: 'circle', tile: '#ffffff', glyph: '#111421' },
 };
 
 const MUTED_COLOR = '#64748b';

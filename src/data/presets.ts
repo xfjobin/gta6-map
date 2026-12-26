@@ -5,9 +5,9 @@
 
 import type { BlipIconType, RealLandmark } from '../types/map';
 
-export type QuickPreset = 'robbery';
+export type QuickPreset = 'robbery' | 'hidden';
 
-export const QUICK_PRESETS: readonly QuickPreset[] = ['robbery'];
+export const QUICK_PRESETS: readonly QuickPreset[] = ['hidden', 'robbery'];
 
 /** After a robbery: lose the heat, swap or respray the car, change clothes, sell the loot, plus robbery targets */
 const ROBBERY_TYPES: ReadonlySet<BlipIconType> = new Set<BlipIconType>([
@@ -39,5 +39,7 @@ export function matchesPreset(preset: QuickPreset, item: RealLandmark): boolean 
   switch (preset) {
     case 'robbery':
       return matchesRobberyPreset(item);
+    case 'hidden':
+      return item.category === 'hidden_spots';
   }
 }

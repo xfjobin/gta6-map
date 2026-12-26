@@ -17,6 +17,7 @@ import { gameDistanceMeters } from '../utils/coords';
 import { refineDataset } from './refineLandmarks';
 import { EN_MESSAGES } from '../i18n/en';
 import { mergeExtraPlaces, type ExtraPlacesFile } from './gta6help';
+import { withHiddenSpots } from './hiddenSpots';
 
 const DATASET_URL = `${(import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/')}data/landmarks-cn.json`;
 const EXTRA_PLACES_URL = `${(import.meta.env?.BASE_URL || '/').replace(/\/?$/, '/')}data/gta6help-places.json`;
@@ -61,6 +62,7 @@ export function loadLandmarksDataset(): Promise<LandmarksDataset> {
           return core;
         }
       })
+      .then(withHiddenSpots)
       .catch((err) => {
         cachedDatasetPromise = null;
         throw err;

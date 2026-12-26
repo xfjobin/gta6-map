@@ -27,7 +27,8 @@ import {
 } from '../i18n';
 import type { GameCoord, RealLandmark } from '../types/map';
 import { formatMeters } from '../utils/coords';
-import { BlipSvgIcon } from './gtaBlipIcons';
+import { isHiddenSpot } from '../data/hiddenSpots';
+import { BlipSvgIcon, getBlipColor } from './gtaBlipIcons';
 
 interface PoiDetailDrawerProps {
   landmark: RealLandmark | null;
@@ -121,6 +122,76 @@ export function PoiDetailDrawer({
       window.prompt(`${t.drawer.copyShareLink}:`, url);
     }
   };
+
+  if (isHiddenSpot(landmark)) {
+    const color = getBlipColor(landmark.blipType);
+    const links = (landmark.linkedIds ?? [])
+      .map((id) => allLandmarks.find((item) => item.id === id))
+      .filter((item): item is RealLandmark => item !== undefined);
+    return (
+      <section
+        className="hud-panel fixed bottom-16 right-3 z-[545] w-[min(calc(100vw-24px),368px)] overflow-hidden rounded-xl lg:bottom-auto lg:top-16"
+        aria-label={displayName}
+      >
+        <div className="flex items-start gap-3 px-4 pt-3.5">
+          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center">
+            <BlipSvgIcon blipType={landmark.blipType} size={28} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="break-words text-[17px] font-bold leading-snug text-[var(--text-primary)]">{displayName}</h2>
+            <div className="text-[16px] font-bold" style={{ color }}>
+              {landmark.payout}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="hud-transition -mr-2 -mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+            aria-label={t.drawer.closeAria}
+          >
+            <X size={18} />
+          </button>
+        </div>
+        <div className="px-4 pb-4 pt-2 text-[15px] leading-snug">
+          <p className="text-[var(--text-secondary)]">{landmark.areaEn}</p>
+          {(landmark.how ?? []).map((line) => (
+            <p key={line} className="mt-1 font-semibold text-[var(--text-primary)]">
+              {line}
+            </p>
+          ))}
+          {links.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              {links.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    onSelectLandmark(item);
+                    onFlyToCoord(item.coords, 4);
+                  }}
+                  className="hud-transition h-9 rounded-lg bg-white/[0.08] px-3 text-[14px] font-semibold text-[var(--accent-sky)] hover:bg-white/[0.14]"
+                >
+                  {item.blipType === 'hidden_clue' ? item.nameEn.split(' for ')[0] : item.nameEn}
+                </button>
+              ))}
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => onToggleCollected(landmark.id)}
+            className={`hud-transition mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-lg text-[15px] font-semibold ${
+              isCollected
+                ? 'bg-teal-500/20 text-[var(--accent-teal)]'
+                : 'bg-[var(--accent-primary)] text-[var(--menu-ink)]'
+            }`}
+          >
+            {isCollected ? <CheckCircle2 size={18} /> : <Circle size={18} />}
+            <span>{isCollected ? t.drawer.markUncollected : t.drawer.markCollected}</span>
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section

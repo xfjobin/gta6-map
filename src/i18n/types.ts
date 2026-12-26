@@ -90,8 +90,9 @@ export interface Messages {
     typesHeading: string;
     presets: {
       heading: string;
+      hidden: string;
       robbery: string;
-      hints: { robbery: string };
+      hints: { hidden: string; robbery: string };
     };
     typesShowAll: string;
     typeToggleAria: (name: string) => string;

@@ -85,6 +85,8 @@ interface StoredFilters {
   showGtadb?: boolean;
   /** Categories that existed when the filters were saved; newer ones start on */
   knownCategories?: LandmarkCategory[];
+  /** The Hidden spots view stays on after a reload */
+  hiddenSpotsOnly?: boolean;
 }
 
 /** Unnamed places whose only detail is a community real-world (Florida) match */
@@ -135,7 +137,7 @@ function readSavedViews(): SavedView[] {
         showGtadb: v.showGtadb === true,
         showRealWorld: v.showRealWorld === true,
         hideCollected: v.hideCollected === true,
-        preset: v.preset === 'robbery' ? 'robbery' : null,
+        preset: v.preset === 'robbery' || v.preset === 'hidden' ? v.preset : null,
       }));
   } catch {
     return [];
@@ -181,6 +183,7 @@ export function readStoredFilters(): StoredFilters | null {
       showRealWorld: parsed.showRealWorld === true,
       enterablePlacesOnly: parsed.enterablePlacesOnly === true,
       showGtadb: parsed.showGtadb === true,
+      hiddenSpotsOnly: parsed.hiddenSpotsOnly === true,
     };
   } catch {
     return null;
@@ -211,6 +214,7 @@ function createEmptyCategoryCounts(): Record<LandmarkCategory, number> {
     landmarks_events: 0,
     collectibles: 0,
     stunts_races: 0,
+    hidden_spots: 0,
     world_buildings: 0,
   };
 }
@@ -540,7 +544,9 @@ export function useMapState() {
     () => storedFilters?.enterableMode ?? 'all',
   );
   const [hideCollected, setHideCollected] = useState<boolean>(() => storedFilters?.hideCollected ?? false);
-  const [activePreset, setActivePreset] = useState<QuickPreset | null>(null);
+  const [activePreset, setActivePreset] = useState<QuickPreset | null>(
+    () => (storedFilters?.hiddenSpotsOnly ? 'hidden' : null),
+  );
   // Narrows every category to places the data marks as enterable
   const [enterablePlacesOnly, setEnterablePlacesOnly] = useState<boolean>(
     () => storedFilters?.enterablePlacesOnly ?? false,
@@ -576,8 +582,9 @@ export function useMapState() {
       enterablePlacesOnly,
       showGtadb,
       knownCategories: LANDMARK_CATEGORIES.map((c) => c.id),
+      hiddenSpotsOnly: activePreset === 'hidden',
     });
-  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected, showRealWorld, enterablePlacesOnly, showGtadb]);
+  }, [activeCategories, hiddenBlipTypes, enterableMode, hideCollected, showRealWorld, enterablePlacesOnly, showGtadb, activePreset]);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const [selectedPoiId, setSelection] = useState<string | null>(initialHash.poi ?? null);
@@ -782,7 +789,7 @@ export function useMapState() {
         (item) =>
           matchesPreset(activePreset, item) &&
           !(hideCollected && collectedIds.has(item.id)) &&
-          !(effEnterablePlacesOnly && !item.isEnterable),
+          !(activePreset !== 'hidden' && effEnterablePlacesOnly && !item.isEnterable),
       );
     }
     if (effEnterableMode === 'only') return baseFilteredLandmarks;

@@ -6,7 +6,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { AlertTriangle, Loader2, RefreshCw } from 'lucide-react';
+import { AlertTriangle, EyeOff, Loader2, RefreshCw } from 'lucide-react';
 import {
   MapCanvas,
   type CursorTelemetry,
@@ -16,6 +16,8 @@ import { MapControlsBar } from './components/MapControlsBar';
 import { PoiDetailDrawer } from './components/PoiDetailDrawer';
 import { Sidebar } from './components/Sidebar';
 import { TelemetryFooter } from './components/TelemetryFooter';
+import { HIDDEN_LANDMARKS } from './data/hiddenSpots';
+import type { QuickPreset } from './data/presets';
 import { useMapState } from './hooks/useMapState';
 import { getMessages, I18nProvider } from './i18n';
 import type { GameCoord, RealLandmark } from './types/map';
@@ -77,6 +79,19 @@ export function App() {
     },
     [state],
   );
+
+  /** Turning on Hidden spots also closes the phone menu and shows the whole state, so every spot is in view */
+  const handlePresetChange = useCallback(
+    (preset: QuickPreset | null) => {
+      state.setActivePreset(preset);
+      if (preset !== 'hidden') return;
+      state.setSelectedPoiId(null);
+      if (isMobileViewport()) state.setSidebarOpen(false);
+      mapRef.current?.fitCoords(HIDDEN_LANDMARKS.map((item) => item.coords));
+    },
+    [state],
+  );
+  const hiddenOn = state.activePreset === 'hidden';
 
   const { navigation, consumeLinkPoi, selectedLandmark, dataset } = state;
   useEffect(() => {
@@ -261,7 +276,7 @@ export function App() {
           activePreset={state.activePreset}
           enterablePlacesOnly={state.enterablePlacesOnly}
           onEnterablePlacesOnlyChange={state.setEnterablePlacesOnly}
-          onActivePresetChange={state.setActivePreset}
+          onActivePresetChange={handlePresetChange}
           hideCollected={state.hideCollected}
           onHideCollectedChange={state.setHideCollected}
           showWorldBuildings={state.showWorldBuildings}
@@ -281,6 +296,21 @@ export function App() {
           onExportJson={state.exportProgressJson}
           onImportJson={state.importProgressJson}
         />
+
+        {/* One-tap Hidden spots filter, beside the menu button */}
+        {!state.sidebarOpen && (
+          <button
+            type="button"
+            aria-pressed={hiddenOn}
+            onClick={() => handlePresetChange(hiddenOn ? null : 'hidden')}
+            className={`hud-panel hud-transition fixed left-[148px] top-3 z-[520] flex h-10 items-center gap-2 rounded-xl px-3 text-[14px] font-semibold ${
+              hiddenOn ? '!border-[#ff5fa2] !bg-[#ff5fa2] text-[#2b0718]' : 'text-[var(--text-primary)] hover:border-white/30'
+            }`}
+          >
+            <EyeOff size={16} className={`shrink-0 ${hiddenOn ? '' : 'text-[#ff5fa2]'}`} />
+            <span className="whitespace-nowrap">{msg.sidebar.presets.hidden}</span>
+          </button>
+        )}
 
         <div className="contents" inert={mobileSidebarOpen}>
           {/* 右上角单行视图模式切换与图层控制栏 */}

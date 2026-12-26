@@ -43,9 +43,11 @@ import {
   gameToLatLng,
   latLngToGame,
   MAX_MAP_ZOOM,
+  METERS_PER_CRS_UNIT,
   MIN_MAP_ZOOM,
 } from '../utils/coords';
 import type { MapViewport } from '../hooks/useMapState';
+import { getBlipColor } from './gtaBlipIcons';
 import {
   bindBlipTooltip,
   bindCustomPinTooltip,
@@ -75,6 +77,7 @@ export interface MapCanvasHandle {
   zoomIn: () => void;
   zoomOut: () => void;
   resetView: () => void;
+  fitCoords: (coords: readonly GameCoord[]) => void;
 }
 
 interface MapCanvasProps {
@@ -160,6 +163,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
   const areaLabelLayerRef = useRef<L.LayerGroup | null>(null);
   const customPinLayerRef = useRef<L.LayerGroup | null>(null);
   const measureLayerRef = useRef<L.LayerGroup | null>(null);
+  const searchAreaLayerRef = useRef<L.LayerGroup | null>(null);
   const lastCursorCoordRef = useRef<GameCoord | null>(null);
 
   const [pendingPinCoord, setPendingPinCoord] = useState<GameCoord | null>(null);
@@ -349,6 +353,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
     const measureLayer = L.layerGroup().addTo(map);
 
     areaLabelLayerRef.current = areaLayer;
+    searchAreaLayerRef.current = L.layerGroup().addTo(map);
     markerLayerRef.current = markerLayer;
     customPinLayerRef.current = pinLayer;
     measureLayerRef.current = measureLayer;
@@ -487,6 +492,7 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
       markerLayerRef.current = null;
       customPinLayerRef.current = null;
       measureLayerRef.current = null;
+      searchAreaLayerRef.current = null;
       setMapReady(false);
     };
     // 仅在首次挂载时创建 Leaflet 实例
@@ -603,6 +609,33 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
     }
   }, [dataset, overlays.showLabels, locale, mapReady]);
 
+  /* Search circles for hidden spots where only the area is known: drawn in metres, so they scale with the map */
+  useEffect(() => {
+    const layer = searchAreaLayerRef.current;
+    if (!layer || !mapReady) return;
+    layer.clearLayers();
+    const shown = filteredLandmarks.filter((item) => item.areaRadius);
+    if (selectedPoiId && !shown.some((item) => item.id === selectedPoiId)) {
+      const selected = dataset?.landmarks.find((item) => item.id === selectedPoiId);
+      if (selected?.areaRadius) shown.push(selected);
+    }
+    if (shown.length === 0) return;
+    const renderer = L.svg({ padding: 0.5 });
+    for (const item of shown) {
+      const color = getBlipColor(item.blipType);
+      L.circle(gameToLatLng(item.coords), {
+        renderer,
+        radius: (item.areaRadius ?? 0) / METERS_PER_CRS_UNIT,
+        color,
+        weight: 2,
+        opacity: 0.95,
+        fillColor: color,
+        fillOpacity: 0.16,
+        interactive: false,
+      }).addTo(layer);
+    }
+  }, [filteredLandmarks, selectedPoiId, dataset, mapReady]);
+
   /* -------------------------------------------------------------------------- */
   /* 渲染用户自定义路标                                                          */
   /* -------------------------------------------------------------------------- */
@@ -701,6 +734,12 @@ export const MapCanvas = forwardRef<MapCanvasHandle, MapCanvasProps>(function Ma
         if (!map) return;
         const [lat, lng] = gameToLatLng(DEFAULT_RESET_COORD);
         map.flyTo([lat, lng], DEFAULT_RESET_ZOOM, { duration: 0.7 });
+      },
+      fitCoords(coords: readonly GameCoord[]) {
+        const map = mapRef.current;
+        if (!map || coords.length === 0) return;
+        const bounds = L.latLngBounds(coords.map((coord) => gameToLatLng(coord)));
+        map.flyToBounds(bounds, { paddingTopLeft: [28, 110], paddingBottomRight: [28, 76], duration: 0.6 });
       },
     }),
     [],

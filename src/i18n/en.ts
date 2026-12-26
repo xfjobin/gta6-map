@@ -88,8 +88,10 @@ export const EN_MESSAGES: Messages = {
     typesHeading: 'Types',
     presets: {
       heading: 'Quick Filters',
+      hidden: 'Hidden spots',
       robbery: 'Robbery',
       hints: {
+        hidden: "Only the 30 spots the in-game map doesn't show. Other filters are paused.",
         robbery:
           "Pay 'n' Spray and mod shops, gas stations, safehouses, clothing stores, fences and pawn shops, banks and jewelers. Other filters are paused.",
       },
@@ -256,6 +258,10 @@ export const EN_MESSAGES: Messages = {
       name: 'Stunts & Races',
       description: 'Stunt jumps, races, BASE jumps and bridge flights',
     },
+    hidden_spots: {
+      name: 'Hidden Spots',
+      description: "Robberies, stashes, cars and guns the in-game map doesn't show",
+    },
     world_buildings: {
       name: 'Building Archive',
       description: 'Community-mapped residential, industrial, and misc structures',
@@ -281,6 +287,7 @@ export const EN_MESSAGES: Messages = {
     landmarks_events: 'Enterable Landmark',
     collectibles: 'Collectible',
     stunts_races: 'Stunt or Race',
+    hidden_spots: 'Hidden Spot',
     world_buildings: 'Mapped Building',
     story: 'Story Place',
     ammunation: 'Gun Shop',
@@ -388,6 +395,11 @@ export const EN_MESSAGES: Messages = {
     op_polilla: "La Polilla Negra",
     op_finalchapter: "Final Chapter",
     bigbank: "Big Bank Jobs",
+    hidden_money: 'Hidden Money',
+    hidden_drugs: 'Hidden Drugs',
+    hidden_cars: 'Hidden Cars',
+    hidden_guns: 'Hidden Guns',
+    hidden_clue: 'Email Clues',
   },
   blipTypeOne: {
     safehouse: "Safehouse",
@@ -485,6 +497,11 @@ export const EN_MESSAGES: Messages = {
     op_polilla: "Illegal operation · La Polilla Negra",
     op_finalchapter: "Illegal operation · Final Chapter",
     bigbank: "Big bank job",
+    hidden_money: 'Hidden money',
+    hidden_drugs: 'Hidden drugs',
+    hidden_cars: 'Hidden car',
+    hidden_guns: 'Hidden guns',
+    hidden_clue: 'Email clue',
   },
   tags: {
     '#safehouse': 'Safehouse',

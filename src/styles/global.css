@@ -144,6 +144,12 @@
   transform: scale(1.14);
 }
 
+/* Bigger invisible touch target around a hidden-spot icon */
+.gta-touch-area {
+  position: absolute;
+  inset: -8px;
+}
+
 /* 选中状态四角锁定准星 [ + ] */
 .gta-reticle {
   position: absolute;

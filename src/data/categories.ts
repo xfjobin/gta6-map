@@ -33,6 +33,15 @@ const BLIP_RULES_CONFIG = blipRulesRaw as unknown as BlipRulesConfig;
 /** 参照 GTA VI 暂停菜单地图图例（Map Index）的 9 大核心实机分类 + 1 个社区测绘建筑档案分类 */
 export const LANDMARK_CATEGORIES: LandmarkCategoryMeta[] = [
   {
+    id: 'hidden_spots',
+    nameZh: '隐藏地点',
+    color: '#ff5fa2',
+    iconName: 'EyeOff',
+    blipType: 'hidden_money',
+    isCoreGameCategory: false,
+    descriptionZh: '游戏内地图不显示的抢劫点、藏匿点、载具与枪械',
+  },
+  {
     id: 'personal',
     nameZh: '个人与住宿',
     color: '#ff3b8d',
@@ -168,6 +177,7 @@ export const CORE_GAME_CATEGORIES: LandmarkCategory[] = LANDMARK_CATEGORIES.filt
 /** Categories turned on the first time the map opens: the 9 core ones plus the extra-place categories */
 export const DEFAULT_ON_CATEGORIES: LandmarkCategory[] = [
   ...CORE_GAME_CATEGORIES,
+  'hidden_spots',
   'story',
   'ammunation',
   'collectibles',
@@ -271,6 +281,11 @@ export const ALL_BLIP_ICON_TYPES: readonly BlipIconType[] = [
   'op_polilla',
   'op_finalchapter',
   'bigbank',
+  'hidden_money',
+  'hidden_drugs',
+  'hidden_cars',
+  'hidden_guns',
+  'hidden_clue',
 ] as const;
 
 /** O(1) 分类元数据查询字典 */

@@ -19,6 +19,7 @@ import type {
   RealLandmark,
 } from '../types/map';
 import { escapeHtml, gameToLatLng } from '../utils/coords';
+import { HIDDEN_TYPES } from '../data/hiddenSpots';
 import { getBlipColor, getBlipSvgMarkup } from './gtaBlipIcons';
 
 export const LOD_CORE_ZOOM_MAX = 1.8;
@@ -384,8 +385,12 @@ export function createGtaBlipDivIcon(
       "><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
     : '';
 
+  // Hidden spots get a bigger invisible touch area, so a finger can hit them
+  const touchHtml = HIDDEN_TYPES.has(landmark.blipType) ? '<span class="gta-touch-area"></span>' : '';
+
   const html = `
     <div class="gta-blip-wrap" style="width:${wrapSize}px;height:${wrapSize}px;opacity:${opacity};">
+      ${touchHtml}
       ${enterableRing}
       ${reticleHtml}
       ${svgMarkup}

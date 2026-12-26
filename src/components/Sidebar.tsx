@@ -317,6 +317,8 @@ export function Sidebar({
     if (!expandedCategory) return [];
     const bucket = baseFilteredLandmarks.filter((item) => item.category === expandedCategory);
     if (bucket.length === 0) return [];
+    // Hidden spots: the whole list, best payout first in each group
+    if (expandedCategory === 'hidden_spots') return bucket.map((landmark) => ({ landmark, distanceMeters: 0 }));
     return sortLandmarksByDistance(bucket, { gx: viewport.gx, gy: viewport.gy }, 5);
   }, [expandedCategory, baseFilteredLandmarks, viewport.gx, viewport.gy]);
 
@@ -787,7 +789,11 @@ export function Sidebar({
                             ) : (
                               <>
                                 <div className="py-1 text-[13px] text-[var(--text-muted)]">
-                                  {t.sidebar.nearestFiveHeading}
+                                  {cat.id === 'hidden_spots'
+                                    ? locale === 'en'
+                                      ? 'Tap one to see it on the map'
+                                      : '点按以在地图上查看'
+                                    : t.sidebar.nearestFiveHeading}
                                 </div>
                                 <ul className="divide-y divide-white/[0.06]">
                                   {expandedNearestFive.map(({ landmark: item, distanceMeters }) => (
@@ -816,7 +822,7 @@ export function Sidebar({
                                           </div>
                                         </div>
                                         <span className="tabular shrink-0 text-[13px] font-medium text-[var(--accent-teal)]">
-                                          {formatMeters(distanceMeters)}
+                                          {item.payout ?? formatMeters(distanceMeters)}
                                         </span>
                                       </button>
                                     </li>
